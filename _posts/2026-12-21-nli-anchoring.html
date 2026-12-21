@@ -1,0 +1,210 @@
+---
+title: "NLI 原意锚定：AI 有没有把作者的意思改了？"
+section: consensus
+order: 3
+layout: none
+---
+{% raw %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NLI 原意锚定：AI 有没有把作者的意思改了？ · Lee Studio</title>
+<script>if(self!==top)document.documentElement.classList.add('embedded');</script>
+<link rel="stylesheet" href="../assets/reading.css">
+<style>
+[hidden]{display:none!important}
+button{font:inherit;line-height:1.45;font-size:14px;cursor:pointer;border:1px solid #1113;background:white;color:#111;border-radius:0;padding:8px 12px}
+button:hover{border-color:var(--blue)}
+button[aria-pressed=true],.primary{background:var(--blue);color:white;border-color:var(--blue)}
+.actions,.switch{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.actions{justify-content:space-between}
+.switch button{flex:1;min-width:68px}
+.lab{font-variant-numeric:tabular-nums}
+.lab select{font-size:15px}
+.lab p{margin:8px 0 12px}
+.lab small{display:block}
+.lab b,.blue,.label,mark{color:var(--blue)}
+.label{display:block;font:600 13px/1.6 system-ui,sans-serif}
+mark{background:#2455ff0d;border-bottom:2px solid currentColor;font-weight:650}
+[lang=en]{font-family:Arial,sans-serif;line-height:1.6}
+.textpair{background:white;padding:12px 14px;margin:12px 0;border-left:3px solid #111}
+.textpair.claim{border-color:var(--blue)}
+.textpair p{font-size:17px;margin:4px 0}
+.lab output{white-space:normal;border-left:0;padding:12px 14px;margin:12px 0}
+.lab output p:last-child{margin-bottom:0}
+.scores{display:grid;gap:7px;margin:12px 0}
+.score{display:grid;grid-template-columns:80px 1fr 76px;gap:8px;align-items:center;font-size:14px;line-height:1.5}
+.score strong{font-size:14px;color:#111;text-align:right}
+.score.top,.score.top strong{color:var(--blue);font-weight:700}
+.score i{display:block;background:#2455ff0d;height:12px}
+.score em{display:block;background:#1119;height:100%}
+.score.top em{background:var(--blue)}
+.threshold{display:grid;grid-template-columns:auto 1fr auto;gap:12px;font-size:14px}
+input[type=range]{width:100%;min-width:0;cursor:pointer}
+details{margin:16px 0;padding:10px 14px;border:1px solid var(--line)}
+summary{cursor:pointer;color:var(--blue);font-weight:600;font-size:14px}
+.formula{margin:12px 0;background:white;padding:12px;border-left:3px solid var(--blue);font-variant-numeric:tabular-nums;line-height:1.7}
+.lab .note{margin-bottom:0}
+@media(max-width:480px){button{padding:8px;font-size:13px}.switch{gap:5px}.textpair p{font-size:16px}.lab output,.textpair{padding:10px}.score{grid-template-columns:70px 1fr 64px;font-size:13px}.score strong{font-size:13px}.threshold{gap:6px}}
+
+</style>
+</head>
+<body>
+<header><a href="../#consensus">← Lee Studio · 共识语义场</a><h1>NLI 原意锚定：AI 有没有把作者的意思改了？</h1></header>
+<main>
+<span class="kicker">共识语义场　/　03　　英文 NLI · 智能手表调查</span>
+<p class="lead">上一节有句话顺利通过了语法检查。你再读一遍，看看 AI 偷偷加了哪个词。</p>
+<div class="call"><span class="label">原文</span><span lang="en">The survey included 1,000 adults.</span><br><span class="label">AI 写的</span><span lang="en">The survey included 1,000 <mark>American</mark> adults.</span></div>
+<p>假如朋友问你，“这 1,000 人都是美国人吗？”你大概会说，“我只知道他们是成年人，报告没说国籍。”</p>
+<p>这就对了。<b>你不需要证明 AI 写的是假话。只要原文没给够信息，这句就不能当成作者的原意存下来。</b> 把草稿和原文放在一起做这道判断题，就是这一节讲的“原意锚定”。</p>
+
+<h2>只看原文，你会选哪个答案？</h2>
+<p>NLI 是自然语言推理的英文缩写。这里可以把它当成一次开卷考试。桌上只有 P005 这一段，不能上网查，也不能凭印象补充背景。英文原文固定，换一句 AI 的草稿试试。</p>
+<p class="note">P005 是上一节虚构的智能手表调查。句对得分来自本站提前运行的英文模型。下划线是编辑标出的对照重点。</p>
+<div class="lab" id="reader">
+<div class="actions"><b>你来判断</b><small>6 组英文句对 · 公开模型实测</small></div>
+<label for="pick">换一句候选句</label>
+<select id="pick"></select><div class="textpair"><span class="label">原文 P005 · Premise</span><p id="premise" lang="en"></p></div>
+<div class="textpair claim"><span class="label">候选句 · Hypothesis</span><p id="claim" lang="en"></p></div>
+<div class="switch" role="group" aria-label="这段原文支持候选句吗"><button data-vote="0">原文支持</button><button data-vote="1">信息不足</button><button data-vote="2">意思相反</button></div>
+<output id="review" aria-live="polite"></output>
+<div class="actions"><button id="reveal">直接看答案</button><button class="primary" id="next">下一句 →</button></div>
+</div>
+<p>分不清“信息不足”和“意思相反”时，想一件事就行。<b>这两句话能不能同时成立？</b></p>
+<ul>
+<li>原文说有成年人，AI 说一个成年人都没有。两句不可能同时成立，所以是<b>意思相反</b>。</li>
+<li>原文说有成年人，AI 说这些人是美国人。两句可以同时成立，但也可能实际是加拿大人。所以是<b>信息不足</b>。</li>
+<li>原文说有 1,000 名成年人，AI 换成 one thousand adults。只要原文成立，这个说法也成立，才叫<b>原文支持</b>。</li>
+</ul>
+
+<h2>把两句话调个头，为什么分数变了？</h2>
+<p>如果我告诉你买了一辆红色汽车，你当然知道我买了汽车。可我只说买了汽车，你就猜不出颜色。NLI 也讲方向。</p>
+<div class="lab">
+<b>两句英文一个字都不改，只交换位置</b>
+<div class="textpair"><span class="label">已知的原文</span><p id="from" lang="en"></p></div>
+<div class="textpair claim"><span class="label">拿来核对的候选句</span><p id="to" lang="en"></p></div>
+<button id="reverse">交换原文和候选句 ⇄</button>
+<output id="direction" aria-live="polite"></output>
+<small>为单独看清国籍这一点，这组只用 P005 第一句和加了 American 的改写。两个方向都已单独运行模型。</small>
+</div>
+<p>所以，把英文文章交给程序时，一定要把原段落放在前面，再放 AI 提取的句子。问的是“只读这段原文，能不能得出这个结论？”</p>
+
+<h2>0.85 到底是谁给的？</h2>
+<p>想象你考了 89 分，老师事先规定超过 85 分才算通过。你考了多少分，和老师把线画在哪里，是两件事。老师把线改成 90 分，你的卷子没变，结果却变了。</p>
+<p>这里也一样。英文模型会算出三个分数，程序拿其中的<b>原文支持分</b>和门槛比较。<a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener noreferrer">YG 专利实施例 1 的 S1</a> 举了 0.85 这个门槛。它没有说每个英文模型都应该用这个数。</p>
+<div class="lab">
+<b>原文有 1,000 人，改写成至少 500 人</b>
+<p lang="en">The survey included <mark>at least 500</mark> adults.</p>
+<label class="threshold" for="cut">门槛<input id="cut" type="range" min="0" max="1" step="0.01" value="0.85"><b id="cut-value"></b></label>
+<div class="switch"><button data-cut="0.80">0.80</button><button data-cut="0.85">0.85</button><button data-cut="0.90">0.90</button></div>
+<output id="gate" aria-live="polite"></output>
+<small>只移动门槛，模型分数固定。严格按“高于”判断，所以恰好等于门槛也不通过。</small>
+</div>
+<p>这句虽然能从原文推出，却把更有用的 1,000 改成了至少 500。你要写调查报告，当然应该保留原数字。可见“原文能推出”这关没法保证信息没有缩水。</p>
+
+<h2>模型打了 0.9831 分，为什么我还会退回？</h2>
+<p>回看第 05 句。有人去年借朋友的手表戴过一天，现在已经不用了。你问他以前用过吗，他说“用过”。你问他现在用吗，他说“不用”。这两个答案并不矛盾。</p>
+<div class="call"><span class="label">P005 · 过去的经历，由受访者自述</span><span lang="en">In this survey, 65% of respondents <mark>said they had used</mark> a smartwatch.</span><br><span class="label">AI · 现在的使用情况</span><span lang="en">65% of respondents <mark>currently use</mark> a smartwatch.</span></div>
+<p>这次实测，模型给后一句的支持分高达 <b>0.98308</b>，按 0.85 会放行。可原文根本没有给出现在还在用的人数。我会删掉 <span lang="en">currently use</span>，把 <span lang="en">said they had used</span> 补回来。</p>
+<p>如果你手里有几百条英文观点，可以先让模型筛一遍，再把涉及数字、人群、时间、否定词和引述的改动挑出来复核。尤其别漏掉得分很高、却偷偷把“曾经”改成“现在”的句子。</p>
+<details><summary>这些数从哪来？</summary>
+<p>调查是教学虚构的，模型分数是实测的。本站用 <a href="https://huggingface.co/Xenova/mobilebert-uncased-mnli" target="_blank" rel="noopener noreferrer">Xenova/mobilebert-uncased-mnli</a> 的量化 ONNX 版本，把英文原文放在前面，英文候选句放在后面，每次输入一对。使用配套的分词器和 ONNX Runtime 1.32.0，在 CPU 上提前运行，页面用保存的原始分数重新计算。换模型、输入长度或量化方式都可能改变数值。</p>
+<p>蓝色下划线和中文解释由编辑标注，方便你看出改动。它们没有参与打分，也不代表模型实际关注了哪些词。这里没有接入翼果的系统。</p></details>
+<div class="call">想知道 0.98308 怎么算出来？去 <a href="../#yg-nli" target="_top">YG 第三步 · 看模型打分</a>，选第 05 句。你可以看到模型给的三个原始数，再亲手把它们换算成支持分。</div>
+<a href="../#dependency-check" target="_top">← 第二节 · 依存句法分析</a>
+</main>
+<footer><b>资料与方法</b>
+<a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener noreferrer">YG 专利 · 实施例 1，S1 ↗</a>
+<a href="https://huggingface.co/Xenova/mobilebert-uncased-mnli/blob/main/onnx/model_quantized.onnx" target="_blank" rel="noopener noreferrer">本站实测模型 ↗</a>
+<a href="https://huggingface.co/Xenova/mobilebert-uncased-mnli/blob/main/config.json" target="_blank" rel="noopener noreferrer">三类标签顺序 ↗</a>
+<a href="https://aclanthology.org/N18-1101/" target="_blank" rel="noopener noreferrer">MultiNLI 论文 ↗</a>
+<a href="https://onnx.ai/onnx/operators/onnx__Softmax.html" target="_blank" rel="noopener noreferrer">Softmax 算法 ↗</a>
+</footer>
+<script type="application/json" id="pairs">[{"p":"The survey included 1,000 adults. In this survey, 65% of respondents said they had used a smartwatch.","h":"One thousand adults took part in the survey.","z":[3.972668170928955,-2.3998570442199707,-2.560102939605713],"tokens":["[CLS]","the","survey","included","1",",","000","adults",".","in","this","survey",",","65","%","of","respondents","said","they","had","used","a","smart","##watch",".","[SEP]","one","thousand","adults","took","part","in","the","survey",".","[SEP]"]},{"p":"The survey included 1,000 adults. In this survey, 65% of respondents said they had used a smartwatch.","h":"The survey included 1,000 American adults.","z":[-3.005136728286743,4.915530204772949,-3.8270504474639893],"tokens":["[CLS]","the","survey","included","1",",","000","adults",".","in","this","survey",",","65","%","of","respondents","said","they","had","used","a","smart","##watch",".","[SEP]","the","survey","included","1",",","000","american","adults",".","[SEP]"]},{"p":"The survey included 1,000 adults. In this survey, 65% of respondents said they had used a smartwatch.","h":"The survey included no adults.","z":[-5.021605968475342,-3.1295464038848877,4.711123466491699],"tokens":["[CLS]","the","survey","included","1",",","000","adults",".","in","this","survey",",","65","%","of","respondents","said","they","had","used","a","smart","##watch",".","[SEP]","the","survey","included","no","adults",".","[SEP]"]},{"p":"The survey included 1,000 adults. In this survey, 65% of respondents said they had used a smartwatch.","h":"65% of respondents said they had used a smartwatch.","z":[4.3241729736328125,-1.7239465713500977,-3.309119701385498],"tokens":["[CLS]","the","survey","included","1",",","000","adults",".","in","this","survey",",","65","%","of","respondents","said","they","had","used","a","smart","##watch",".","[SEP]","65","%","of","respondents","said","they","had","used","a","smart","##watch",".","[SEP]"]},{"p":"The survey included 1,000 adults. In this survey, 65% of respondents said they had used a smartwatch.","h":"65% of respondents currently use a smartwatch.","z":[2.871673583984375,-1.9424571990966797,-1.827830195426941],"tokens":["[CLS]","the","survey","included","1",",","000","adults",".","in","this","survey",",","65","%","of","respondents","said","they","had","used","a","smart","##watch",".","[SEP]","65","%","of","respondents","currently","use","a","smart","##watch",".","[SEP]"]},{"p":"The survey included 1,000 adults. In this survey, 65% of respondents said they had used a smartwatch.","h":"The survey included at least 500 adults.","z":[1.452666997909546,-1.2714403867721558,-1.503748893737793],"tokens":["[CLS]","the","survey","included","1",",","000","adults",".","in","this","survey",",","65","%","of","respondents","said","they","had","used","a","smart","##watch",".","[SEP]","the","survey","included","at","least","500","adults",".","[SEP]"]},{"p":"The survey included 1,000 adults.","h":"The survey included 1,000 American adults.","z":[-3.2745285034179688,5.4190993309021,-3.56571364402771],"tokens":["[CLS]","the","survey","included","1",",","000","adults",".","[SEP]","the","survey","included","1",",","000","american","adults",".","[SEP]"]},{"p":"The survey included 1,000 American adults.","h":"The survey included 1,000 adults.","z":[3.1835224628448486,-2.171882152557373,-2.6571011543273926],"tokens":["[CLS]","the","survey","included","1",",","000","american","adults",".","[SEP]","the","survey","included","1",",","000","adults",".","[SEP]"]},{"p":"The survey included 1,000 adults.","h":"The survey included at least 500 adults.","z":[0.35720357298851013,-1.0666874647140503,-0.7373510003089905],"tokens":["[CLS]","the","survey","included","1",",","000","adults",".","[SEP]","the","survey","included","at","least","500","adults",".","[SEP]"]},{"p":"The survey included 1,000 adults.","h":"Some adults participated in a survey.","z":[0.8717490434646606,-0.9638468623161316,-2.5772173404693604],"tokens":["[CLS]","the","survey","included","1",",","000","adults",".","[SEP]","some","adults","participated","in","a","survey",".","[SEP]"]}]</script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const pairs=JSON.parse($('#pairs').textContent);
+const labels=['原文支持','信息不足','意思相反'];
+const types=['Entailment','Neutral','Contradiction'];
+const titles=['01　换个说法','02　多了 American','03　改成 no adults','04　保留 said 和 had used','05　改成 currently use','06　改成 at least 500'];
+const expected=[0,1,2,0,1,0];
+const notes=[
+ 'one thousand 和 1,000 是同一个数。took part in 换了说法，参与调查的仍是那 1,000 名成年人。',
+ '原文只说 adults。受访者可能是美国人，也可能来自其他国家。没提国籍，所以不能替作者加上 American，也不能断定他们都不是美国人。',
+ '原文明确说有 1,000 名成年人参加。no adults 却说一个成年人也没有。两句无法同时成立。',
+ '受访者自己说过（said），而且说的是曾经用过（had used）。这两个限定都还在。',
+ '曾经用过的人，今天可能已经不用了。候选句还把受访者的自述改成了直接断言。原段落没有提供他们现在使用的比例。',
+ '既然有 1,000 名成年人，至少 500 名当然成立。不过这样写丢了更具体的数字。忠实度检查不能替你检查信息有没有被删减。'
+];
+const fmt=x=>x.toFixed(5);
+const sum=xs=>xs.reduce((a,b)=>a+b,0);
+function calculate(i){
+ const {z}=pairs[i];
+ const w=z.map(v=>Math.exp(v));
+ const total=sum(w);
+ const scores=w.map(v=>v/total);
+ return {z,w,total,scores,best:scores.indexOf(Math.max(...scores))};
+}
+function bars(scores,best){
+ return '<div class="scores">'+scores.map((v,j)=>'<div class="score '+(j===best?'top':'')+'"><span>'+labels[j]+'</span><i><em style="width:'+(v*100)+'%"></em></i><strong>'+fmt(v)+'</strong></div>').join('')+'</div>';
+}
+function populate(selector){
+ titles.forEach((title,i)=>$(selector).add(new Option(title,i)));
+}
+function verdict(score,t){
+ return '<b>'+fmt(score)+(score>t?' &gt; ':score===t?' = ':' &lt; ')+t.toFixed(2)+'　'+(score>t?'保留':'未通过')+'</b>';
+}
+const highlight=(s,words)=>words.reduce((t,w)=>t.replace(w,'<mark>'+w+'</mark>'),s);
+const focus=[['1,000 adults'],['1,000 adults'],['1,000 adults'],['said they had used'],['said they had used'],['1,000 adults']];
+const edits=[['One thousand adults'],['American'],['no adults'],['said they had used'],['currently use'],['at least 500']];
+function showText(i){
+ $('#premise').innerHTML=highlight(pairs[i].p,focus[i]);
+ $('#claim').innerHTML=highlight(pairs[i].h,edits[i]);
+}
+populate('#pick');
+let i=0;
+function pick(){
+ i=Number($('#pick').value);
+ showText(i);
+ document.querySelectorAll('[data-vote]').forEach(b=>b.setAttribute('aria-pressed','false'));
+ $('#review').textContent='第 '+(i+1)+' 句 · 先按自己的理解选，再看看模型打了多少分。';
+ $('#next').textContent=i===5?'回到第一句 ↺':'下一句 →';
+ $('#reveal').hidden=false;
+}
+function reveal(vote){
+ const {scores,best}=calculate(i);
+ const answer=expected[i];
+ document.querySelectorAll('[data-vote]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.vote)===vote));
+ const intro=vote===null?'参考判断':vote===answer?'和编辑判断一致':'再看一下画线的词';
+ $('#review').innerHTML='<b>'+intro+' · '+labels[answer]+'</b><p>'+notes[i]+'</p><small>公开模型打分 · '+(best===answer?'最高分和编辑一致':'注意，模型和编辑判断不同')+'</small>'+bars(scores,best)+verdict(scores[0],0.85)+'<p>'+(i===4?'这次模型放过了一条改掉时间的草稿。':'上面比较的是原文支持分和 0.85。')+'</p>';
+ $('#reveal').hidden=true;
+}
+$('#pick').oninput=pick;
+$('#next').onclick=()=>{$('#pick').selectedIndex=(i+1)%6;pick()};
+$('#reveal').onclick=()=>reveal(null);
+document.querySelectorAll('[data-vote]').forEach(b=>b.onclick=()=>reveal(Number(b.dataset.vote)));
+pick();
+let flipped=false;
+function direction(){
+ const n=flipped?7:6;
+ const {scores,best}=calculate(n);
+ $('#from').innerHTML=highlight(pairs[n].p,['American']);
+ $('#to').innerHTML=highlight(pairs[n].h,['American']);
+ $('#direction').innerHTML='<b>原文支持分　'+fmt(scores[0])+'</b><p>'+(flipped?'美国成年人当然也是成年人。拿掉国籍，原句仍然支持这个范围更宽的说法。':'只知道是成年人，推不出是哪国人。')+'</p>'+bars(scores,best);
+}
+$('#reverse').onclick=()=>{flipped=!flipped;direction()};direction();
+function gate(){
+ const v=Number($('#cut').value),s=calculate(5).scores[0];
+ $('#cut-value').textContent=v.toFixed(2);
+ document.querySelectorAll('[data-cut]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.cut)===v));
+ $('#gate').innerHTML=verdict(s,v)+'<p>支持分一直是 '+fmt(s)+'。'+(v===0.85?'把门槛调到 0.90，看看同一句会怎样。':'把门槛调回 0.85 试试。')+'</p>';
+}
+$('#cut').oninput=gate;
+document.querySelectorAll('[data-cut]').forEach(b=>b.onclick=()=>{$('#cut').value=b.dataset.cut;gate()});gate();
+</script>
+</body>
+</html>
+{% endraw %}

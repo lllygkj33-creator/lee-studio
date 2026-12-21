@@ -1,0 +1,251 @@
+---
+title: "第三步：NLI 原意锚定，支持分和 0.85 门槛从哪来？"
+section: yg
+order: 3
+layout: none
+---
+{% raw %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第三步：NLI 原意锚定，支持分和 0.85 门槛从哪来？ · Lee Studio</title>
+<script>if(self!==top)document.documentElement.classList.add('embedded');</script>
+<link rel="stylesheet" href="../assets/reading.css">
+<style>
+[hidden]{display:none!important}
+button{font:inherit;line-height:1.45;font-size:14px;cursor:pointer;border:1px solid #1113;background:white;color:#111;border-radius:0;padding:8px 12px}
+button:hover{border-color:var(--blue)}
+button[aria-pressed=true],.primary{background:var(--blue);color:white;border-color:var(--blue)}
+.actions,.switch{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.actions{justify-content:space-between}
+.switch button{flex:1;min-width:68px}
+.lab{font-variant-numeric:tabular-nums}
+.lab select{font-size:15px}
+.lab p{margin:8px 0 12px}
+.lab small{display:block}
+.lab b,.blue,.label,mark{color:var(--blue)}
+.label{display:block;font:600 13px/1.6 system-ui,sans-serif}
+mark{background:#2455ff0d;border-bottom:2px solid currentColor;font-weight:650}
+[lang=en]{font-family:Arial,sans-serif;line-height:1.6}
+.textpair{background:white;padding:12px 14px;margin:12px 0;border-left:3px solid #111}
+.textpair.claim{border-color:var(--blue)}
+.textpair p{font-size:17px;margin:4px 0}
+.lab output{white-space:normal;border-left:0;padding:12px 14px;margin:12px 0}
+.lab output p:last-child{margin-bottom:0}
+.scores{display:grid;gap:7px;margin:12px 0}
+.score{display:grid;grid-template-columns:80px 1fr 76px;gap:8px;align-items:center;font-size:14px;line-height:1.5}
+.score strong{font-size:14px;color:#111;text-align:right}
+.score.top,.score.top strong{color:var(--blue);font-weight:700}
+.score i{display:block;background:#2455ff0d;height:12px}
+.score em{display:block;background:#1119;height:100%}
+.score.top em{background:var(--blue)}
+.threshold{display:grid;grid-template-columns:auto 1fr auto;gap:12px;font-size:14px}
+input[type=range]{width:100%;min-width:0;cursor:pointer}
+details{margin:16px 0;padding:10px 14px;border:1px solid var(--line)}
+summary{cursor:pointer;color:var(--blue);font-weight:600;font-size:14px}
+.formula{margin:12px 0;background:white;padding:12px;border-left:3px solid var(--blue);font-variant-numeric:tabular-nums;line-height:1.7}
+.lab .note{margin-bottom:0}
+@media(max-width:480px){button{padding:8px;font-size:13px}.switch{gap:5px}.textpair p{font-size:16px}.lab output,.textpair{padding:10px}.score{grid-template-columns:70px 1fr 64px;font-size:13px}.score strong{font-size:13px}.threshold{gap:6px}}
+#steps button{flex:1 1 105px;padding:8px 4px}
+#work .chips{font:13px/1.8 ui-monospace,monospace;display:flex;gap:4px;flex-wrap:wrap;margin:8px 0}
+.chips span{background:#1111;padding:1px 5px}
+.chips .special{color:white;background:#111}
+.chips .hyp{color:var(--blue);background:#2455ff10}
+#compute td,#compute th,#batch th,#batch td{font-size:13px;padding:8px 4px;text-align:right;font-variant-numeric:tabular-nums}
+#compute td:first-child,#compute th:first-child,#batch th:first-child,#batch td:first-child{text-align:left;width:auto}
+#compute tbody tr:first-child,#batch tr.flag{background:#2455ff0b;color:var(--blue)}
+#prev:disabled{opacity:.42;cursor:default}
+#compare{font-size:19px}
+.presets{margin:12px 0}
+@media(max-width:510px){#steps button{flex-basis:43%}#compute td,#compute th,#batch td,#batch th{font-size:12px;padding:7px 2px}#work .formula{font-size:14px;padding:8px}}
+</style>
+</head>
+<body>
+<header><a href="../#yg">← Lee Studio · YG 门控方法解读</a><h1>第三步：NLI 原意锚定，支持分和 0.85 门槛从哪来？</h1></header>
+<main>
+<span class="kicker">YG 门控方法解读　/　03　　英文 NLI · 智能手表调查</span>
+<p class="lead">0.85 是怎么算出来的？先看清楚你问的是哪一个数。假设屏幕上写着 <b>0.89477 &gt; 0.85</b>，左边是模型这次给的分，右边是人事先画的线。</p>
+<div class="call"><b>模型给多少分？</b> 给它一段英文和一句草稿，算出“原文支持”这一类的分数。<br><b>多少分才放行？</b> 由使用者设定。YG 的说明书拿 0.85 举例，要求支持分高于这条线。</div>
+<p><a href="https://patents.google.com/patent/CN121764975B/zh#claims" target="_blank" rel="noopener noreferrer">权利要求 2</a> 提到用自然语言推理的蕴含分数过滤改动了原意的候选句。<a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener noreferrer">实施例 1 的 S1</a> 说明原段落放在前面、候选句放在后面。它没有给出把门槛选成 0.85 的推导过程，也没有公开这一关具体用哪套模型权重。</p>
+
+<h2>模型为什么会给出三个数？</h2>
+<p>先想象你在做一道英文阅读题。给你一段短文，再给你一句话。你每次只能选一个答案，原文支持、信息不足，或者意思相反。</p>
+<p>像本页用的 MobileBERT 这样的模型，在训练时见过大量带答案的句对。训练程序根据预测和参考答案之间的差距，一次次调整模型内部的参数。现在给它一对新句子，它就可以估计这对句子更像哪一类。</p>
+<p>拿 <span lang="en">The survey included 1,000 American adults.</span> 来说，大部分词都能在原文里找到。可光数相同的词，怎么知道原文有没有交代国籍？</p>
+<p>模型分别给三个答案打分。<b>Entailment</b> 代表原文能推出这句话，也叫“蕴含”。<b>Neutral</b> 表示证据不够，<b>Contradiction</b> 表示两句话互相矛盾。专利这一关只拿第一项的分数来决定去留。</p>
+
+<h2>跟着算一次，从英文到支持分</h2>
+<p>先看第 06 句。1,000 人能不能推出至少 500 人？你知道答案，现在看看模型怎么给分。切换任意一句，下面的算式会重新计算。</p>
+<p class="note">P005 为虚构调查。本站用公开的 MobileBERT 实测，选用三分类 Softmax 演示一种实现。专利在此处没有指定这种模型或换算方式。</p>
+<div class="lab" id="compute">
+<div class="actions"><b>用真实输出复算</b><button id="reset">重置示例</button></div>
+<label for="pick">英文候选句</label>
+<select id="pick"></select><div class="textpair"><span class="label">原文 P005 · Premise</span><p id="premise" lang="en"></p></div>
+<div class="textpair claim"><span class="label">候选句 · Hypothesis</span><p id="claim" lang="en"></p></div>
+<div class="switch" id="steps" role="group" aria-label="选择计算阶段">
+<button data-step="0">01 读句子</button><button data-step="1">02 给原始分</button><button data-step="2">03 算占比</button><button data-step="3">04 比门槛</button>
+</div>
+<output id="work" aria-live="polite"></output>
+<div class="actions"><button id="prev">← 上一步</button><button class="primary" id="next">下一步 →</button></div>
+<div class="formula">
+<small>当前句子的支持分和门槛</small>
+<div id="compare"></div>
+<label class="threshold" for="cut">门槛<input id="cut" type="range" min="0" max="1" step="0.01" value="0.85"><b id="limit"></b></label>
+</div>
+<small>模型提前计算三项原始分，网页实时计算 Softmax。比较用未舍入的数，表格只显示部分小数。切换句子会保留当前步骤和门槛。</small>
+</div>
+<p>三个原始分叫 <b>logits</b>，可以是负数，也可以大于 1。你在第 03 步见到的 <b>Softmax</b>，先把每个原始分变成正数，再算它占三项总和的多少。支持分占得越多，模型就越偏向“原文能推出这句话”。</p>
+<p>你可以把第 05 句和第 04 句来回切。模型都给了高分，但只有第 04 句保留了“受访者说自己曾经用过”。<b>能复算分数，不代表能从数字倒推出模型为什么漏看了时间变化。</b></p>
+<details><summary>这些数从哪来？</summary>
+<p>调查是教学虚构的，模型分数是实测的。本站用 <a href="https://huggingface.co/Xenova/mobilebert-uncased-mnli" target="_blank" rel="noopener noreferrer">Xenova/mobilebert-uncased-mnli</a> 的量化 ONNX 版本，把英文原文放在前面，英文候选句放在后面，每次输入一对。使用配套的分词器和 ONNX Runtime 1.32.0，在 CPU 上提前运行，页面用保存的原始分数重新计算。换模型、输入长度或量化方式都可能改变数值。</p>
+<p>蓝色下划线和中文解释由编辑标注，方便你看出改动。它们没有参与打分，也不代表模型实际关注了哪些词。这里没有接入翼果的系统。</p></details>
+<details><summary>想自己复算？下载英文句对、原始分和分词结果</summary>
+<p>输入顺序为原文、候选句。下面的数据按本模型配置固定为支持、信息不足、矛盾三个位置。其他模型可能使用不同顺序，要先读配置。每对单独推理，随后对三项原始分一起做 Softmax。</p>
+<button id="download">下载 10 组实测记录 · JSON ↓</button>
+</details>
+
+<h2>如果模型恰好算出 0.85 呢？</h2>
+<p>这里故意选三个好算的数。假设取完指数后，支持、信息不足、矛盾的权重分别是 17、2、1。总共 20 份，支持占 17 份，也就得到了 0.85。这个例子只帮你理解算法，不能用来解释专利作者为何选了 0.85。</p>
+<div class="lab">
+<b>刚好压线，能过吗？</b>
+<p>这次把门槛固定在 0.85。只改变“原文支持”的权重，另两项保持 2 和 1。</p>
+<div class="switch" role="group" aria-label="改变模拟支持权重"><button data-weight="16">16 份</button><button data-weight="17">17 份</button><button data-weight="18">18 份</button></div>
+<output id="boundary" aria-live="polite"></output>
+<small>这里的 16、17、18 是取指数后的模拟权重。没有数单词、统计赞成票，也没有让 AI 连答 20 次。</small>
+</div>
+
+<h2>换一条线，哪些句子会被留下？</h2>
+<p>选门槛之前，先让人把英文原文和候选句逐条核对。再把同一批句子放到不同的门槛下，看看放过了多少失真的句子，又拦下多少原文支持的句子。</p>
+<div class="lab">
+<b>一起过筛　同一段 P005 的 6 条改写</b>
+<div class="switch presets" role="group" aria-label="切换批量筛选阈值">
+<button data-threshold="0.85">0.85</button><button data-threshold="0.90">0.90</button><button data-threshold="0.99">0.99</button></div>
+<table id="batch"><thead><tr><th>改写</th><th>支持分</th><th>人工核对</th><th>按线筛选</th></tr></thead><tbody></tbody></table>
+<output id="counts" aria-live="polite"></output>
+<small>人工核对看的是能否从 P005 推出。第 06 句损失了精度，却仍然能推出。六句专门用来说明差别，不能用它们估计模型整体的准确率。</small>
+</div>
+<p>把门槛从 0.85 提到 0.90，会先拦下第 06 句，却依然放过改了时间的第 05 句。要是你希望第 06 句通过、第 05 句被拦，<b>只调这条线做不到</b>。因为这次模型偏偏给错误的那一句打了更高的分。</p>
+<p>如果要给你自己的英文内容选门槛，可以抽取实际会遇到的句对，让编辑先看原文做标注。把改人数、改时态、扩大人群、漏掉否定词的例子放进去。拿一批试门槛，选好后再用另一批没用过的文章检查结果。若高分错误总集中在时间或数字上，就单独核对这些改动。</p>
+<div class="call">跑完这一步，留下的是模型认为有原文依据的英文草稿。还得保留网址、段落号和原文片段，方便编辑复查。至于调查本身是否可信，还需要另外查证。</div>
+<p><a href="../#nli-anchoring" target="_top">回到第三节，亲自核对英文原文</a>　·　<a href="../#yg-dependency" target="_top">上一步 · 依存句法分析</a></p>
+</main>
+<footer><b>资料与方法</b>
+<a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener noreferrer">YG 专利 · 实施例 1，S1 ↗</a>
+<a href="https://huggingface.co/Xenova/mobilebert-uncased-mnli/blob/main/onnx/model_quantized.onnx" target="_blank" rel="noopener noreferrer">本站实测模型 ↗</a>
+<a href="https://huggingface.co/Xenova/mobilebert-uncased-mnli/blob/main/config.json" target="_blank" rel="noopener noreferrer">三类标签顺序 ↗</a>
+<a href="https://aclanthology.org/N18-1101/" target="_blank" rel="noopener noreferrer">MultiNLI 论文 ↗</a>
+<a href="https://onnx.ai/onnx/operators/onnx__Softmax.html" target="_blank" rel="noopener noreferrer">Softmax 算法 ↗</a>
+</footer>
+<script type="application/json" id="pairs">[{"p":"The survey included 1,000 adults. In this survey, 65% of respondents said they had used a smartwatch.","h":"One thousand adults took part in the survey.","z":[3.972668170928955,-2.3998570442199707,-2.560102939605713],"tokens":["[CLS]","the","survey","included","1",",","000","adults",".","in","this","survey",",","65","%","of","respondents","said","they","had","used","a","smart","##watch",".","[SEP]","one","thousand","adults","took","part","in","the","survey",".","[SEP]"]},{"p":"The survey included 1,000 adults. In this survey, 65% of respondents said they had used a smartwatch.","h":"The survey included 1,000 American adults.","z":[-3.005136728286743,4.915530204772949,-3.8270504474639893],"tokens":["[CLS]","the","survey","included","1",",","000","adults",".","in","this","survey",",","65","%","of","respondents","said","they","had","used","a","smart","##watch",".","[SEP]","the","survey","included","1",",","000","american","adults",".","[SEP]"]},{"p":"The survey included 1,000 adults. In this survey, 65% of respondents said they had used a smartwatch.","h":"The survey included no adults.","z":[-5.021605968475342,-3.1295464038848877,4.711123466491699],"tokens":["[CLS]","the","survey","included","1",",","000","adults",".","in","this","survey",",","65","%","of","respondents","said","they","had","used","a","smart","##watch",".","[SEP]","the","survey","included","no","adults",".","[SEP]"]},{"p":"The survey included 1,000 adults. In this survey, 65% of respondents said they had used a smartwatch.","h":"65% of respondents said they had used a smartwatch.","z":[4.3241729736328125,-1.7239465713500977,-3.309119701385498],"tokens":["[CLS]","the","survey","included","1",",","000","adults",".","in","this","survey",",","65","%","of","respondents","said","they","had","used","a","smart","##watch",".","[SEP]","65","%","of","respondents","said","they","had","used","a","smart","##watch",".","[SEP]"]},{"p":"The survey included 1,000 adults. In this survey, 65% of respondents said they had used a smartwatch.","h":"65% of respondents currently use a smartwatch.","z":[2.871673583984375,-1.9424571990966797,-1.827830195426941],"tokens":["[CLS]","the","survey","included","1",",","000","adults",".","in","this","survey",",","65","%","of","respondents","said","they","had","used","a","smart","##watch",".","[SEP]","65","%","of","respondents","currently","use","a","smart","##watch",".","[SEP]"]},{"p":"The survey included 1,000 adults. In this survey, 65% of respondents said they had used a smartwatch.","h":"The survey included at least 500 adults.","z":[1.452666997909546,-1.2714403867721558,-1.503748893737793],"tokens":["[CLS]","the","survey","included","1",",","000","adults",".","in","this","survey",",","65","%","of","respondents","said","they","had","used","a","smart","##watch",".","[SEP]","the","survey","included","at","least","500","adults",".","[SEP]"]},{"p":"The survey included 1,000 adults.","h":"The survey included 1,000 American adults.","z":[-3.2745285034179688,5.4190993309021,-3.56571364402771],"tokens":["[CLS]","the","survey","included","1",",","000","adults",".","[SEP]","the","survey","included","1",",","000","american","adults",".","[SEP]"]},{"p":"The survey included 1,000 American adults.","h":"The survey included 1,000 adults.","z":[3.1835224628448486,-2.171882152557373,-2.6571011543273926],"tokens":["[CLS]","the","survey","included","1",",","000","american","adults",".","[SEP]","the","survey","included","1",",","000","adults",".","[SEP]"]},{"p":"The survey included 1,000 adults.","h":"The survey included at least 500 adults.","z":[0.35720357298851013,-1.0666874647140503,-0.7373510003089905],"tokens":["[CLS]","the","survey","included","1",",","000","adults",".","[SEP]","the","survey","included","at","least","500","adults",".","[SEP]"]},{"p":"The survey included 1,000 adults.","h":"Some adults participated in a survey.","z":[0.8717490434646606,-0.9638468623161316,-2.5772173404693604],"tokens":["[CLS]","the","survey","included","1",",","000","adults",".","[SEP]","some","adults","participated","in","a","survey",".","[SEP]"]}]</script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const pairs=JSON.parse($('#pairs').textContent);
+const labels=['原文支持','信息不足','意思相反'];
+const types=['Entailment','Neutral','Contradiction'];
+const titles=['01　换个说法','02　多了 American','03　改成 no adults','04　保留 said 和 had used','05　改成 currently use','06　改成 at least 500'];
+const expected=[0,1,2,0,1,0];
+const notes=[
+ 'one thousand 和 1,000 是同一个数。took part in 换了说法，参与调查的仍是那 1,000 名成年人。',
+ '原文只说 adults。受访者可能是美国人，也可能来自其他国家。没提国籍，所以不能替作者加上 American，也不能断定他们都不是美国人。',
+ '原文明确说有 1,000 名成年人参加。no adults 却说一个成年人也没有。两句无法同时成立。',
+ '受访者自己说过（said），而且说的是曾经用过（had used）。这两个限定都还在。',
+ '曾经用过的人，今天可能已经不用了。候选句还把受访者的自述改成了直接断言。原段落没有提供他们现在使用的比例。',
+ '既然有 1,000 名成年人，至少 500 名当然成立。不过这样写丢了更具体的数字。忠实度检查不能替你检查信息有没有被删减。'
+];
+const fmt=x=>x.toFixed(5);
+const sum=xs=>xs.reduce((a,b)=>a+b,0);
+function calculate(i){
+ const {z}=pairs[i];
+ const w=z.map(v=>Math.exp(v));
+ const total=sum(w);
+ const scores=w.map(v=>v/total);
+ return {z,w,total,scores,best:scores.indexOf(Math.max(...scores))};
+}
+function bars(scores,best){
+ return '<div class="scores">'+scores.map((v,j)=>'<div class="score '+(j===best?'top':'')+'"><span>'+labels[j]+'</span><i><em style="width:'+(v*100)+'%"></em></i><strong>'+fmt(v)+'</strong></div>').join('')+'</div>';
+}
+function populate(selector){
+ titles.forEach((title,i)=>$(selector).add(new Option(title,i)));
+}
+function verdict(score,t){
+ return '<b>'+fmt(score)+(score>t?' &gt; ':score===t?' = ':' &lt; ')+t.toFixed(2)+'　'+(score>t?'保留':'未通过')+'</b>';
+}
+const highlight=(s,words)=>words.reduce((t,w)=>t.replace(w,'<mark>'+w+'</mark>'),s);
+const focus=[['1,000 adults'],['1,000 adults'],['1,000 adults'],['said they had used'],['said they had used'],['1,000 adults']];
+const edits=[['One thousand adults'],['American'],['no adults'],['said they had used'],['currently use'],['at least 500']];
+function showText(i){
+ $('#premise').innerHTML=highlight(pairs[i].p,focus[i]);
+ $('#claim').innerHTML=highlight(pairs[i].h,edits[i]);
+}
+populate('#pick');
+let i=5,stage=0;
+const table=(head,rows)=>'<table><thead><tr>'+head.map(k=>'<th>'+k+'</th>').join('')+'</tr></thead><tbody>'+rows.map(cells=>'<tr>'+cells.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+function updateGate(){
+ const score=calculate(i).scores[0],t=Number($('#cut').value);
+ $('#limit').textContent=t.toFixed(2);
+ $('#compare').innerHTML=verdict(score,t);
+ const gate=$('#step-gate');
+ if(gate)gate.innerHTML=verdict(score,t);
+}
+function draw(){
+ const {z,w,total,scores,best}=calculate(i);
+ showText(i);
+ document.querySelectorAll('[data-step]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.step)===stage));
+ $('#prev').disabled=stage===0;
+ $('#next').textContent=stage===3?'从头再看 ↺':'下一步 →';
+ let html='';
+ if(stage===0){
+  const tokens=pairs[i].tokens,sep=tokens.indexOf('[SEP]');
+  const chips=tokens.map((t,n)=>'<span class="'+(t.startsWith('[')?'special':n>sep?'hyp':'')+'">'+t+'</span>').join('');
+  html='<b>01　把两段英文排成一对</b><p>分词器把原文和候选句切成小块，在中间放上 [SEP]。黑字是原文，蓝字是候选句。</p><div class="chips" lang="en">'+chips+'</div><p>比如 smartwatch 被拆成 smart 和 ##watch。模型会结合上下文处理这些小块。[CLS] 位置最后得到一串代表整对句子的信息，供分类器打分。</p>';
+ }else if(stage===1){
+  html='<b>02　为三个答案各打一次分</b><p>把代表这对句子的那串数字，分别乘上三组训练时学到的权重。每组乘积加起来，再加一个偏置，就得到一个原始分。</p>'+
+  table(['类别','标签','原始分'],labels.map((label,k)=>[label,types[k],fmt(z[k])]))+
+  '<p>这一轮最高的是“'+labels[best]+'”。数值还没有换算成占比，不能直接拿第一行跟 0.85 比。</p>';
+ }else if(stage===2){
+  html='<b>03　把三项分数换成占比</b><p>先算每行的 exp(z)，也就是用 e 的 z 次方。把中间这一列相加，再用每一行的数除以总和。</p>'+
+  table(['类别','原始分 z','exp(z)','占比'],labels.map((label,k)=>[label,fmt(z[k]),fmt(w[k]),fmt(scores[k])]))+
+  '<div class="formula">三项合计 ≈ '+w.map(fmt).join(' + ')+' ≈ '+fmt(total)+'<br><b>支持分 ≈ '+fmt(w[0])+' ÷ '+fmt(total)+' ≈ '+fmt(scores[0])+'</b></div><p>换成公式就是 exp(支持原始分) ÷ 三个 exp 值之和。三个占比相加等于 1。</p>';
+ }else{
+  html='<b>04　只取第一项，和门槛比较</b>'+bars(scores,best)+'<div id="step-gate"></div><p>编辑判断 · '+labels[expected[i]]+'。'+notes[i]+'</p><p>拖动下方门槛，三条柱子的长度都不会变。最高分指向哪一类，跟支持分能否过线是两个判断。</p>';
+ }
+ $('#work').innerHTML=html;
+ updateGate();
+}
+function reset(){i=5;stage=0;$('#pick').value=i;$('#cut').value='0.85';draw()}
+$('#reset').onclick=reset;
+$('#pick').oninput=()=>{i=Number($('#pick').value);draw()};
+document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{stage=Number(b.dataset.step);draw()});
+$('#prev').onclick=()=>{stage=Math.max(0,stage-1);draw()};
+$('#next').onclick=()=>{stage=(stage+1)%4;draw()};
+$('#cut').oninput=updateGate;reset();
+function boundary(n){
+ const score=n/(n+3);
+ document.querySelectorAll('[data-weight]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.weight)===n));
+ $('#boundary').innerHTML=n+' ÷ ('+n+' + 2 + 1) = '+n+' ÷ '+(n+3)+' ≈ '+fmt(score)+'<p>'+verdict(score,0.85)+'</p>'+(n===17?'相等还不够，规则写的是大于。':'');
+}
+document.querySelectorAll('[data-weight]').forEach(b=>b.onclick=()=>boundary(Number(b.dataset.weight)));boundary(17);
+const short=['换个说法','加国籍','否认参与','保留自述','改成现在','至少 500'];
+function batch(t){
+ let rejects=0,leaks=0,kept=0;
+ document.querySelectorAll('[data-threshold]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.threshold)===t));
+ $('#batch tbody').innerHTML=expected.map((gold,k)=>{
+   const s=calculate(k).scores[0],pass=s>t,error=pass!==(gold===0);
+   if(pass)kept++;
+   if(error){if(pass)leaks++;else rejects++}
+   return '<tr class="'+(error?'flag':'')+'"><td>0'+(k+1)+' '+short[k]+'</td><td>'+fmt(s)+'</td><td>'+labels[gold]+'</td><td>'+(pass?'保留':'拦下')+(error?' *':'')+'</td></tr>';
+ }).join('');
+ $('#counts').innerHTML='<b>门槛 '+t.toFixed(2)+' · 留下 '+kept+' 条</b><p>误放 '+leaks+' 条，误拦 '+rejects+' 条。带 * 的行表示程序和人工判断不同。</p>';
+}
+document.querySelectorAll('[data-threshold]').forEach(b=>b.onclick=()=>batch(Number(b.dataset.threshold)));batch(0.85);
+$('#download').onclick=()=>{
+ const data={model:'Xenova/mobilebert-uncased-mnli',file:'onnx/model_quantized.onnx',sha256:'1dc36bc1f41b1d1da9e8f28f69f8dc6fa316410b2cde057756ddfb7083a48021',runtime:'onnxruntime 1.32.0 CPU, one pair per run',labels:types,rows:pairs.map((row,j)=>({premise:row.p,hypothesis:row.h,tokens:row.tokens,logits:row.z,scores:calculate(j).scores}))};
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='lee-studio-nli-p005.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+};
+</script>
+</body>
+</html>
+{% endraw %}
