@@ -176,7 +176,7 @@ function render(){
   frameObserver?.disconnect();
   route=target||'home';
   doc=route==='yg'?docs.find(d=>d.id==='yg-gate'):docs.find(d=>d.id===route);
-  if(!doc&&!['home',...Object.keys(labels),'favorites'].includes(route))route='home';
+  if(!doc&&!['home',...Object.keys(labels),'favorites','process'].includes(route))route='home';
   section=doc?.section||route;
   document.title=(doc?.title||labels[route]||(route==='favorites'?'我的收藏':'GEO 研究与实战'))+' · Lee Studio';
   document.querySelectorAll('nav a,.utilities a[href="#favorites"]').forEach(a=>{
@@ -188,13 +188,18 @@ function render(){
     activeTab.scrollIntoView({block:'nearest',inline:'nearest'});
   }
   renderDirectory();
-  if(doc)reader();else library();
+  if(route==='process'&&!doc){
+    document.title='GEO 内容生产过程 · Lee Studio';
+    showProduction(main,anchor);
+  }else if(doc)reader();else library();
   window.scrollTo(0,0);
 }
 function results(){
   const term=$('#search input').value.trim().toLowerCase();
   const hits=docs.filter(d=>(d.title+' '+d.body).toLowerCase().includes(term));
-  $('#results').innerHTML=hits.map(row).join('')||'<p>'+(term?'未找到匹配的文档':'暂无文档')+'</p>';
+  const processLink='GEO 内容生产过程 KTC 曲面屏 Excel 共识语义场 语义向量 Query SERP'.toLowerCase().includes(term)
+    ? '<a class="row" href="#process">'+icon('file')+'<span>GEO 内容生产过程</span><small>交互演示</small></a>':'';
+  $('#results').innerHTML=(processLink+hits.map(row).join(''))||'<p>'+(term?'未找到匹配的文档':'暂无文档')+'</p>';
 }
 $('#find').onclick=()=>{
   menu(false);
