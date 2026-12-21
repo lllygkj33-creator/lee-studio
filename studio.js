@@ -169,7 +169,8 @@ function render(){
   menu(false);
   const [target,anchor]=location.hash.slice(1).split('/');
   if(doc&&(target===doc.id||(target==='yg'&&doc.id==='yg-gate'))){
-    if(anchor)jumpToPart();else window.scrollTo(0,0);
+    jumpToPart();
+    if(!anchor)window.scrollTo(0,0);
     return;
   }
   frameObserver?.disconnect();
