@@ -1,0 +1,165 @@
+---
+title: "语义向量化：一句英文怎么变成 384 个数？"
+section: consensus
+order: 4
+layout: none
+---
+{% raw %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>语义向量化：一句英文怎么变成 384 个数？ · Lee Studio</title>
+<script>if(self!==top)document.documentElement.classList.add('embedded')</script>
+<link rel="stylesheet" href="../assets/reading.css">
+<style>button{font:inherit;font-size:14px;line-height:1.45;padding:9px 12px;background:white;color:#111;border:1px solid #1113;border-radius:0;cursor:pointer}
+button:hover{border-color:var(--blue)}
+button[aria-pressed=true],button.main{background:var(--blue);color:white;border-color:var(--blue)}
+button:disabled{opacity:.45;cursor:default}
+q,mark{background:#2455ff0c;color:var(--blue)}
+[lang=en]{font-family:Arial,sans-serif;line-height:1.55}
+.lab,.strip,.path{font-variant-numeric:tabular-nums}
+.lab p{margin:8px 0 14px}
+.lab b,.key,summary{color:var(--blue)}
+summary{cursor:pointer;font-size:15px;font-weight:600}
+details{margin:15px 0;padding:12px 0;border-top:1px solid var(--line)}
+details[open]>summary{margin-bottom:10px}
+.lab>small,.path small,.series small{display:block}
+.lab output{white-space:normal}
+.flow,.opts,#pieces,.toolbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.opts{margin:12px 0;align-items:stretch}
+.opts button{flex:1;min-width:0;padding:9px 4px}
+.path,.series,.pairs{display:grid;gap:1px;background:#2455ff29;border:1px solid #2455ff29;margin:14px 0}
+.pairs{grid-template-columns:1fr 1fr}
+.path{grid-template-columns:repeat(3,minmax(0,1fr))}
+.series{grid-template-columns:repeat(auto-fit,minmax(81px,1fr))}
+.path>div,.pairs>div,.series>div,.flow>div{background:white;padding:10px 5px;text-align:center;min-width:0}
+.pairs>div{padding:14px}
+.series b,.flow b{font:600 14px/1.6 ui-monospace,monospace}
+.flow{flex-wrap:nowrap;gap:4px}
+.flow>div{flex:1}
+.flow small,#pieces small{display:block}
+#pieces{margin:14px 0}
+#pieces button{padding:5px 9px}
+#pieces button[aria-pressed=true] small{color:white}
+#grid{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:2px;margin:15px 0;background:white}
+#grid button{border:0;padding:0;height:clamp(11px,2.4vw,18px)}
+#grid button[aria-pressed=true]{outline:2px solid #111;outline-offset:1px;z-index:1;box-shadow:inset 0 0 0 2px white}
+#grid button:hover{outline:1px solid var(--blue)}
+.toolbar{flex-wrap:nowrap;margin:8px 0}
+.toolbar input{flex:1;min-width:36px;width:auto}
+.toolbar button{padding:7px 10px}
+.strip{background:#111;color:white;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;flex-wrap:wrap}
+.strip strong{font:600 20px/1.6 ui-monospace,monospace}
+#entries{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#2455ff24;margin:10px 0}
+#entries>div{display:flex;align-items:center;justify-content:space-between;gap:4px;background:white;padding:6px 10px;font-size:13px;flex-wrap:wrap}
+#entries b{font-family:ui-monospace,monospace}
+.math,#allnums{font:14px/1.8 ui-monospace,monospace;padding:10px;background:white;margin:10px 0}
+#allnums{max-height:210px;overflow:auto}
+.rate{display:grid;grid-template-columns:5em 1fr 4em;align-items:center;gap:8px;font-size:14px}
+.track{height:10px;background:#2455ff14}
+.track i{display:block;height:100%;background:var(--blue)}
+#split{display:flex;height:24px;gap:1px;margin:16px 0}
+#split i{background:var(--blue)}#split i:nth-child(2){background:#2455ff55}#split i:last-child{background:#111}
+@media(max-width:510px){#entries>div{display:grid;padding:4px 7px;gap:0}#grid{gap:1px}button,.flow b,.flow small,.path small{font-size:12px}.path b{font-size:14px}.flow{gap:1px}.flow>div{padding:6px 1px}.pairs>div{padding:8px;font-size:14px}td,th{font-size:12px;padding:8px 2px}.math{font-size:13px}#pieces{gap:4px}.lab{padding:12px}}
+</style>
+</head>
+<body>
+<header><a href="../#consensus" target="_top">← Lee Studio · 共识语义场</a><h1>语义向量化：一句英文怎么变成 384 个数？</h1></header>
+<main>
+<span class="kicker">共识语义场　/　04　　英文句向量 · 智能手表调查</span>
+<p class="lead">上一节，AI 从调查报告里摘出一句话。你回到原文核对过了，数字没动，“受访者说”和“曾经用过”也都在。</p>
+<div class="call" lang="en">65% of respondents <mark>said they had used</mark> a smartwatch.</div>
+<p>现在有一万条观点。你想找出哪几条也在说这件事，难道得一句一句读？可以先把每句话都换成一串数字，让程序帮你挑出意思接近的几条。</p>
+<div class="strip"><span>这句英文的前四个数</span><strong>−0.00121, 0.04171, 0.07685, 0.00238 …</strong></div>
+<p>这串有固定顺序的数字，就是<b>句向量</b>。我们追着第一个数走一遍。为什么它会是 −0.00121？</p>
+<h2>先分清，哪样东西要交给下一个模型？</h2>
+<div class="lab"><label for="choose">选一项，看看能不能接着用</label><select id="choose"><option>通过审核的观点句</option><option>上一步的支持分 0.99735</option><option>被退回的“现在使用”</option></select><output id="hint" aria-live="polite">可以。把整句英文交给句子编码器，让它从头读一遍。</output></div>
+<p>上一节，DeBERTa 读的是“原文＋草稿”，给这句的支持分约为 99.74%。这一节，我们取出通过的<b>英文原句</b>，单独交给另一个模型 all-MiniLM-L6-v2。这个模型学过如何把意思相近的句子放得更近。</p>
+<div class="path"><div><b>一句话</b><small>送进编码器</small></div><div><b>14 行 × 384 列</b><small>每个位置一行</small></div><div><b>1 行 × 384 列</b><small>整句话一行</small></div>
+<h2>先点 used，看模型怎么读这个词</h2>
+<p>把英文拆成模型认识的小块，每一块叫一个 token。这里 <span lang="en">smartwatch</span> 被拆成 <span lang="en">smart</span> 和 <span lang="en">##watch</span>，两个井号表示接着前一块读。模型还在首尾加了两个标记，一共 14 个位置。</p>
+<div class="lab">
+<b>点一下任意一块，追踪它的第一个数</b>
+<div id="pieces" role="group" aria-label="选择一个分词"></div>
+<div class="strip"><strong id="word"></strong></div>
+<p><b>① 先查表。</b> 就像拿着书号去找一本书。used 的编号是 2109，程序拿它去查表，取出训练时学到的一整行 384 个数。编号大，意思也不会更强。</p>
+<p>每一列都要把三项加起来。这里仅看选中位置的第一列。</p>
+<div class="flow" id="lookup"></div>
+<div class="math">三项相加 ≈ <b id="start"></b><br>整行调整后，第一个数 ≈ <b id="ready"></b></div>
+<details><summary>为什么相加后还要调整？</summary>
+<p>同一个词放在不同位置，读法可能不同。模型把词、位置、句段三行对应相加。这里只有一句英文，各位置都用同一组句段标记。</p>
+<p>随后做层归一化（LayerNorm）。先求这一行 384 个数的平均值，每个数减去平均值，再除以这一行的标准差（计算时给方差加一个极小值），最后各自乘一个学到的系数，再加一个学到的偏移量。只看第一列，算不出这一步。</p></details>
+<p><b>② 再读上下文。</b> 你单看 used，可能会想到“二手的”。看见前面的 had 和后面的 a smartwatch，你就知道说的是曾用过手表。模型也会让各个位置交换信息。</p>
+<div class="series" id="layers"></div>
+<p>这款模型读了六层。每一层会参考其他位置，按训练好的参数重新计算这一行。到第六层，选中位置的第一个数变成了 <b id="end"></b>。它只是 14 行中的一行。</p>
+<details><summary>它怎么参考别的词？看一次真实的乘法和加法</summary>
+<p>模型每层有 12 组并行计算，叫 12 个注意力头。先看第一层的第一组。当前选中 <b id="attToken"></b>，它从每个位置取多少信息？</p>
+<p>先给每个位置算一个权重，再拿它乘这个位置提供的数，最后把乘积加起来。下表按权重从大到小排列。</p>
+<p id="attExplain"></p>
+<table><thead><tr><th>位置</th><th>权重</th><th>提供的数</th><th>乘积</th></tr></thead><tbody id="attRows"></tbody></table>
+<div class="math">14 个乘积相加 ≈ <b id="mix"></b></div>
+<p>权重怎么来？程序用学到的三组参数，把每行分别变出查询、键、值。拿选中位置的查询和每个位置的键对应相乘再求和，除以 √32，再用 Softmax 算出 14 个权重。“提供的数”取自值向量的第一列。</p>
+<p>这只是一个头的一项结果。还要合并 12 个头、做线性变换、加回输入、做层归一化，再经过前馈网络等运算，才得到上面第 1 层那一行。单个权重不能直接说明模型如何理解了整句话。</p></details>
+</div>
+<h2>14 行数字，怎样变成 1 行？</h2>
+<p>想象一张表格，每一行对应上面一个位置，每一列是一个维度。你把第一列从上到下求平均，再对每一列做同样的事。句子有长有短，列数始终是 384，因为这款模型每个位置就输出 384 个数。</p>
+<div class="lab">
+<b>亲手算一维 · 英文模型实测</b>
+<p lang="en">65% of respondents said they had used a smartwatch.</p>
+<div class="strip"><span id="nth">第 1 维</span><strong id="answer"></strong></div>
+<div id="grid" role="group" aria-label="384 个坐标，从左到右每行 24 个，可用方向键切换"></div>
+<small>24 列 × 16 行，共 384 个数。蓝色为正，黑色为负，颜色越深，离 0 越远。相邻格子只按编号排列。</small>
+<div class="toolbar"><button id="before" aria-label="上一维">←</button><input type="range" min="1" max="384" value="1" aria-label="选择第几维" id="pos"><button id="after" aria-label="下一维">→</button><button id="home">回到第 1 维</button></div>
+<p><b>① 取同一列。</b> 看第 1 维时，把 14 行的第 1 个数都拿出来。点另一个格子，下面就换成那一列。</p>
+<div id="entries"></div>
+<p><b>② 求平均。</b> 这 14 个数加起来，除以 14。这一步叫平均池化。</p>
+<div class="math"><span id="add"></span> ÷ 14 ≈ <b id="mean"></b></div>
+<p><b>③ 统一长度。</b> 384 列都求完平均，就有了 384 个数。把每个数都除以同一个长度，整串数字的长度就变成了 1。这个操作叫 L2 归一化。</p>
+<div class="math" id="frac"></div>
+<details><summary>为什么每一列都除以 <span id="distance"></span>？</summary>
+<p>想象一支箭头，往右走 3 格、往上走 4 格，长度就是 √(3² + 4²) = 5。两个坐标都除以 5，得到 [0.6, 0.8]。箭头指向没变，长度刚好是 1。</p>
+<p>换成 384 个数，算法也一样。每个平均数先平方，全部相加，最后开平方，得到约 5.643219。这个长度属于整句话，点不同的格子也不会变化。</p>
+<p>上一节的 Softmax 让三个类别的占比加起来等于 1。这里是让 384 个坐标的<b>平方和</b>等于 1，所以允许出现负数。</p></details>
+<details><summary>展开全部 384 个数字，或下载每一步</summary>
+<div id="allnums" tabindex="0"></div>
+<button id="save" class="main">下载分词、14 行数据与句向量 ↓ JSON</button>
+</details>
+<small>网页用保留 8 位小数的模型输出重新计算。为便于阅读，上面的算式还会省略几位小数。</small>
+</div>
+<p>拿 used 来说。它最后的第一个数约为 −0.75046，再把另 13 行同一列的数一起算进去，平均约为 −0.006845。最后除以 5.643219，整句话的第一个数就出来了，<b>约为 −0.001213</b>。</p>
+<p>第 1 维代表手表吗？不能这么读。语义分散在许多维度里。正数、负数也不表示肯定或否定。真正有用的是把两串数放在一起比较。</p>
+<h2>哪句更像原文？点开看看</h2>
+<p>还是上次那道题。我们把改错时间的草稿也单独编码，看看只按相似度挑句子会发生什么。它只参加对照，不进入已审核的观点库。</p>
+<div class="lab">
+<b>固定通过审核的原句，换一句来比较</b>
+<p lang="en">65% of respondents said they had used a smartwatch.</p>
+<div class="opts" id="choices"><button>保留原意</button><button>改成现在</button><button>改谈人数</button></div>
+<p lang="en" id="peer"></p>
+<div class="strip"><span>余弦相似度</span><strong id="sim"></strong></div>
+<p id="judge" aria-live="polite"></p>
+<div id="ranks"></div>
+<small>三条横条共用 0 到 1 的刻度，本次三个结果均为正。余弦相似度的完整范围是 −1 到 1。这些数值不能当成支持概率。</small>
+</div>
+<p>“现在使用”得了 <b>0.9421</b>，比忠实改写的 <b>0.9325</b> 还高。两句都在谈那批人和智能手表，确实很像。可“曾经用过”无法告诉我们他们现在还用不用。</p>
+<div class="call"><b>实际用的时候，先找，再核对。</b> 在观点库里找相似内容，可以用向量把范围缩小。要确认改写有没有依据，仍要把原文和候选句交给 NLI 或编辑核对。上一节的 0.85 门槛不能直接搬到这里。</div>
+<details><summary>实测方法与复算说明</summary>
+<p>调查为教学虚构。英文示例用 sentence-transformers/all-MiniLM-L6-v2 的 FP32 ONNX 模型实跑，版本 1110a243，ONNX Runtime 1.32.0，CPU 单句推理。按配套分词器处理，去掉末尾的填充位置，保留 [CLS] 和 [SEP]。取最后一层各位置的向量，逐列平均，再做 L2 归一化。</p>
+<p>本站也读取了编码器中间层，核对过导出前后的最终输出。页面用保存的数据计算均值、长度和相似度。切换按钮时无需重新运行模型。换模型或改写英文，数字可能变化。演示中的对照句和概念短语由编辑选取。</p></details>
+<div class="call"><a href="../#yg-vector" target="_top">接着看 YG 第四步 · 这串数字怎么用来找观点和算话题份额？</a></div>
+<a href="../#nli-anchoring" target="_top">← 上一步 · NLI 原意锚定</a>
+</main>
+<footer><b>资料与方法</b><a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener noreferrer">YG 专利 · 实施例 1 ↗</a>
+<a href="https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2" target="_blank" rel="noopener noreferrer">MiniLM 模型与平均池化 ↗</a>
+<a href="https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/blob/main/modules.json" target="_blank" rel="noopener noreferrer">归一化配置 ↗</a>
+<a href="https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/blob/main/config.json" target="_blank" rel="noopener noreferrer">模型结构 ↗</a>
+<a href="https://aclanthology.org/D19-1410/" target="_blank" rel="noopener noreferrer">Sentence-BERT 论文 ↗</a>
+<a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener noreferrer">注意力计算 ↗</a></footer>
+<script>
+(()=>{const s=document.getElementById('choose'),notes=["可以。把整句英文交给句子编码器，让它从头读一遍。", "这个数只告诉我们上一关模型有多倾向于支持。单看它，连句子说的是手表还是汽车都不知道。", "模型能给这句算向量，但它已经被退回。下面只拿它做对照。"];s.oninput=()=>document.getElementById('hint').textContent=notes[s.selectedIndex]})();
+</script>
+<script src="../assets/embedding.js"></script>
+</body>
+</html>
+{% endraw %}
