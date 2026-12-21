@@ -1,0 +1,240 @@
+---
+title: "第五步：排名衰减权重，搜索名次怎样影响共识？"
+section: yg
+order: 5
+layout: none
+---
+{% raw %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第五步：排名衰减权重，搜索名次怎样影响共识？ · Lee Studio</title>
+<script>if(self!==top)document.documentElement.classList.add('embedded')</script>
+<link rel="stylesheet" href="../assets/reading.css">
+<style>button{background:white;border:1px solid #1113;border-radius:0;padding:9px 11px;color:#111;cursor:pointer;line-height:1.45;font:inherit;font-size:14px}
+button:hover{border-color:var(--blue)}
+button[aria-pressed=true],button.go{background:var(--blue);border-color:var(--blue);color:white}
+.opts,.head,.slider,.portion{display:flex;gap:7px;align-items:center}
+.opts{margin:12px 0;align-items:stretch}
+.opts button{flex:1;min-width:0;padding:8px 5px;line-height:1.5}
+.head{justify-content:space-between;flex-wrap:wrap}
+.head button{font-size:13px;padding:5px 9px}
+.slider{font-size:14px}
+.slider b{font-size:19px;color:var(--blue)}
+.slider input{flex:1;min-width:50px;width:80px}
+.lab,table,.readout,.fact{font-variant-numeric:tabular-nums}
+.lab{line-height:1.65;font-size:15px}
+.lab p{margin:9px 0}
+.lab small,.fact small{display:block}
+.lab output{margin:12px 0 0;white-space:normal}
+.lab output b,.lab summary,.key,summary{color:var(--blue)}
+.lab .cap,.cap{color:var(--blue);font-size:13px;font-weight:650}
+details{margin:14px 0;border-top:1px solid #2455ff30;padding-top:10px}
+summary{cursor:pointer;font-size:15px;font-weight:600}
+[lang=en]{font-family:Arial,sans-serif;line-height:1.55}
+.fact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#2455ff33;border:1px solid #2455ff30;margin:12px 0}
+.fact>div{background:white;text-align:center;padding:11px 4px}
+.fact strong{color:var(--blue);font-size:20px;display:block}
+.track{display:block;background:#2455ff12;height:7px}
+.track i,.portion i{display:block;height:100%;background:var(--blue);transition:width .25s ease}
+.portion{height:24px;gap:0;margin:12px 0}
+.portion i{font-style:normal;color:white;font-size:13px;text-align:center;line-height:24px;overflow:hidden}
+.portion i:nth-child(2){background:#a7bcff;color:#111}.portion i:nth-child(3){background:#111}
+#articles{background:white;margin:12px 0;padding:0 12px}
+.result{display:grid;grid-template-columns:22px minmax(0,1fr) 69px;gap:9px;align-items:center;padding:11px 0}
+.result+.result{border-top:1px solid #1112}
+.result b{font-size:14px}
+.result strong{text-align:right;color:var(--blue)}
+.result .track{margin-top:5px}
+.readout{background:#111;color:white;padding:12px 14px;margin:12px 0;line-height:1.6}
+.readout strong{display:block;color:white;font-size:18px}
+.steps{background:white;padding:12px 14px;margin:10px 0}
+.math{font:500 14px/1.8 ui-monospace,monospace;overflow-wrap:anywhere}
+table{margin:10px 0}
+th,td{text-align:right;padding:9px 6px}
+th:first-child,td:first-child{text-align:left;width:30%}
+td.best{color:var(--blue);font-weight:bold}
+td .track{height:5px;margin-top:4px}
+td .track i{margin-left:auto}
+td.dim .track i{background:#1118}
+tr.focus{background:#2455ff0a}
+.src{margin:0;padding:0;list-style:none}
+.src li{padding:10px 0;border-bottom:1px solid #1112;font-size:15px}
+.src li a{font-weight:600}
+.src small{display:block}
+#focusName{font-size:17px}
+@media(max-width:500px){button,.opts button,.head button{font-size:13px}.lab{padding:12px}.lab .head button{padding:5px 7px}.result{grid-template-columns:16px minmax(0,1fr) 58px;gap:5px}.result b,.result strong{font-size:13px}#articles{padding:0 7px}.slider{font-size:13px}th,td{font-size:12px;padding:9px 3px}.fact strong{font-size:16px}.fact small{font-size:12px}.math{font-size:13px}.opts{gap:4px}.steps{padding:10px}.fact>div{padding:10px 2px}}
+@media(prefers-reduced-motion:reduce){.track i,.portion i{transition:none}}
+</style>
+</head>
+<body>
+<header><a href="../#yg" target="_top">← Lee Studio · YG 门控方法解读</a><h1>第五步：排名衰减权重，搜索名次怎样影响共识？</h1></header>
+<main>
+<span class="kicker">YG 门控方法解读　/　05　　Momcozy · 婴儿监视器选购</span>
+<p class="lead">同一批三篇文章，昨天讲专用屏的文章排第一，今天讲室内信号的文章排第一。程序保存的观点句没有变化。我们要不要让它算出的整体重点跟着动？</p>
+<div class="call"><b>目标 Query</b><p lang="en">How do I choose a baby monitor for home and remote viewing?</p>在家和出门都想看画面，怎么选婴儿监视器？</div>
+<p>想看按名次加权的搜索结果，答案是要。YG 专利在实施例 1 的 S1 里给每篇搜索结果分配排名权重，再汇总它们谈的话题。先看这个做法给编辑带来什么变化。</p>
+<details open><summary>本次用哪三篇文章？</summary><ul class="src">
+<li><a href="https://momcozy.com/blogs/babycare/wifi-vs-non-wifi-baby-monitor" target="_blank" rel="noopener noreferrer">A · 专用屏与手机怎么选 ↗</a><small>文章比较在家用独立屏幕、出门用手机，以及两种方式都支持的机型。</small></li>
+<li><a href="https://momcozy.com/blogs/babycare/best-wifi-baby-monitor" target="_blank" rel="noopener noreferrer">B · 通过手机远程查看 ↗</a><small>文章从 App 使用场景入手，解释什么时候需要远程查看。</small></li>
+<li><a href="https://momcozy.com/blogs/news/baby-monitor-range-explained" target="_blank" rel="noopener noreferrer">C · 家里的信号能传多远 ↗</a><small>文章讨论墙体、楼层和房间布局，提醒读者区分空旷场地的距离和室内体验。</small></li>
+</ul>
+<p class="note">以上是 Momcozy 的真实文章，链接旁是中文概括。查询、名次、话题占比、段落分配均为教学模拟。没有抓取真实排名，也没有用模型给文章打分。三篇来自同一品牌，只用来演示算法。</p></details>
+<h2>先试一次，把第一名换掉</h2>
+<p>保持“保留一半”，交换第 1 和第 3 名。再选“平均分”换一次。你会看到，平均分时文章换了位置，话题占比却保持原样。</p>
+<div class="lab" id="ranking">
+<div class="head"><span class="cap">同三篇文章 · 教学模拟</span><button id="reset">恢复初始设置</button></div>
+<div class="opts" id="presets" role="group" aria-label="选择下一名保留比例"><button>平均分</button><button>保留 80%</button><button>保留一半</button><button>保留 25%</button></div>
+<label class="slider" for="keep">下一名保留上一名的<input id="keep" type="range" min="25" max="100" step="1" value="50"><b id="keepLabel"></b></label>
+<div id="articles"></div>
+<div class="head"><small>横条表示这篇文章的权重</small><button id="swap">交换第 1 和第 3 名</button></div>
+<div class="portion" id="portion" aria-hidden="true"></div>
+<small>把总影响看成一整条，三篇文章合计 100%。</small>
+<output id="live" for="keep" aria-live="polite"></output>
+<p class="cap">同一批内容，汇总后的话题占比</p>
+<table><thead><tr><th>话题</th><th>平均分配</th><th>当前设置</th></tr></thead><tbody id="mixTable"></tbody></table>
+<div class="readout"><small style="color:white">可以优先考虑的 H2</small><strong id="firstH2"></strong></div>
+<p id="rule"></p>
+<details><summary>展开三篇文章的模拟话题占比</summary>
+<p>每一行都加到 100%。比如 A 这篇，假设六成内容在谈家里的专用屏。上方滑块只改各篇对整体的影响，表里的数字不动。</p>
+<table><thead><tr><th>模拟内容</th><th>在家看屏幕</th><th>出门看手机</th><th>隔墙看信号</th></tr></thead><tbody>
+<tr><td>A · 屏幕</td><td>60%</td><td>25%</td><td>15%</td></tr>
+<tr><td>B · 手机</td><td>20%</td><td>65%</td><td>15%</td></tr>
+<tr><td>C · 范围</td><td>10%</td><td>10%</td><td>80%</td></tr>
+</tbody></table></details>
+</div>
+<p>排在前面是一条可以利用的信号，但它不证明文章可靠。尤其这里的三篇都来自 Momcozy，重复提到同一功能也只代表一家品牌的材料。做实际分析时，要保留来源，检查同域名重复和转载。</p>
+<h2>只记住一个旋钮，每往后一名还留多少？</h2>
+<p>让下一名保留 80%，前三名就拿到 1、0.8、0.64。让下一名保留 50%，就变成 1、0.5、0.25。比例越小，第一名对结果的影响越大。</p>
+<div class="lab">
+<div class="head"><b>跟着上面的设置算一遍</b><button class="restart">用默认例子</button></div>
+<div id="near" class="opts" role="group" aria-label="改变计算示例的保留比例"><button>平均分</button><button>保留 80%</button><button>保留一半</button><button>保留 25%</button></div><p id="which" class="note"></p>
+<div class="steps"><b>① 从 1 开始，往下乘</b>
+<p>第 1 名先记 1。每往后一名，就乘以 <b id="ratio"></b>。第 3 名要乘两次。</p>
+<div class="math" id="twice"></div></div>
+<div class="fact" id="raw"></div>
+<div class="steps"><b>② 原始值加起来</b><p class="math" id="formula"></p></div>
+<div class="steps"><b>③ 各自除以总和，换成百分比</b><p id="norm" class="math"></p></div>
+<small>这一步叫归一化。屏幕上保留部分小数，计算时使用完整数值，显示的百分比相加可能略有出入。</small>
+</div>
+<h2>专利里说的衰减系数 λ 是什么？</h2>
+<p>λ 读作 lambda。可以把它理解成控制权重掉得多快的旋钮。下面这套指数写法和本站 GEO 内容生产过程里的演示一致。λ 越大，下一名保留得越少。</p>
+<div class="call"><b>原文与教学演算的边界</b><p><a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener noreferrer">YG 专利 · 实施例 1，S1 ↗</a> 写明按搜索名次分配权重、用可配置系数控制衰减，再归一化。公开网页在此处的公式未完整显示。下方用指数衰减演示一种实现，不能据此断定专利的原式或实际参数。</p></div>
+<div class="lab">
+<b>点一个名次，算这一篇的权重</b>
+<div class="opts" id="trace" role="group" aria-label="选择名次"><button>第 1 名</button><button>第 2 名</button><button>第 3 名</button></div>
+<p>先用保留比例算出 λ。用默认的一半举例，λ = −ln(0.5) ≈ 0.6931。ln 和 exp 是一对反向运算。</p>
+<div id="atLambda" class="opts" role="group" aria-label="改变衰减系数"><button>λ = 0</button><button>λ ≈ 0.22</button><button>λ ≈ 0.69</button><button>λ ≈ 1.39</button></div><div class="math steps" id="exp"></div>
+<p><b>第 r 名的原始值 = exp[−λ × (r − 1)]</b></p>
+<p>为什么减 1？第一名是起点，没有往后走，所以乘零次。第三名走了两步，就连续乘两次保留比例。试试下方的四个 λ，所有设置会同步变化。</p>
+<div id="log" class="readout math" aria-live="polite"></div>
+<small>公式里的 exp(x) 就是 e 的 x 次方。你也可以直接用“保留比例的 r − 1 次方”得到同一结果。</small>
+</div>
+<h2>同一个排名权重，后面会用两次</h2>
+<p><b>第一次，看话题。</b> 假设每篇都已把各条观点汇总成三个话题的占比。拿每篇的话题占比乘整篇权重，再把所有文章加起来。这样就能看到整个样本在谈什么。</p>
+<div class="lab">
+<b>挑一个话题，看每一篇贡献了多少</b>
+<div class="opts" id="selectTopic" role="group" aria-label="查看话题贡献"><button>在家看屏幕</button><button>出门看手机</button><button>隔墙看信号</button></div>
+<table><thead><tr><th>文章</th><th>整篇权重</th><th>篇内占比</th><th>贡献</th></tr></thead><tbody id="explainMix"></tbody></table>
+<div class="readout math" id="contrib"></div>
+<small>每一行横着乘，最后一列竖着加。切换话题只会改变所查看的那一列，文章权重不变。</small>
+</div>
+<details><summary>对照专利里的宏观共识语义分布</summary><p>用 P₁、P₂、P₃ 表示三篇文章各自的话题分布，用 w₁、w₂、w₃ 表示归一化后的排名权重。整体分布就是 w₁P₁ + w₂P₂ + w₃P₃。上面的表格一次只展开一个话题。</p><p>专利还讲到如何从每句话的概念分布汇总到文章，并做平滑处理。这里直接给出模拟的文章分布，只看排名怎样影响汇总。</p></details>
+<p><b>第二次，看具体观点。</b> 如果一篇有 20 句话，每一句都拿走整篇的份额，长文章就会被重复计算。我们用一个简单例子，先给文章分配份额，再在它内部拆分。</p>
+<div class="lab">
+<div class="head"><b>一篇文章里只有两段，每段各有一个观点</b><button class="restart">恢复默认</button></div>
+<p>沿用上方选择的名次和文章。切换名次，看看同样的篇内比例最终能分到多少。</p>
+<div class="opts" id="rankAgain" role="group" aria-label="查看该名次的观点权重"><button>第 1 名</button><button>第 2 名</button><button>第 3 名</button></div>
+<b id="focusName"></b><p lang="en" id="sentence"></p>
+<small>英文句子为教学概括。假设编辑给这一段分配如下比例。</small>
+<div class="opts" id="para" role="group" aria-label="所选段落在文章内的比例"><button>占全篇 50%</button><button>占全篇 60%</button><button>占全篇 80%</button></div>
+<div class="readout"><span>整篇权重 × 段落份额</span><strong id="micro"></strong></div>
+<p id="remainder"></p>
+<small>专利描述观点权重会考虑来源文档和段落的重要性。这里使用两段、各一句、份额相乘的简化分配，和上方话题占比是两个不同的例子。</small>
+</div>
+<h2>自己的内容流程里，λ 怎么选？</h2>
+<p>先固定一个英文查询，记下地区、语言、设备、时间、名次和原始网址。然后用同一批页面分别试平均分、保留 80%、保留一半。默认一半是为了算起来方便，不是通用推荐值。</p>
+<p>如果几个设置下都在强调同一问题，可以优先核对它。若只改一点点，首要话题就换了，说明大纲对参数很敏感。先扩大样本、查重复来源、再对照读者原话。别把选中的参数当成搜索引擎的内部规则。</p>
+<div class="call"><b>把这一步放回业务流程</b><p>向量化让相近的材料更容易找到。排名权重让我们汇总时保留名次信息。最后真正落笔，仍要回到原文和读者的问题上。</p></div>
+<p><a href="../#rank-decay" target="_top">回到第五节 · 不同 H2 该先读哪篇？</a></p><p><a href="../#yg-vector" target="_top">← 第四节 · 语义向量化</a></p>
+</main>
+<footer><b>原文与演示</b><a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener noreferrer">YG 专利 · S1 ↗</a>
+<a href="https://momcozy.com/blogs/babycare/wifi-vs-non-wifi-baby-monitor" target="_blank" rel="noopener noreferrer">Momcozy · 连接方式 ↗</a>
+<a href="https://momcozy.com/blogs/babycare/best-wifi-baby-monitor" target="_blank" rel="noopener noreferrer">Momcozy · App ↗</a>
+<a href="https://momcozy.com/blogs/news/baby-monitor-range-explained" target="_blank" rel="noopener noreferrer">Momcozy · 室内范围 ↗</a>
+<a href="../#process" target="_top">GEO 内容生产过程</a></footer>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const names=['A · 专用屏与手机','B · 手机远程查看','C · 室内信号范围'];
+const topics=['在家看屏幕','出门看手机','隔墙看信号'];
+const share=[[.60,.25,.15],[.20,.65,.15],[.10,.10,.80]];
+const ledes=['在家用专用屏，什么时候还需要 Wi-Fi？','出门后想用手机查看，哪些功能依赖网络？','隔一堵墙、换一个楼层，连接还稳吗？'];
+const queries=['Do I need Wi-Fi to use a baby monitor at home?','Can I check a baby monitor on my phone away from home?','Will a baby monitor work through walls?'];
+const source=[0,1,2];
+const editor=['A 对比了家里的专用屏和手机查看方式。实际写作还要确认具体型号离线能用哪些功能。','B 专门讲 App 和外出查看。写之前再核对具体型号的联网要求。','C 讨论了墙体和房间对信号的影响。写实测距离还需要相同户型、墙体和设备的测试数据。'];
+const sum=a=>a.reduce((s,x)=>s+x,0),fmt=(x,n=4)=>x.toFixed(n),pct=x=>fmt(x*100,2)+'%',best=a=>a.indexOf(Math.max(...a));
+const bar=x=>'<span class="track"><i style="width:'+100*x+'%"></i></span>';
+const group=(id,i)=>$(id).querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',i===k));
+let swapped=false,topic=0,example=0,rank=0,part=0.6;
+function show(){
+ const q=Number($('keep').value)/100,lambda=q===1?0:-Math.log(q);
+ const order=swapped?[2,1,0]:[0,1,2];
+ const raw=[1,q,q*q],total=sum(raw),w=raw.map(x=>x/total);
+ const base=topics.map((_,k)=>sum(share.map(a=>a[k]))/3);
+ const focus=topics.map((_,k)=>sum(order.map((id,j)=>share[id][k]*w[j])));
+ const doc=order[rank],r=order.indexOf(source[example]);
+ $('keepLabel').textContent=Math.round(q*100)+'%';
+ $('keep').setAttribute('aria-valuetext','下一名保留上一名的 '+Math.round(q*100)+'%');
+ for(const id of ['presets','near','atLambda'])if($(id))group(id,[1,.8,.5,.25].indexOf(q));
+ $('swap').textContent=swapped?'恢复 A、B、C 顺序':'交换第 1 和第 3 名';
+ $('articles').innerHTML=order.map((id,j)=>'<div class="result"><span>'+(j+1)+'</span><div><b>'+names[id]+'</b>'+bar(w[j])+'</div><strong>'+pct(w[j])+'</strong></div>').join('');
+ $('portion').innerHTML=w.map((x,j)=>'<i style="width:'+100*x+'%" title="'+names[order[j]]+' '+pct(x)+'">'+'ABC'[order[j]]+'</i>').join('');
+ $('live').innerHTML='<b>'+(q===1?'平均分配':'第 1 名占 '+pct(w[0]))+'</b>　'+(q===1?'不看名次，三篇各占三分之一。':names[order[0]]+' 的影响约为第 3 名的 '+fmt(w[0]/w[2],2)+' 倍。')+'<br>按当前设置，“'+topics[best(focus)]+'”占比最高，约 '+pct(Math.max(...focus))+'。';
+ $('mixTable').innerHTML=topics.map((t,k)=>'<tr><td>'+t+'</td><td class="dim">'+pct(base[k])+bar(base[k])+'</td><td class="'+(best(focus)===k?'best':'')+'">'+pct(focus[k])+bar(focus[k])+'</td></tr>').join('');
+ $('firstH2').textContent=ledes[best(focus)];
+ $('rule').textContent=q===1?'三篇都算一份。若给它们换个次序，右边的结果也一样。':'先核对这个问题是否符合读者的实际场景。写大纲时可以优先展开它，其他两项仍要逐一检查。';
+ $('raw').innerHTML=order.map((id,j)=>'<div><small>第 '+(j+1)+' 名 · '+'ABC'[id]+'</small><strong>'+fmt(raw[j])+'</strong><small>'+pct(w[j])+'</small></div>').join('');
+ $('formula').textContent=raw.map(v=>fmt(v)).join(' + ')+' = '+fmt(total);
+ $('norm').innerHTML=w.map((v,j)=>'第 '+(j+1)+' 名　'+fmt(raw[j])+' ÷ '+fmt(total)+' ≈ '+pct(v)).join('<br>');
+ $('ratio').textContent=fmt(q,2);
+ $('twice').textContent='1 × '+fmt(q,2)+' × '+fmt(q,2)+' = '+fmt(raw[2]);
+ $('which').textContent='当前跟着上面的排名变化。第 1 名是 '+names[order[0]]+'。';
+ group('selectTopic',topic);
+ $('explainMix').innerHTML=order.map((id,j)=>'<tr><td>'+'ABC'[id]+' · 第 '+(j+1)+'</td><td>'+pct(w[j])+'</td><td>'+Math.round(100*share[id][topic])+'%</td><td>'+pct(share[id][topic]*w[j])+'</td></tr>').join('');
+ $('contrib').textContent=topics[topic]+'合计　'+order.map((id,j)=>pct(share[id][topic]*w[j])).join(' + ')+' ≈ '+pct(focus[topic]);
+ if($('questions')){
+  group('questions',example);
+  $('ask').textContent=queries[example];
+  $('pick').textContent='先读 '+names[source[example]]+'　·　当前排第 '+(r+1)+'，占 '+pct(w[r]);
+  $('advice').textContent=editor[example];
+ }
+ if($('trace')){
+  group('trace',rank);group('rankAgain',rank);
+  $('exp').textContent='λ ≈ '+fmt(lambda,6)+'，e 的 −λ 次方 = '+fmt(q,2);
+  $('log').innerHTML='第 '+(rank+1)+' 名，往后走了 '+rank+' 步。<br>原始值 = exp(−'+fmt(lambda,6)+' × '+rank+') ≈ '+fmt(raw[rank])+'<br>最后占比 = '+fmt(raw[rank])+' ÷ '+fmt(total)+' ≈ '+pct(w[rank]);
+  group('para',[.5,.6,.8].indexOf(part));
+  $('focusName').textContent=names[doc]+' · 第 '+(rank+1)+' 名';
+  $('sentence').textContent=['The article compares a dedicated screen with app viewing.','The article covers remote viewing through a phone app.','The article discusses how walls affect indoor range.'][doc];
+  $('micro').textContent=pct(w[rank])+' × '+Math.round(part*100)+'% ≈ '+pct(w[rank]*part);
+  $('remainder').textContent='另一段分到 '+pct(w[rank]*(1-part))+'。两段合起来仍是这篇文章的 '+pct(w[rank])+'。';
+ }
+}
+function bind(id,fn){if($(id))$(id).querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{fn(i);show()})}
+for(const id of ['presets','near','atLambda'])bind(id,i=>$('keep').value=[100,80,50,25][i]);
+bind('questions',i=>example=i);bind('selectTopic',i=>topic=i);
+bind('trace',i=>rank=i);bind('rankAgain',i=>rank=i);bind('para',i=>part=[.5,.6,.8][i]);
+$('swap').onclick=()=>{swapped=!swapped;show()};
+$('keep').oninput=show;
+$('reset').onclick=()=>{swapped=false;topic=0;example=0;rank=0;part=.6;$('keep').value=50;show()};
+document.querySelectorAll('.restart').forEach(b=>b.onclick=()=>$('reset').click());
+show();
+})();
+
+</script>
+</body>
+</html>
+{% endraw %}

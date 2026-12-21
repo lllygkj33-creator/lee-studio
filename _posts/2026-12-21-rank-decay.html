@@ -1,0 +1,224 @@
+---
+title: "排名衰减权重：前三篇文章，为什么不各算三分之一？"
+section: consensus
+order: 5
+layout: none
+---
+{% raw %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>排名衰减权重：前三篇文章，为什么不各算三分之一？ · Lee Studio</title>
+<script>if(self!==top)document.documentElement.classList.add('embedded')</script>
+<link rel="stylesheet" href="../assets/reading.css">
+<style>button{background:white;border:1px solid #1113;border-radius:0;padding:9px 11px;color:#111;cursor:pointer;line-height:1.45;font:inherit;font-size:14px}
+button:hover{border-color:var(--blue)}
+button[aria-pressed=true],button.go{background:var(--blue);border-color:var(--blue);color:white}
+.opts,.head,.slider,.portion{display:flex;gap:7px;align-items:center}
+.opts{margin:12px 0;align-items:stretch}
+.opts button{flex:1;min-width:0;padding:8px 5px;line-height:1.5}
+.head{justify-content:space-between;flex-wrap:wrap}
+.head button{font-size:13px;padding:5px 9px}
+.slider{font-size:14px}
+.slider b{font-size:19px;color:var(--blue)}
+.slider input{flex:1;min-width:50px;width:80px}
+.lab,table,.readout,.fact{font-variant-numeric:tabular-nums}
+.lab{line-height:1.65;font-size:15px}
+.lab p{margin:9px 0}
+.lab small,.fact small{display:block}
+.lab output{margin:12px 0 0;white-space:normal}
+.lab output b,.lab summary,.key,summary{color:var(--blue)}
+.lab .cap,.cap{color:var(--blue);font-size:13px;font-weight:650}
+details{margin:14px 0;border-top:1px solid #2455ff30;padding-top:10px}
+summary{cursor:pointer;font-size:15px;font-weight:600}
+[lang=en]{font-family:Arial,sans-serif;line-height:1.55}
+.fact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#2455ff33;border:1px solid #2455ff30;margin:12px 0}
+.fact>div{background:white;text-align:center;padding:11px 4px}
+.fact strong{color:var(--blue);font-size:20px;display:block}
+.track{display:block;background:#2455ff12;height:7px}
+.track i,.portion i{display:block;height:100%;background:var(--blue);transition:width .25s ease}
+.portion{height:24px;gap:0;margin:12px 0}
+.portion i{font-style:normal;color:white;font-size:13px;text-align:center;line-height:24px;overflow:hidden}
+.portion i:nth-child(2){background:#a7bcff;color:#111}.portion i:nth-child(3){background:#111}
+#articles{background:white;margin:12px 0;padding:0 12px}
+.result{display:grid;grid-template-columns:22px minmax(0,1fr) 69px;gap:9px;align-items:center;padding:11px 0}
+.result+.result{border-top:1px solid #1112}
+.result b{font-size:14px}
+.result strong{text-align:right;color:var(--blue)}
+.result .track{margin-top:5px}
+.readout{background:#111;color:white;padding:12px 14px;margin:12px 0;line-height:1.6}
+.readout strong{display:block;color:white;font-size:18px}
+.steps{background:white;padding:12px 14px;margin:10px 0}
+.math{font:500 14px/1.8 ui-monospace,monospace;overflow-wrap:anywhere}
+table{margin:10px 0}
+th,td{text-align:right;padding:9px 6px}
+th:first-child,td:first-child{text-align:left;width:30%}
+td.best{color:var(--blue);font-weight:bold}
+td .track{height:5px;margin-top:4px}
+td .track i{margin-left:auto}
+td.dim .track i{background:#1118}
+tr.focus{background:#2455ff0a}
+.src{margin:0;padding:0;list-style:none}
+.src li{padding:10px 0;border-bottom:1px solid #1112;font-size:15px}
+.src li a{font-weight:600}
+.src small{display:block}
+#focusName{font-size:17px}
+@media(max-width:500px){button,.opts button,.head button{font-size:13px}.lab{padding:12px}.lab .head button{padding:5px 7px}.result{grid-template-columns:16px minmax(0,1fr) 58px;gap:5px}.result b,.result strong{font-size:13px}#articles{padding:0 7px}.slider{font-size:13px}th,td{font-size:12px;padding:9px 3px}.fact strong{font-size:16px}.fact small{font-size:12px}.math{font-size:13px}.opts{gap:4px}.steps{padding:10px}.fact>div{padding:10px 2px}}
+@media(prefers-reduced-motion:reduce){.track i,.portion i{transition:none}}
+</style>
+</head>
+<body>
+<header><a href="../#consensus" target="_top">← Lee Studio · 共识语义场</a><h1>排名衰减权重：前三篇文章，为什么不各算三分之一？</h1></header>
+<main>
+<span class="kicker">共识语义场　/　05　　Momcozy · 婴儿监视器选购</span>
+<p class="lead">你准备写一篇婴儿监视器选购指南。编辑问你，开头先讲“在家用专用屏”，还是先讲“隔了两堵墙还能不能看到画面”？</p>
+<div class="call"><b>目标 Query</b><p lang="en">How do I choose a baby monitor for home and remote viewing?</p>在家和出门都想看画面，怎么选婴儿监视器？</div>
+<p>上一节写圣诞礼物，我们学会了按 H2 找资料。今天换到定大纲这一步。假设眼前有三篇相关的文章，你想知道<b>排在前面的结果更集中地回答了什么问题</b>。</p>
+<h2>为什么不直接把三篇平均一下？</h2>
+<p>先看这三篇 Momcozy 文章。假设搜索结果刚好按 A、B、C 排列。</p>
+<ul class="src">
+<li><a href="https://momcozy.com/blogs/babycare/wifi-vs-non-wifi-baby-monitor" target="_blank" rel="noopener noreferrer">A · 专用屏与手机怎么选 ↗</a><small>文章比较在家用独立屏幕、出门用手机，以及两种方式都支持的机型。</small></li>
+<li><a href="https://momcozy.com/blogs/babycare/best-wifi-baby-monitor" target="_blank" rel="noopener noreferrer">B · 通过手机远程查看 ↗</a><small>文章从 App 使用场景入手，解释什么时候需要远程查看。</small></li>
+<li><a href="https://momcozy.com/blogs/news/baby-monitor-range-explained" target="_blank" rel="noopener noreferrer">C · 家里的信号能传多远 ↗</a><small>文章讨论墙体、楼层和房间布局，提醒读者区分空旷场地的距离和室内体验。</small></li>
+</ul>
+<p class="note">以上是 Momcozy 的真实文章，链接旁是中文概括。查询、名次、话题占比、段落分配均为教学模拟。没有抓取真实排名，也没有用模型给文章打分。三篇来自同一品牌，只用来演示算法。</p>
+<p>如果你只想了解这三篇平均讲了什么，各算三分之一就够了。可你若想知道读者打开靠前结果时，更容易先读到哪类内容，平均分就漏掉了一条信息，<b>哪篇排在前面</b>。把 A 和 C 交换，平均数永远不变。</p>
+<p>所以我们给每篇一个份额。排得越靠后，参与汇总的份额越小。这就叫<b>排名衰减权重</b>。它表达的是我们决定让靠前的文章多影响一点，无法从中读出真实点击率。</p>
+<h2>只换名次，大纲的开头会变吗？</h2>
+<p>先点“平均分”，再点“保留一半”，最后交换第 1 和第 3 名。看下方的黑色区域，哪一个 H2 会排到前面？</p>
+<div class="lab" id="ranking">
+<div class="head"><span class="cap">同三篇文章 · 教学模拟</span><button id="reset">恢复初始设置</button></div>
+<div class="opts" id="presets" role="group" aria-label="选择下一名保留比例"><button>平均分</button><button>保留 80%</button><button>保留一半</button><button>保留 25%</button></div>
+<label class="slider" for="keep">下一名保留上一名的<input id="keep" type="range" min="25" max="100" step="1" value="50"><b id="keepLabel"></b></label>
+<div id="articles"></div>
+<div class="head"><small>横条表示这篇文章的权重</small><button id="swap">交换第 1 和第 3 名</button></div>
+<div class="portion" id="portion" aria-hidden="true"></div>
+<small>把总影响看成一整条，三篇文章合计 100%。</small>
+<output id="live" for="keep" aria-live="polite"></output>
+<p class="cap">同一批内容，汇总后的话题占比</p>
+<table><thead><tr><th>话题</th><th>平均分配</th><th>当前设置</th></tr></thead><tbody id="mixTable"></tbody></table>
+<div class="readout"><small style="color:white">可以优先考虑的 H2</small><strong id="firstH2"></strong></div>
+<p id="rule"></p>
+<details><summary>展开三篇文章的模拟话题占比</summary>
+<p>每一行都加到 100%。比如 A 这篇，假设六成内容在谈家里的专用屏。上方滑块只改各篇对整体的影响，表里的数字不动。</p>
+<table><thead><tr><th>模拟内容</th><th>在家看屏幕</th><th>出门看手机</th><th>隔墙看信号</th></tr></thead><tbody>
+<tr><td>A · 屏幕</td><td>60%</td><td>25%</td><td>15%</td></tr>
+<tr><td>B · 手机</td><td>20%</td><td>65%</td><td>15%</td></tr>
+<tr><td>C · 范围</td><td>10%</td><td>10%</td><td>80%</td></tr>
+</tbody></table></details>
+</div>
+<p>按最初的 A、B、C 顺序，平均算时，“隔墙看信号”以 36.67% 排第一。换成每名保留一半，“在家看屏幕”升到 41.43%，排到第一。三篇文章一个字都没变，变化来自我们给每篇分了多少份。</p>
+<div class="call"><b>写稿时怎么用？</b><p>我会在开头先问读者，在家看还是在外面看？再用一节讲户型和隔墙距离。假如读者明确住在两层住宅，我会把信号问题提前，即使讲信号的文章只排第三。</p>41.43% 是模拟样本里一个话题的加权占比，跟文章要写多少字没有固定关系。</div>
+<h2>57.14%、28.57%、14.29% 是怎么算的？</h2>
+<p>想象桌上有 7 张票。第 1 名拿 4 张，第 2 名拿 2 张，第 3 名拿 1 张。每往后一名就减半。第 1 名拿了 4 ÷ 7，也就是 57.14%。</p>
+<p>电脑用的比例一样，只是把 4、2、1 都除以 4，写成 1、0.5、0.25。<b>“保留一半”指下一名拿上一名的一半。</b> 第一名最后占多少，要等三篇都分完才知道。</p>
+<div class="lab">
+<div class="head"><b>跟着上面的设置算一遍</b><button class="restart">用默认例子</button></div>
+<div id="near" class="opts" role="group" aria-label="改变计算示例的保留比例"><button>平均分</button><button>保留 80%</button><button>保留一半</button><button>保留 25%</button></div><p id="which" class="note"></p>
+<div class="steps"><b>① 从 1 开始，往下乘</b>
+<p>第 1 名先记 1。每往后一名，就乘以 <b id="ratio"></b>。第 3 名要乘两次。</p>
+<div class="math" id="twice"></div></div>
+<div class="fact" id="raw"></div>
+<div class="steps"><b>② 原始值加起来</b><p class="math" id="formula"></p></div>
+<div class="steps"><b>③ 各自除以总和，换成百分比</b><p id="norm" class="math"></p></div>
+<small>这一步叫归一化。屏幕上保留部分小数，计算时使用完整数值，显示的百分比相加可能略有出入。</small>
+</div>
+<h2>文章占 57.14%，话题为什么只占 41.43%？</h2>
+<p>因为整篇 A 还讲了其他内容。用默认例子，A 占所有文章的 57.14%，里面只有 60% 在讲“在家看屏幕”。它给这个话题贡献了约 34.29 个百分点。再加上 B 和 C 的贡献，才有 41.43%。</p>
+<div class="lab">
+<b>挑一个话题，看每一篇贡献了多少</b>
+<div class="opts" id="selectTopic" role="group" aria-label="查看话题贡献"><button>在家看屏幕</button><button>出门看手机</button><button>隔墙看信号</button></div>
+<table><thead><tr><th>文章</th><th>整篇权重</th><th>篇内占比</th><th>贡献</th></tr></thead><tbody id="explainMix"></tbody></table>
+<div class="readout math" id="contrib"></div>
+<small>每一行横着乘，最后一列竖着加。切换话题只会改变所查看的那一列，文章权重不变。</small>
+</div>
+<h2>排第三的资料，写具体 H2 时能先读吗？</h2>
+<p>当然可以。试着切换下面的 H2。三篇的搜索名次沿用上方设置，编辑优先打开的文章却会变。</p>
+<div class="lab">
+<div id="questions" class="opts" role="group" aria-label="选择 H2"><button>在家看</button><button>外出看</button><button>隔墙看</button></div>
+<p id="ask" lang="en"></p><div class="readout" id="pick"></div><p id="advice" aria-live="polite"></p>
+<small>这里由编辑按内容选材。回到第四节，向量相似度可以帮你找出先读的几段。</small>
+</div>
+<div class="call"><b>下次写文章时，分两次做决定。</b><p>定大纲，先看靠前页面反复讲了哪些问题。写到一个具体 H2，再去完整资料库找最能回答它的原文。涉及设备功能或测试数据，还要核对型号、条件和来源。</p>如果为某个 H2 重新搜了一次，得到的就是另一张排名表。别把主问题下的名次搬过去。</div>
+<p><a href="../#yg-rank-decay" target="_top">接着看 YG 第五步 · λ 怎样控制衰减？</a></p><p><a href="../#semantic-vector" target="_top">← 第四节 · 语义向量化</a></p>
+</main>
+<footer><b>原文与演示</b><a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener noreferrer">YG 专利 · S1 ↗</a>
+<a href="https://momcozy.com/blogs/babycare/wifi-vs-non-wifi-baby-monitor" target="_blank" rel="noopener noreferrer">Momcozy · 连接方式 ↗</a>
+<a href="https://momcozy.com/blogs/babycare/best-wifi-baby-monitor" target="_blank" rel="noopener noreferrer">Momcozy · App ↗</a>
+<a href="https://momcozy.com/blogs/news/baby-monitor-range-explained" target="_blank" rel="noopener noreferrer">Momcozy · 室内范围 ↗</a>
+<a href="../#process" target="_top">GEO 内容生产过程</a></footer>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const names=['A · 专用屏与手机','B · 手机远程查看','C · 室内信号范围'];
+const topics=['在家看屏幕','出门看手机','隔墙看信号'];
+const share=[[.60,.25,.15],[.20,.65,.15],[.10,.10,.80]];
+const ledes=['在家用专用屏，什么时候还需要 Wi-Fi？','出门后想用手机查看，哪些功能依赖网络？','隔一堵墙、换一个楼层，连接还稳吗？'];
+const queries=['Do I need Wi-Fi to use a baby monitor at home?','Can I check a baby monitor on my phone away from home?','Will a baby monitor work through walls?'];
+const source=[0,1,2];
+const editor=['A 对比了家里的专用屏和手机查看方式。实际写作还要确认具体型号离线能用哪些功能。','B 专门讲 App 和外出查看。写之前再核对具体型号的联网要求。','C 讨论了墙体和房间对信号的影响。写实测距离还需要相同户型、墙体和设备的测试数据。'];
+const sum=a=>a.reduce((s,x)=>s+x,0),fmt=(x,n=4)=>x.toFixed(n),pct=x=>fmt(x*100,2)+'%',best=a=>a.indexOf(Math.max(...a));
+const bar=x=>'<span class="track"><i style="width:'+100*x+'%"></i></span>';
+const group=(id,i)=>$(id).querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',i===k));
+let swapped=false,topic=0,example=0,rank=0,part=0.6;
+function show(){
+ const q=Number($('keep').value)/100,lambda=q===1?0:-Math.log(q);
+ const order=swapped?[2,1,0]:[0,1,2];
+ const raw=[1,q,q*q],total=sum(raw),w=raw.map(x=>x/total);
+ const base=topics.map((_,k)=>sum(share.map(a=>a[k]))/3);
+ const focus=topics.map((_,k)=>sum(order.map((id,j)=>share[id][k]*w[j])));
+ const doc=order[rank],r=order.indexOf(source[example]);
+ $('keepLabel').textContent=Math.round(q*100)+'%';
+ $('keep').setAttribute('aria-valuetext','下一名保留上一名的 '+Math.round(q*100)+'%');
+ for(const id of ['presets','near','atLambda'])if($(id))group(id,[1,.8,.5,.25].indexOf(q));
+ $('swap').textContent=swapped?'恢复 A、B、C 顺序':'交换第 1 和第 3 名';
+ $('articles').innerHTML=order.map((id,j)=>'<div class="result"><span>'+(j+1)+'</span><div><b>'+names[id]+'</b>'+bar(w[j])+'</div><strong>'+pct(w[j])+'</strong></div>').join('');
+ $('portion').innerHTML=w.map((x,j)=>'<i style="width:'+100*x+'%" title="'+names[order[j]]+' '+pct(x)+'">'+'ABC'[order[j]]+'</i>').join('');
+ $('live').innerHTML='<b>'+(q===1?'平均分配':'第 1 名占 '+pct(w[0]))+'</b>　'+(q===1?'不看名次，三篇各占三分之一。':names[order[0]]+' 的影响约为第 3 名的 '+fmt(w[0]/w[2],2)+' 倍。')+'<br>按当前设置，“'+topics[best(focus)]+'”占比最高，约 '+pct(Math.max(...focus))+'。';
+ $('mixTable').innerHTML=topics.map((t,k)=>'<tr><td>'+t+'</td><td class="dim">'+pct(base[k])+bar(base[k])+'</td><td class="'+(best(focus)===k?'best':'')+'">'+pct(focus[k])+bar(focus[k])+'</td></tr>').join('');
+ $('firstH2').textContent=ledes[best(focus)];
+ $('rule').textContent=q===1?'三篇都算一份。若给它们换个次序，右边的结果也一样。':'先核对这个问题是否符合读者的实际场景。写大纲时可以优先展开它，其他两项仍要逐一检查。';
+ $('raw').innerHTML=order.map((id,j)=>'<div><small>第 '+(j+1)+' 名 · '+'ABC'[id]+'</small><strong>'+fmt(raw[j])+'</strong><small>'+pct(w[j])+'</small></div>').join('');
+ $('formula').textContent=raw.map(v=>fmt(v)).join(' + ')+' = '+fmt(total);
+ $('norm').innerHTML=w.map((v,j)=>'第 '+(j+1)+' 名　'+fmt(raw[j])+' ÷ '+fmt(total)+' ≈ '+pct(v)).join('<br>');
+ $('ratio').textContent=fmt(q,2);
+ $('twice').textContent='1 × '+fmt(q,2)+' × '+fmt(q,2)+' = '+fmt(raw[2]);
+ $('which').textContent='当前跟着上面的排名变化。第 1 名是 '+names[order[0]]+'。';
+ group('selectTopic',topic);
+ $('explainMix').innerHTML=order.map((id,j)=>'<tr><td>'+'ABC'[id]+' · 第 '+(j+1)+'</td><td>'+pct(w[j])+'</td><td>'+Math.round(100*share[id][topic])+'%</td><td>'+pct(share[id][topic]*w[j])+'</td></tr>').join('');
+ $('contrib').textContent=topics[topic]+'合计　'+order.map((id,j)=>pct(share[id][topic]*w[j])).join(' + ')+' ≈ '+pct(focus[topic]);
+ if($('questions')){
+  group('questions',example);
+  $('ask').textContent=queries[example];
+  $('pick').textContent='先读 '+names[source[example]]+'　·　当前排第 '+(r+1)+'，占 '+pct(w[r]);
+  $('advice').textContent=editor[example];
+ }
+ if($('trace')){
+  group('trace',rank);group('rankAgain',rank);
+  $('exp').textContent='λ ≈ '+fmt(lambda,6)+'，e 的 −λ 次方 = '+fmt(q,2);
+  $('log').innerHTML='第 '+(rank+1)+' 名，往后走了 '+rank+' 步。<br>原始值 = exp(−'+fmt(lambda,6)+' × '+rank+') ≈ '+fmt(raw[rank])+'<br>最后占比 = '+fmt(raw[rank])+' ÷ '+fmt(total)+' ≈ '+pct(w[rank]);
+  group('para',[.5,.6,.8].indexOf(part));
+  $('focusName').textContent=names[doc]+' · 第 '+(rank+1)+' 名';
+  $('sentence').textContent=['The article compares a dedicated screen with app viewing.','The article covers remote viewing through a phone app.','The article discusses how walls affect indoor range.'][doc];
+  $('micro').textContent=pct(w[rank])+' × '+Math.round(part*100)+'% ≈ '+pct(w[rank]*part);
+  $('remainder').textContent='另一段分到 '+pct(w[rank]*(1-part))+'。两段合起来仍是这篇文章的 '+pct(w[rank])+'。';
+ }
+}
+function bind(id,fn){if($(id))$(id).querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{fn(i);show()})}
+for(const id of ['presets','near','atLambda'])bind(id,i=>$('keep').value=[100,80,50,25][i]);
+bind('questions',i=>example=i);bind('selectTopic',i=>topic=i);
+bind('trace',i=>rank=i);bind('rankAgain',i=>rank=i);bind('para',i=>part=[.5,.6,.8][i]);
+$('swap').onclick=()=>{swapped=!swapped;show()};
+$('keep').oninput=show;
+$('reset').onclick=()=>{swapped=false;topic=0;example=0;rank=0;part=.6;$('keep').value=50;show()};
+document.querySelectorAll('.restart').forEach(b=>b.onclick=()=>$('reset').click());
+show();
+})();
+
+</script>
+</body>
+</html>
+{% endraw %}
