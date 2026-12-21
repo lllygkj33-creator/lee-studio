@@ -68,6 +68,7 @@ tr.focus{background:#2455ff0a}
 @media(max-width:500px){button,.opts button,.head button{font-size:13px}.lab{padding:12px}.lab .head button{padding:5px 7px}.result{grid-template-columns:16px minmax(0,1fr) 58px;gap:5px}.result b,.result strong{font-size:13px}#articles{padding:0 7px}.slider{font-size:13px}th,td{font-size:12px;padding:9px 3px}.fact strong{font-size:16px}.fact small{font-size:12px}.math{font-size:13px}.opts{gap:4px}.steps{padding:10px}.fact>div{padding:10px 2px}}
 @media(prefers-reduced-motion:reduce){.track i,.portion i{transition:none}}
 </style>
+<link rel="stylesheet" href="../assets/serp-sampling.css">
 </head>
 <body>
 <header><a href="../#consensus" target="_top">← Lee Studio · 共识语义场</a><h1>排名衰减权重：前三篇文章，为什么不各算三分之一？</h1></header>
@@ -84,8 +85,9 @@ tr.focus{background:#2455ff0a}
 <li><a href="https://momcozy.com/blogs/news/baby-monitor-range-explained" target="_blank" rel="noopener noreferrer">C · 家里的信号能传多远 ↗</a><small>文章讨论墙体、楼层和房间布局，提醒读者区分空旷场地的距离和室内体验。</small></li>
 </ul>
 <p class="note">以上是 Momcozy 的真实文章，链接旁是中文概括。查询、名次、话题占比、段落分配均为教学模拟。没有抓取真实排名，也没有用模型给文章打分。三篇来自同一品牌，只用来演示算法。</p>
-<p>如果你只想了解这三篇平均讲了什么，各算三分之一就够了。可你若想知道读者打开靠前结果时，更容易先读到哪类内容，平均分就漏掉了一条信息，<b>哪篇排在前面</b>。把 A 和 C 交换，平均数永远不变。</p>
-<p>所以我们给每篇一个份额。排得越靠后，参与汇总的份额越小。这就叫<b>排名衰减权重</b>。它表达的是我们决定让靠前的文章多影响一点，无法从中读出真实点击率。</p>
+<p>你已经知道第一名排在第二名前面。可第一名应该多算一点，还是多算一倍？<b>名次只告诉我们顺序，没告诉我们差多少。</b></p>
+<p>只想知道这三篇平均讲了什么，可以各算三分之一。想让靠前结果更有影响，就要给程序一个明确的分配办法。这个办法叫排名衰减。这里的顺序指搜索结果页（SERP）上的名次，跟某个人先点哪篇无关。</p>
+<p><a href="https://developers.google.com/search/docs/appearance/ranking-systems-guide" target="_blank" rel="noopener noreferrer">Google 的排名系统</a>会综合多种信号。第一名未必最适合某个 H2，也不能据此判定结论更准确。</p>
 <h2>只换名次，大纲的开头会变吗？</h2>
 <p>先点“平均分”，再点“保留一半”，最后交换第 1 和第 3 名。看下方的黑色区域，哪一个 H2 会排到前面？</p>
 <div class="lab" id="ranking">
@@ -113,6 +115,8 @@ tr.focus{background:#2455ff0a}
 <div class="call"><b>写稿时怎么用？</b><p>我会在开头先问读者，在家看还是在外面看？再用一节讲户型和隔墙距离。假如读者明确住在两层住宅，我会把信号问题提前，即使讲信号的文章只排第三。</p>41.43% 是模拟样本里一个话题的加权占比，跟文章要写多少字没有固定关系。</div>
 <h2>57.14%、28.57%、14.29% 是怎么算的？</h2>
 <p>想象桌上有 7 张票。第 1 名拿 4 张，第 2 名拿 2 张，第 3 名拿 1 张。每往后一名就减半。第 1 名拿了 4 ÷ 7，也就是 57.14%。</p>
+<div class="seven" aria-label="第一名四票，第二名两票，第三名一票"><span>①</span><span>①</span><span>①</span><span>①</span><span>②</span><span>②</span><span>③</span></div>
+<small>深蓝 4 票给第一名，浅蓝 2 票给第二名，黑色 1 票给第三名。</small>
 <p>电脑用的比例一样，只是把 4、2、1 都除以 4，写成 1、0.5、0.25。<b>“保留一半”指下一名拿上一名的一半。</b> 第一名最后占多少，要等三篇都分完才知道。</p>
 <div class="lab">
 <div class="head"><b>跟着上面的设置算一遍</b><button class="restart">用默认例子</button></div>
@@ -125,7 +129,44 @@ tr.focus{background:#2455ff0a}
 <div class="steps"><b>③ 各自除以总和，换成百分比</b><p id="norm" class="math"></p></div>
 <small>这一步叫归一化。屏幕上保留部分小数，计算时使用完整数值，显示的百分比相加可能略有出入。</small>
 </div>
-<h2>文章占 57.14%，话题为什么只占 41.43%？</h2>
+<h2>为什么同一个问题要搜好几次？</h2>
+<p>你在美国用手机搜一次，同事在英国用电脑搜一次，两份列表可能不同。即使关掉个性化，地区、语言、设备也可能让结果有差别。<a target="_blank" rel="noopener noreferrer" href="https://support.google.com/websearch/answer/12410098?hl=zh-Hans">Google 对搜索个性化的说明 ↗</a></p>
+<p>所以先决定想研究哪一批读者。研究美国英语桌面端，就固定这组条件，在不同日期重复采集。移动端另算一组。只看一张排名表，很难分清今天的第一名是偶尔出现，还是一直排在前面。</p>
+<div class="call"><b>这里有两个不同的问题。</b> 同一天里，第一名比第二名多占多少？看衰减比例。跨好几天，这个页面有多常出现？看每次拿到的份额，再求平均。两者都不需要知道用户先点了谁。</div>
+<div class="call"><b>哪些是专利思路？</b> YG 在 S1 里让不同名次的文章带着各自的权重参与汇总。下面的七天平均、把三个资料库放在一起核对和选题审核，是本站为内容团队设计的教学示例。</div><h2>只排过一天第一，能代表整周吗？</h2>
+<p>再加一篇虚构的 D《带监视器住酒店，怎么连接 Wi-Fi？》。第一天它突然排第一，B《通过手机远程查看》排第二。假如只看今天，你可能会把酒店联网放进开头。</p>
+<p>可如果 D 后来再没进过前三，B 却天天排第二呢？先点“只看第 1 天”，再点“看满 7 天”，看谁更值得优先研究。</p>
+<div class="lab" id="week">
+<div class="head"><b>模拟采集 · 每天只看前三名</b><button id="week-reset">恢复示例</button></div>
+<small>同一英文查询、美国市场、桌面端。这个练习单独固定每天 7 票，依次分 4、2、1 票，不受上方滑块影响。</small>
+<div class="opts" id="days" role="group" aria-label="选择采集范围"><button>只看第 1 天</button><button>看前 3 天</button><button>看满 7 天</button></div>
+<div id="week-grid"></div>
+<small>每列是一天。A 专用屏、B 远程查看、C 信号范围、D 酒店联网。蓝色跟踪选中的文章，淡色日期暂不计入。</small>
+<div class="opts" id="follow" role="group" aria-label="查看一篇文章的逐日计算"><button>A 专用屏</button><button>B 远程</button><button>C 信号</button><button>D 酒店</button></div>
+<div class="steps">
+<b id="count"></b><div id="daily"></div>
+<div id="addition" class="math"></div>
+<div id="average" class="math"></div>
+</div>
+<div class="readout" id="take" role="status"></div>
+<table><thead><tr><th>文章</th><th>进前三</th><th>只看首日</th><th id="span-label">7 天平均</th></tr></thead><tbody id="weekly"></tbody></table>
+<small>每个日期的前三名合计 100%。平均后的四篇也合计 100%，显示时有四舍五入。</small>
+<div class="opts" id="pattern" role="group" aria-label="切换酒店文章的出现频率"><button>D 仅首日第一</button><button>D 有四天第一</button></div>
+<p id="brief"></p>
+<small>选“有四天第一”会展示完整七天，第 1、3、5、7 天都让 D 排第一，B 仍然每天第二。</small>
+</div>
+<p><b>默认例子可以直接心算。</b> 一天 7 票，七天就是 49 票。D 只在第一天得了 4 票，最后是 4 ÷ 49 ≈ <b>8.16%</b>。B 每天拿 2 票，合计 14 票，最后是 14 ÷ 49 ≈ <b>28.57%</b>。</p>
+<p>换成每天的百分比算，D 就是（57.14% ＋ 0 ＋ 0 ＋ 0 ＋ 0 ＋ 0 ＋ 0）÷ 7 ≈ 8.16%。两种算法一致，因为每天发出的总票数相同。</p>
+<p><b>没进前三的那天，为什么还要算进去？</b> 这天的搜索结果采到了，D 确实不在前三，所以它在这次样本里拿 0 票。若只除以出现过的天数，D 只出现一次、拿过一次第一，就会和每天都第一的文章得到一样的分数。</p>
+<div class="call"><b>抓取失败又怎么办？</b><p>假设周三接口超时，整张排名表都没拿到。周三对所有文章都不计，重新采集或只除以另外 6 个有效日。没有记录和确认未入榜，要分开保存。</p></div>
+<details><summary>换成每天采集前 20 名，怎样写进程序？</summary>
+<p>① 先固定查询、地区、语言、设备、结果类型和采集范围。把同一页面不同追踪参数的网址合并，保留原始网址、名次与时间。</p>
+<p>② 每天单独算一次。以保留一半为例，从 1 开始，后面依次是 0.5、0.25、0.125……每篇除以当天前 20 名原始值的总和。每天都先分完 100%。</p>
+<p>③ 按页面把每天的份额对齐。当天确认未入榜就补 0。<b>最终权重 = 各有效日份额之和 ÷ 有效天数。</b> 同一天采了多次，先在当天内取平均，避免采得多的那一天占了更多份额。</p>
+<p>④ 把各篇的最终权重带回话题汇总，按“整篇权重 × 篇内话题占比”相加。这里假设文章内容不变。如果某天文章改版，就按当天的内容先算当天话题分布，再对各天取平均。</p>
+<p>⑤ 同时保留出现次数和排名记录。平均时已经算过未入榜的 0，不要再乘一次出现频率。观察单日变化也有用，突然冒出来的文章可能是新需求的线索。</p>
+</details>
+<p class="cap">回到最初三篇文章的单次演示。下面沿用上方滑块，七天例子单独计算。</p><h2>文章占 57.14%，话题为什么只占 41.43%？</h2>
 <p>因为整篇 A 还讲了其他内容。用默认例子，A 占所有文章的 57.14%，里面只有 60% 在讲“在家看屏幕”。它给这个话题贡献了约 34.29 个百分点。再加上 B 和 C 的贡献，才有 41.43%。</p>
 <div class="lab">
 <b>挑一个话题，看每一篇贡献了多少</b>
@@ -141,10 +182,33 @@ tr.focus{background:#2455ff0a}
 <p id="ask" lang="en"></p><div class="readout" id="pick"></div><p id="advice" aria-live="polite"></p>
 <small>这里由编辑按内容选材。回到第四节，向量相似度可以帮你找出先读的几段。</small>
 </div>
+<h2>三份资料库怎么决定酒店联网这个 H2 要不要写？</h2>
+<p>酒店文章在默认例子里只占 8.16%，也可能值得单独写一节。看过搜索结果，我们知道已有文章在讲什么。选题还要问两件事，用户究竟卡在哪里，我们能给他什么有依据的答案。</p>
+<div class="lab" id="libraries">
+<div class="head"><b>模拟选题会 · 从线索到稿件</b><button id="case-reset">重新开始</button></div>
+<div class="opts" role="group" id="cases" aria-label="选择用户问题"><button>酒店联网</button><button>隔墙断连</button><button>两人查看</button></div>
+<p lang="en" id="customer"></p>
+<div class="lib-entry"><span class="cap">01　市场共识观点库 · 已经讲了什么？</span><p id="market"></p><small>对照 SERP、竞争对手文章和对应原段落，核对具体条件。</small></div>
+<div class="lib-entry"><span class="cap">02　真实用户需求库 · 用户卡在哪里？</span><p id="signal"></p><small id="signal-source"></small></div>
+<div class="lib-entry"><span class="cap">03　可靠证据库 · 哪些话能写进正文？</span><p id="test"></p><small id="limits"></small></div>
+<div class="cap">假设你找到了以下材料，勾选后看编辑怎么处理。</div>
+<label class="tick"><input id="voices" type="checkbox"><span>已核对用户原话，确认有人在这个场景下遇到问题</span></label>
+<label class="tick"><input id="records" type="checkbox"><span>已找到同型号、同条件的说明或可复查的测试记录</span></label>
+<div class="readout" role="status"><strong id="route"></strong><div id="decision"></div></div>
+<b id="work-label"></b><p id="work"></p>
+<small>全部场景、用户原话和材料状态均为教学模拟。没有读取真实评论、售后工单或品牌测试数据。</small>
+</div>
+<p><b>评论能告诉你有人遇到问题。</b> 比如“隔两堵墙就断连”，这能帮我们找到值得测的场景。要写成产品表现，还得记录型号、墙体、距离和测试过程，不能从一条评论推断所有家庭都会断连。</p>
+<details><summary>三个库为什么不共用一套排名权重？</summary>
+<p><b>市场共识观点库</b>　记录查询、网址、日期、名次和原段落。看一个话题被哪些不同来源覆盖，多次采集后是否仍然常见。</p>
+<p><b>真实用户需求库</b>　记录去掉个人信息的用户原话、平台、场景和限制条件。合并重复反馈，再看涉及多少不同用户、影响有多大。评论多也可能只是一批人在重复讨论。</p>
+<p><b>可靠证据库</b>　记录说明书版本、官方资料、研究或实测的条件和日期。优先查它能不能直接回答这个问题。具体型号的操作步骤，应先核对该型号的说明。</p>
+<p>三个库都可以用第四节的向量检索来找相关段落。名次只在对应的搜索结果里有意义。售后记录和实验报告并没有这张排名表里的名次。</p>
+</details>
 <div class="call"><b>下次写文章时，分两次做决定。</b><p>定大纲，先看靠前页面反复讲了哪些问题。写到一个具体 H2，再去完整资料库找最能回答它的原文。涉及设备功能或测试数据，还要核对型号、条件和来源。</p>如果为某个 H2 重新搜了一次，得到的就是另一张排名表。别把主问题下的名次搬过去。</div>
-<p><a href="../#yg-rank-decay" target="_top">接着看 YG 第五步 · λ 怎样控制衰减？</a></p><p><a href="../#semantic-vector" target="_top">← 第四节 · 语义向量化</a></p>
+<p><a href="../#yg-rank-decay" target="_top">接着看 YG 第五步 · 用七张票看懂衰减和多次采集</a></p><p><a href="../#semantic-vector" target="_top">← 第四节 · 语义向量化</a></p>
 </main>
-<footer><b>原文与演示</b><a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener noreferrer">YG 专利 · S1 ↗</a>
+<footer><b>原文与演示</b><a href="https://developers.google.com/search/docs/appearance/ranking-systems-guide" target="_blank" rel="noopener noreferrer">Google 搜索排名系统 ↗</a><a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener noreferrer">YG 专利 · S1 ↗</a>
 <a href="https://momcozy.com/blogs/babycare/wifi-vs-non-wifi-baby-monitor" target="_blank" rel="noopener noreferrer">Momcozy · 连接方式 ↗</a>
 <a href="https://momcozy.com/blogs/babycare/best-wifi-baby-monitor" target="_blank" rel="noopener noreferrer">Momcozy · App ↗</a>
 <a href="https://momcozy.com/blogs/news/baby-monitor-range-explained" target="_blank" rel="noopener noreferrer">Momcozy · 室内范围 ↗</a>
@@ -219,6 +283,7 @@ show();
 })();
 
 </script>
+<script src="../assets/serp-sampling.js"></script>
 </body>
 </html>
 {% endraw %}
