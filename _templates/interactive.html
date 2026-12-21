@@ -1,0 +1,51 @@
+---
+title: "多源证据覆盖率"
+section: evidence
+layout: none
+---
+{% raw %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>多源证据覆盖率</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0 auto; max-width: 760px; color: #111; background: #fff; font: 16px/1.8 system-ui,sans-serif }
+    h2 { font-size: 22px; margin: 0 0 12px }
+    p { margin: 0 0 20px }
+    section { margin: 0 0 36px }
+    label { display: flex; align-items: center; justify-content: space-between; gap: 12px }
+    input { width: 72px; padding: 8px; font: inherit; border: 1px solid #111; border-radius: 0 }
+    output { color: #2455ff; font-size: 38px; font-weight: 700; display: block; margin-top: 16px }
+    .meter { background: #2455ff14; height: 10px }
+    .meter div { background: #2455ff; height: 100% }
+  </style>
+</head>
+<body>
+  <section>
+    <h2>计算覆盖率</h2>
+    <p>假设本次检查了 20 条主张。调整下方数值，查看有多少主张得到至少两个独立来源的支持。</p>
+    <label>符合条件的主张数量 <input type="number" id="count" min="0" max="20" value="12"></label>
+    <output for="count" id="rate"></output>
+    <div class="meter" aria-hidden="true"><div id="fill"></div></div>
+  </section>
+  <section>
+    <h2>如何解读</h2>
+    <p>覆盖率等于符合条件的主张数除以检查总数。若多篇报道都转述同一份报告，这里只算一个独立来源。</p>
+  </section>
+  <script>
+    const input = document.querySelector('#count');
+    function update() {
+      const valid = input.value !== '' && input.validity.valid;
+      const percent = input.valueAsNumber / 20 * 100;
+      document.querySelector('#rate').textContent = valid ? Math.round(percent) + '%' : '请输入 0 到 20 的整数';
+      document.querySelector('#fill').style.width = valid ? percent + '%' : '0%';
+    }
+    input.addEventListener('input', update);
+    update();
+  </script>
+</body>
+</html>
+{% endraw %}

@@ -2,14 +2,20 @@
 layout: null
 ---
 [
+{% assign first = true %}
 {% for post in site.posts %}
+{% assign extension = post.path | split: "." | last | downcase %}
+{% if extension == "html" %}
+{% unless first %},{% endunless %}
 {
   "id": {{ post.slug | jsonify }},
   "title": {{ post.title | jsonify }},
   "section": {{ post.section | jsonify }},
   "date": {{ post.date | date_to_xmlschema | jsonify }},
-  "path": {{ post.path | jsonify }},
-  "html": {{ post.content | jsonify }}
-}{% unless forloop.last %},{% endunless %}
+  "url": {{ post.url | relative_url | jsonify }},
+  "body": {{ post.content | strip_html | normalize_whitespace | jsonify }}
+}
+{% assign first = false %}
+{% endif %}
 {% endfor %}
 ]

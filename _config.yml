@@ -4,3 +4,10 @@ baseurl: /lee-studio
 timezone: Asia/Shanghai
 future: true
 exclude: [README.md, LICENSE]
+permalink: /posts/:year-:month-:day-:title.html
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: none
