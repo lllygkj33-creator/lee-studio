@@ -6,15 +6,15 @@
 <meta name="description" content="Lee Studio · GEO 研究与实战记录">
 <meta name="referrer" content="no-referrer">
 <title>Lee Studio · GEO 研究与实战</title>
-<link rel="stylesheet" href="studio.css?v=2">
+<link rel="stylesheet" href="studio.css?v=3">
 <link rel="icon" href="mark.svg">
 <script defer src="landscape.js"></script>
-<script defer src="studio.js?v=2"></script>
+<script defer src="studio.js?v=3"></script>
 </head>
 <body>
 <header>
   <div class="bar wrap">
-    <button class="mobile" id="menu" aria-label="切换文档目录" aria-expanded="false" data-icon="menu"></button>
+    <button class="mobile" id="menu" hidden aria-controls="tree" aria-label="切换文章目录" aria-expanded="false" data-icon="menu"></button>
     <a class="brand" href="#home"><img src="mark.svg" alt="" width="34" height="34">Lee Studio</a>
     <button id="find" data-icon="search" aria-label="搜索文档"><span>搜索文档…</span><kbd>⌘ K</kbd></button>
     <div class="utilities">
@@ -27,7 +27,7 @@
   </nav>
 </header>
 <div class="wrap layout">
-  <aside id="tree" aria-label="文档目录"></aside>
+  <aside id="tree" hidden aria-label="文章目录"></aside>
   <main></main>
 </div>
 <dialog id="search"><div class="query" data-icon="search"><input type="search" placeholder="搜索标题或正文" aria-label="搜索标题或正文"><button data-close data-icon="close" aria-label="关闭"></button></div><div id="results"></div></dialog>

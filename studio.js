@@ -3,7 +3,6 @@ const $ = selector => document.querySelector(selector);
 const paths = {
   search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM15 15l6 6',
   plus:'M12 4v16M4 12h16',close:'M5 5l14 14M5 19 19 5',
-  folder:'M2 5h8l2 3h10v12H2z',arrow:'M9 5l7 7-7 7',
   file:'M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h6',
   star:'m12 2 3 6.6 7 1-5 5 1.2 7L12 18l-6.2 3.6 1.2-7-5-5 7-1Z',
   edit:'M4 20l1-5L17 3l4 4L9 19zM14 6l4 4',
@@ -78,6 +77,28 @@ function menu(open){
   tree.classList.toggle('open',open);
   $('#menu').setAttribute('aria-expanded',open);
 }
+function renderDirectory(){
+  const visible=Object.hasOwn(labels,section);
+  tree.hidden=!visible;
+  $('#menu').hidden=!visible;
+  tree.replaceChildren();
+  if(!visible)return;
+
+  tree.setAttribute('aria-label',labels[section]+'文章目录');
+  const articles=docs.filter(item=>item.section===section);
+  tree.innerHTML='<div class="line">文章目录<button title="新建文档" aria-label="新建文档" data-new="'+section+'">'+icon('plus')+'</button></div>';
+  if(!articles.length){
+    tree.insertAdjacentHTML('beforeend','<small>'+(failed?'目录加载失败':'暂无文章')+'</small>');
+    return;
+  }
+  for(const item of articles){
+    const link=document.createElement('a');
+    link.href='#'+item.id;
+    link.textContent=item.title;
+    if(item===doc)link.setAttribute('aria-current','page');
+    tree.append(link);
+  }
+}
 function render(scroll=true){
   landscape.disconnect();
   menu(false);
@@ -91,13 +112,7 @@ function render(scroll=true){
     if(a.hash==='#'+section)a.setAttribute('aria-current','page');
     else a.removeAttribute('aria-current');
   });
-  tree.innerHTML='<div class="line">文档目录<button title="新建文档" aria-label="新建文档" data-new="">'+icon('plus')+'</button></div>'+
-    Object.keys(labels).map(k=>{
-      const list=docs.filter(d=>d.section===k);
-      return '<details '+(k===section?'open':'')+'><summary class="'+(k===section?'current':'')+'">'+icon('arrow')+icon('folder')+labels[k]+'</summary>'+
-        list.map(d=>'<a class="'+(doc===d?'selected':'')+'" href="#'+d.id+'">'+escapeText(d.title)+'</a>').join('')+
-        '<a class="add" href="#'+k+'" data-new="'+k+'">＋ 新建文档</a></details>';
-    }).join('');
+  renderDirectory();
   if(doc)reader();else library();
   if(scroll){
     const heading=doc&&anchor?.match(/^part-\d+$/)&&document.getElementById(anchor);
