@@ -1,0 +1,15 @@
+---
+layout: null
+---
+[
+{% for post in site.posts %}
+{
+  "id": {{ post.slug | jsonify }},
+  "title": {{ post.title | jsonify }},
+  "section": {{ post.section | jsonify }},
+  "date": {{ post.date | date_to_xmlschema | jsonify }},
+  "path": {{ post.path | jsonify }},
+  "html": {{ post.content | jsonify }}
+}{% unless forloop.last %},{% endunless %}
+{% endfor %}
+]
