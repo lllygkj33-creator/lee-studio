@@ -89,7 +89,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:14
 <span>宽屏可以提供更多横向空间。</span>
 <span>我们还没找到可靠证据，能证明用曲面屏做表格会让人干活更快。</span>
 </div>
-<p class="note">这段练习根据 <a href="https://us.ktcplay.com/blogs/buying-guides/curved-monitor-spreadsheet-work" target="_blank" rel="noopener noreferrer">KTC 的选购指南</a>改编。为了方便对照，这里把几处意思放在一起，用“干活更快”举例。后面的 5 条也是专门编写的练习。</p>
+<p class="note">这段练习根据 <a href="https://us.ktcplay.com/blogs/buying-guides/curved-monitor-spreadsheet-work" target="_blank" rel="noopener noreferrer">KTC 的选购指南</a>改编。为了方便对照，这里把几处意思放在一起，用“干活更快”举例。这里先用中文讲解，下方只核对英文。后面的 5 条也是专门编写的练习。</p>
 
 <h2>二、让 AI 一次只说一件事</h2>
 <p>比如 AI 写了一句“宽屏能让你看到更多列，还能让你更快做完表格”。这句话里藏了两个问题。</p>
@@ -114,7 +114,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:14
 <button data-pick="4">05<span>待核对</span></button>
 </div>
 <div class="trace" aria-live="polite">
-<div><span class="label">原文怎么说</span><p id="original"></p></div>
+<div><span class="label">英文材料</span><p id="original"></p></div>
 <div><span class="label">AI 怎么写</span><p id="draft"></p></div>
 </div>
 <div class="choices" id="judge"><button class="primary" data-vote="keep">保留这句</button><button data-vote="reject">这句先不收</button></div>
@@ -143,7 +143,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:14
 <p>现在你知道为什么不能见到逗号就拆了。“尺寸相同”和“分辨率相同”得跟着后面的结论一起走。少了任何一个，读者都会以为作者比较过更多情况。</p>
 
 <h2>四、作者说过，就一定是真的吗？</h2>
-<p>假设某个品牌在官网写了一句“我们的显示器能让办公效率提高 50%”。AI 把它记成“该品牌声称，使用这款显示器能让办公效率提高 50%”。</p>
+<p>假设某个品牌在官网写了一句“Our monitor boosts office productivity by 50%.”。AI 把它记成“The brand claims its monitor boosts office productivity by 50%.”。</p>
 <div class="lab" id="truth">
 <b>同一句话，换个问题试试</b>
 <div class="choices" role="group" aria-label="选择要检查的问题">
@@ -175,8 +175,8 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:14
 <button data-index="3" aria-pressed="false">A4 能选哪种屏？</button>
 </div>
 <div class="trace" aria-live="polite">
-<div><span class="label">KTC 说了什么 · 中文转述</span>
-<p><span data-fragment="0">假如你反复向右滚动来对照 B 列和 AF 列，说明需要更多横向空间。</span><span data-fragment="1">宽幅平面屏</span>或<span data-fragment="2">宽幅曲面屏</span><span data-fragment="1 2">都可能提供这样的空间。</span><span data-fragment="3">仅凭工作表布局，还无法决定屏幕形状。</span></p></div>
+<div><span class="label">KTC 说了什么 · 英文改写</span>
+<p lang="en"><span data-fragment="0">If you keep scrolling right to compare columns B and AF, you may need more horizontal space.</span> <span data-fragment="1">A wide flat screen</span> or <span data-fragment="2">a wide curved screen</span> <span data-fragment="1 2">can provide that space.</span> <span data-fragment="3">Worksheet layout alone cannot determine the best screen shape.</span></p></div>
 <div><span class="label" id="type">A1　/　条件判断</span><p id="claim">KTC 举例说，如果你为了核对 B 列和 AF 列总得向右滚动，那你可能需要更宽的显示区域。</p></div>
 </div>
 <div class="review" aria-live="polite"><b>可以怎么查　</b><span id="verify"></span></div>
@@ -217,7 +217,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:14
 <p>还有两个看起来很像的句子。选 C1，作者没找到证据证明曲面屏<b>更好</b>。再选 C2，作者也没找到证据证明它<b>更差</b>。这两个问题要分开记。下次有人拿来一份测试，你才能看出它到底回答了哪一个。</p>
 <details>
 <summary>想拿自己的文章试试？复制这段提示词给 AI</summary>
-<pre id="prompt">请从下列文章中提取能单独核查的观点。只依据输入材料，不补充外部常识。
+<pre id="prompt">请从下列英文文章中提取能单独核查的英文观点。原文片段和观点保留英文，中文仅用于解释。只依据输入材料，不补充外部常识。
 
 输入
 目标查询、文章网址、标题、按段落编号的正文。保留问答配对、表头和单位。
@@ -240,6 +240,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:14
 <div class="call"><b>下次拿到一篇竞品文章，就照这三步做。</b><br>先留下有用的正文，再把能分开查的事分开写，最后逐条回去找作者的原话。找不到依据的，先别替作者说。</div>
 <p>这些核对过的观点放在一起，就能帮你看清其他文章已经说过什么。轮到你检查自己的稿子时，记得把它单独放，免得拿自己的话证明自己。</p>
 <p>可以去 <a href="../#process/4" target="_top">第 4 步看看其他文章拆出了哪些观点</a>，再去<a href="../#process/7" target="_top">第 7 步看看这些观点怎么组成共识语义场</a>。那边用 KTC 当待检查的稿子，所以你会在参照库里看到 RTINGS 和 LG。</p>
+<p>下一节　<a href="../#dependency-check" target="_top">依存句法分析：AI 拆出来的英文句子，话说全了吗？</a></p>
 </main>
 <footer><b>原文与资料</b>
 <a href="https://us.ktcplay.com/blogs/buying-guides/curved-monitor-spreadsheet-work" target="_blank" rel="noopener noreferrer">KTC 选购指南 ↗</a>
@@ -253,16 +254,16 @@ const $=s=>document.querySelector(s);
 const url=document.querySelector('footer a').href;
 
 const excerpts=[
- '<span class="focus-word">同样的尺寸和分辨率下</span>，曲面屏和平面屏能显示相同的单元格。',
- '宽屏可以提供<span class="focus-word">更多横向空间</span>。',
- '我们还<span class="focus-word">没找到可靠证据</span>，能证明用曲面屏做表格会让人干活更快。'
+ 'Curved and flat screens show the same cells <span class="focus-word">at the same size and resolution</span>.',
+ 'A wide screen can provide <span class="focus-word">more horizontal space</span>.',
+ 'We have found <span class="focus-word">no reliable evidence</span> that curved screens speed up spreadsheet work.'
 ];
 const drafts=[
- [0,'<span class="focus-word">尺寸和分辨率相同</span>时，曲面屏和平面屏能显示相同的单元格。',true,'比较的是哪两种屏幕？曲面屏和平面屏。两个条件和结论都保住了。'],
- [1,'宽屏能给你<span class="focus-word">更多横向空间</span>。',true,'“提供”和“给你”只是换了个说法，作者的意思没变。'],
- [2,'用曲面屏做表格<span class="focus-word">能提高效率</span>。',false,'原文说“还没找到证据”。AI 却已经替作者说“有效”了。'],
- [2,'曲面屏和平面屏的办公效率<span class="focus-word">完全一样</span>。',false,'不知道谁更快，就能判成平手吗？原文没有给出两者速度相同的证据。'],
- [0,'曲面屏和平面屏<span class="focus-word">永远</span>能显示相同的单元格。',false,'原文只谈尺寸和分辨率都相同的情况。“永远”把其他情况也算进去了。']
+ [0,'<span class="focus-word">When size and resolution match</span>, curved and flat screens show the same cells.',true,'尺寸相同、分辨率相同。两项条件都在，比较结果也相同。'],
+ [1,'A wide display can give you <span class="focus-word">more horizontal space</span>.',true,'can provide 换成了 can give you，还是指可能提供更多横向空间。'],
+ [2,'Curved screens <span class="focus-word">speed up</span> spreadsheet work.',false,'原文说“还没找到证据”。AI 却已经替作者说“有效”了。'],
+ [2,'Curved and flat screens allow people to work on spreadsheets <span class="focus-word">equally fast</span>.',false,'不知道谁更快，就能判成平手吗？原文没有给出两者速度相同的证据。'],
+ [0,'Curved and flat screens <span class="focus-word">always</span> show the same cells.',false,'原文只谈尺寸和分辨率都相同的情况。“永远”把其他情况也算进去了。']
 ];
 const picks=Array.from(document.querySelectorAll('[data-pick]'));
 let selected=0;
@@ -324,6 +325,15 @@ const positions={
  P3:'Typical and wide worksheet layouts / 第一段',
  P4:'FAQs / Does a curved monitor show more spreadsheet columns than a flat one?'
 };
+const english={
+ A1:'In the KTC example, repeatedly scrolling to compare columns B and AF may indicate a need for more horizontal space.',
+ A2:'A wide flat screen can provide more horizontal space for a wide worksheet.',
+ A3:'A wide curved screen can provide more horizontal space for a wide worksheet.',
+ A4:'Worksheet layout alone cannot determine whether to choose a flat or curved screen.',
+ B1:'KTC says that curved and flat displays of the same size and resolution show the same cells.',
+ C1:'KTC found no reliable evidence that curved screens outperform flat screens for typical or wide spreadsheets.',
+ C2:'KTC found no reliable evidence that curved screens underperform flat screens for typical or wide spreadsheets.'
+};
 const records=[
  ['A1','条件判断','KTC 举例说，如果你为了核对 B 列和 AF 列总得向右滚动，那你可能需要更宽的显示区域。','假设场景，需对照远隔的两列',['P3'],'先记录原布局的滚动次数，再增加可用显示宽度，保持缩放和表格内容一致。也可以测试冻结参照列，区分空间不足和参照列滑出视野。'],
  ['A2','可能的方案','宽幅平面屏可能为宽表格提供更多横向显示空间。','与原有工作区比较，保留“可能”',['P3'],'在宽幅平面屏与原设备上打开同一张表，保持系统缩放、表格缩放和列宽一致，比较完整可见的列数。'],
@@ -332,12 +342,12 @@ const records=[
  ['B1','条件比较','KTC 认为，尺寸和分辨率相同时，曲面屏和平面屏显示相同的单元格。','尺寸相同，分辨率相同',['P2','P4'],'保持同一工作区和缩放设置，记录两块屏幕上完整可见的首末行与首末列。'],
  ['C1','作者的证据说明','KTC 表示，未找到可靠证据证明曲面屏在常规或宽表格任务中优于平面屏。','仅限作者报告的证据情况',['P1'],'回看作者的措辞。若要另行判断优劣，需先确定任务、指标和比较条件，再查找支持曲面屏占优的对照研究。'],
  ['C2','作者的证据说明','KTC 表示，未找到可靠证据证明曲面屏在常规或宽表格任务中逊于平面屏。','仅限作者报告的证据情况',['P1'],'核对作者是否也谈到劣势。要判断实际表现，另查同任务下曲面屏表现更差的对照证据。']
-].map(([id,type,claim,scope,refs,check])=>({id,type,claim,scope,url,locations:refs.map(key=>key+' · '+positions[key]),support:'原文支持这条转述',verification:'未进行外部验证',check}));
+].map(([id,type,claim,scope,refs,check])=>({id,type,claim:english[id],explanation_zh:claim,scope,url,locations:refs.map(key=>key+' · '+positions[key]),support:'原文支持这条转述',verification:'未进行外部验证',check}));
 function bounds(){
  const conditions=[$('#size'),$('#resolution')];
- const kept=conditions.filter(x=>x.checked).map(x=>x.parentElement.textContent);
+ const kept=conditions.filter(x=>x.checked).map(x=>x.id==='size'?'size':'resolution');
  const missing=conditions.filter(x=>!x.checked).map(x=>x.parentElement.textContent);
- const line=(kept.length?'在'+kept.join('、')+'的情况下，':'')+'曲面屏和平面屏显示相同的单元格。';
+ const line='Curved and flat screens'+(kept.length?' of the same '+kept.join(' and '):'')+' show the same cells.';
  $('#bounds output').innerHTML='<b>'+(missing.length?'范围扩大了':'原文支持这条转述')+'</b><p>'+line+'</p><small>'+(missing.length?'删掉“'+missing.join('、')+'”后，你就把作者没比较过的屏幕也算进来了。作者没说过其他组合也行。':'两项条件都留在同一个判断里。试着取消其中一项。')+'</small>';
 }
 $('#bounds').addEventListener('input',bounds);
@@ -354,21 +364,21 @@ function trace(i){
  });
  $('#type').textContent=r.id+'　/　'+r.type;
  $('#claim').textContent=r.claim;
- $('#verify').textContent=r.check;
+ $('#verify').textContent=r.explanation_zh+' '+r.check;
 }
 document.querySelectorAll('[data-index]').forEach((b,i)=>b.onclick=()=>trace(i));
 trace(0);
 const questions=[
- ['KTC 用反复滚动核对 B 列和 AF 列作假设。','KTC 测试人员在真实实验中反复滚动了表格。',2,'作者说的是“假如你……”。这段话看不出他们有没有亲手测过。'],
- ['宽幅平面屏和宽幅曲面屏都可能提供更多横向空间。','宽幅平面屏也可能提供更多横向空间。',0,'原文说两种屏幕都可能办到，单独拿出平面屏说也没问题。'],
- ['仅凭工作表布局，无法决定屏幕形状。','只看工作表布局就足以决定屏幕形状。',1,'作者说光看布局选不出来，AI 却说看一眼就够了。'],
- ['KTC 表示，未找到可靠证据表明曲面屏在表格工作中优于或逊于平面屏。','两种屏幕已经被证明能让人以同样速度完成表格任务。',2,'作者没找到谁更好的证据。AI 却说已经测过速度，还打成了平手。']
+ ['Imagine scrolling back and forth to compare columns B and AF.','KTC staff scrolled back and forth in a real test.',2,'作者说的是“假如你……”。这段话看不出他们有没有亲手测过。'],
+ ['A wide flat screen or a wide curved screen can provide more horizontal space.','A wide flat screen can provide more horizontal space.',0,'原文说两种屏幕都可能办到，单独拿出平面屏说也没问题。'],
+ ['Worksheet layout alone cannot determine screen shape.','Worksheet layout alone is enough to determine screen shape.',1,'作者说光看布局选不出来，AI 却说看一眼就够了。'],
+ ['KTC found no reliable evidence that curved screens outperform or underperform flat screens for spreadsheet work.','Both screen types have been proven to deliver the same working speed.',2,'作者没找到谁更好的证据。AI 却说已经测过速度，还打成了平手。']
 ];
 let current=0,correct=0,answered=false;
 const buttons=Array.from(document.querySelectorAll('[data-answer]'));
 function quiz(){
  const [premise,claim]=questions[current];
- $('#progress').textContent='第 '+(current+1)+' / '+questions.length+' 题 · 原文意译';
+ $('#progress').textContent='第 '+(current+1)+' / '+questions.length+' 题 · 英文改写';
  $('#premise').textContent=premise;
  $('#hypothesis').textContent='AI 写的　'+claim;
  buttons.forEach(b=>{b.setAttribute('aria-pressed','false');b.disabled=false});
@@ -392,7 +402,7 @@ $('#next').onclick=()=>{if(!answered)return;current=(current+1)%questions.length
 quiz();
 function showRecord(){
  const r=records.find(row=>row.id===$('#entry').value);
- $('#record').innerHTML='<b>'+r.id+' · '+r.type+'</b><p>'+r.claim+'</p><small>限定　'+r.scope+'<br>出处　'+r.locations.join('<br>　　　')+'<br>状态　'+r.support+'，'+r.verification+'</small><p>核查方法　'+r.check+'</p>';
+ $('#record').innerHTML='<b>'+r.id+' · '+r.type+'</b><p>'+r.claim+'</p><small>'+r.explanation_zh+'<br>限定　'+r.scope+'<br>出处　'+r.locations.join('<br>　　　')+'<br>状态　'+r.support+'，'+r.verification+'</small><p>核查方法　'+r.check+'</p>';
 }
 $('#entry').onchange=showRecord;
 showRecord();

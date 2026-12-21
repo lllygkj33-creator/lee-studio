@@ -1,0 +1,225 @@
+---
+title: "第二步：通过依存句法分析检查英文句子"
+section: yg
+order: 2
+layout: none
+---
+{% raw %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第二步：通过依存句法分析检查英文句子 · Lee Studio</title>
+<script>if(self!==top)document.documentElement.classList.add('embedded');</script>
+<link rel="stylesheet" href="../assets/reading.css">
+<style>
+button{font:inherit;font-size:14px;line-height:1.45;color:#111;background:white;border:1px solid #1113;border-radius:0;cursor:pointer;padding:7px 11px}
+button:hover{border-color:var(--blue)}
+button[aria-pressed=true],.primary{background:var(--blue);color:white;border-color:var(--blue)}
+.line{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.between{justify-content:space-between}
+.lab label{font-size:14px}
+.lab p{margin:10px 0}
+.lab b,.accent{color:var(--blue)}
+.lab output{white-space:normal}
+.lab output p:last-child{margin-bottom:0}
+.lab .line{margin:12px 0}
+.lab small{display:block}
+#words{display:flex;gap:5px;flex-wrap:wrap;margin:14px 0}
+#words button{font:600 17px/1.45 Arial,sans-serif;padding:7px 8px}
+#words button span{display:block;font:11px/1.5 ui-monospace,monospace;color:#111b}
+#words button[aria-pressed=true] span{color:white}
+#words button[data-link=true]{border:1px solid var(--blue);color:var(--blue)}
+#edge{background:white;padding:12px;border-top:2px solid var(--blue)}
+#edge .line{margin:0;justify-content:center;font:600 18px/1.5 Arial,sans-serif}
+#edge .rel{color:var(--blue);font:600 14px/1.45 ui-monospace,monospace}
+#tests{display:grid;gap:6px;margin:15px 0 8px}
+#tests button{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:7px;text-align:left;padding:10px}
+#tests span{font:600 13px ui-monospace,monospace;color:var(--blue)}
+#tests strong{font-size:13px}
+#tests [data-pass=true] strong{color:var(--blue)}
+#tests [data-pass=false]{border-style:dashed}
+#tests small{color:inherit;font-size:13px}
+#rows td:first-child{width:auto}
+#rows td,#rows th{padding:7px 5px}
+#rows tr.active{background:#2455ff0d;color:var(--blue)}
+details{margin-top:15px;border:1px solid var(--line);padding:10px}
+summary{cursor:pointer;color:var(--blue);font-size:14px}
+#matrix{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:12px 0}
+#matrix div{background:white;border:1px solid var(--line);padding:10px}
+#matrix b{font-size:25px;display:block}
+#matrix small{font-size:13px}
+#metrics{line-height:1.7}
+#proof{padding:9px 12px;background:white;font-size:14px;border-left:2px solid var(--blue)}
+[hidden]{display:none!important}
+@media(max-width:510px){#rows td,#rows th{font-size:12px;padding:6px 3px}#tests button{padding:8px;grid-template-columns:18px minmax(0,1fr) auto}#words button{font-size:15px}.lab{padding:11px}}
+</style>
+</head>
+<body>
+<header><a href="../#yg">← Lee Studio · YG 门控方法解读</a><h1>第二步：通过依存句法分析检查英文句子</h1></header>
+<main>
+<span class="kicker">YG 门控方法解读　/　02　　权利要求 2 · 实施例 1 · S1</span>
+<p class="lead">上一节，AI 从调查报告里拆出了 <b lang="en">The survey included 1,000 adults.</b> 假如它漏掉前两个词，只给你 <b lang="en">Included 1,000 adults.</b>，程序怎么把这半句话找出来？</p>
+<p>先让英文句法分析器给每个词标上两个信息。这个词归哪个词管？它在这里起什么作用？再用三个条件，检查标出来的关系够不够。</p>
+<div class="call">可以把它想成你做 SEO 时先抓取网页，再用筛选条件找出缺少标题的页面。这里先读句子，拿到词与词的关系，再筛掉缺少关键关系的草稿。抓取和筛选是两件事。</div>
+
+<h2>先看程序读到了什么</h2>
+<p>先点 <b lang="en">survey</b>，再点 <b lang="en">adults</b>。它们都连着 <b lang="en">included</b>，但一个回答“谁包括”，另一个回答“包括谁”。再点 <b lang="en">1,000</b>，看这个数字在修饰谁。</p>
+<div class="lab" id="parser">
+<div class="line between"><b>英文依存关系 · 逐词查看</b><button id="reset">恢复首句</button></div>
+<label for="example">选择英文例句</label>
+<select id="example" lang="en"></select>
+<div id="words" role="group" aria-label="点选英文单词，查看它的上级词"></div>
+<div id="edge" aria-live="polite"></div>
+<small>蓝底是你点的词，蓝框是它连到的词。ROOT 表示它自己就是全句的中心。</small>
+<div id="tests"></div>
+<output aria-live="polite" id="decision" for="example"></output>
+<details><summary>查看这句英文的原始标注字段</summary>
+<table id="rows"><thead><tr><th>序号</th><th>词</th><th>词性</th><th>上级</th><th>关系</th></tr></thead><tbody></tbody></table>
+<small>上级列填的是另一个词的序号。0 表示没有上级。这里只展示与演算有关的五列。</small></details>
+</div>
+<p class="note">这组例句使用公开的 <a href="https://ufal.mff.cuni.cz/udpipe/1/models" target="_blank" rel="noopener noreferrer">UDPipe English-EWT 2.5 模型</a>（191206 版，ufal.udpipe 1.4.0.1）提前解析，页面根据保存的标注重新计算结果。输入是英文原句，中文只做解说。示例数据取自本站虚构的手表调查，解析器由本站选用。</p>
+
+<h2>为什么程序只看这三项？</h2>
+<p><a href="https://patents.google.com/patent/CN121764975B/zh#claims" target="_blank" rel="noopener noreferrer">权利要求 2</a> 写了用依存句法检查结构。具体怎样判，见<a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener noreferrer">说明书实施例 1 的 S1</a>。这三个条件都满足，才把句子送往下一步。</p>
+<table><thead><tr><th>程序找什么</th><th>想防住哪一种错误</th></tr></thead><tbody>
+<tr><td>① 根词是动词或形容词</td><td>只摘到名词短语时，常常光有话题，没有判断。比如 <span lang="en">The survey</span>。动词可以说发生了什么，形容词可以说东西怎么样。</td></tr>
+<tr><td>② 有主语关系 <code>nsubj</code></td><td>截掉开头以后，读者找不到这件事的主体。<span lang="en">Included 1,000 adults.</span> 到底是哪次调查？</td></tr>
+<tr><td>③ 有宾语或补语关系</td><td>有些动词后面得跟内容。<span lang="en">included</span> 后面可以接人群，<span lang="en">said</span> 后面可以接一整件事。单独抓到 <span lang="en">Respondents said</span>，读者还不知道他们说了什么。</td></tr>
+</tbody></table>
+<p><b>三个条件要一起看。</b> 比如仅有主语和宾语，你还不知道二者发生了什么关系。反过来，只有动作和对象，也容易把“另一组人做过的事”接到这组人头上。</p>
+<div class="call" id="equation"><b>这一关的判断</b><br>动作或状态符合条件　并且　找到主语　并且　找到宾语或补语　→　结构通过</div>
+<p>注意第三条是筛选时的取舍。英语里有些动词自己就能把意思说完。<span lang="en">The survey ended.</span> 已经是完整的一句。把第三条用在所有句子上，这样的好句子就有可能被拦下。</p>
+
+<h2>原文有两个动词，该听哪一个？</h2>
+<p lang="en"><b>In this survey, 65% of respondents said they had used a smartwatch.</b></p>
+<p>先问受访者做了什么。他们回答了问题，<b lang="en">said</b> 带出回答的内容。再问回答里说了什么。他们曾经用过手表，<b lang="en">used</b> 带出使用的东西。</p>
+<button id="jump">在上面的分析器里看 said 和 used ↑</button>
+<p>如果只看句子里有没有一个名词出现在动词后面，你可能会把 <span lang="en">a smartwatch</span> 当成 <span lang="en">said</span> 的宾语。看清谁连着谁，才知道手表是用过的东西，整段经历才是说出来的内容。</p>
+<details><summary>我在代码里看到 ccomp，专利写的是 comp，怎么对照？</summary>
+<p>专利举的关系标签包括 <code>obj</code>、<code>attr</code>、<code>comp</code>。不同工具的标签表有差别。本站按 <a href="https://universaldependencies.org/en/dep/ccomp.html" target="_blank" rel="noopener noreferrer">Universal Dependencies 英文约定</a>，把 <code>ccomp</code> 识别为补语从句。对本页的例句，我们检查直接连到根词的 <code>nsubj</code> 和 <code>obj</code> 或 <code>ccomp</code>，根词词性允许 <code>VERB</code> 或 <code>ADJ</code>。</p>
+<p>这是为这些例句明确写下的实现选择。专利没有在这一段限定用哪一款解析器，也没有给出每个工具的标签映射。遇到被动句、省略句或其他补语形式，需要另外核对解析结果。</p>
+</details>
+
+<h2>实测里，程序竟然把 used 读错了</h2>
+<p>上面我们看到规则可能误拦好句子。还有一种情况，规则还没出场，模型已经把一个词跟错了对象。我们把下面两句英文交给同一个解析器，得到两种读法。</p>
+<div class="lab">
+<b>点一下，看看 used 连在哪里</b>
+<div class="line" role="group" aria-label="切换手表例句"><button data-pair="0" aria-pressed="true">smartwatches</button><button data-pair="1" aria-pressed="false">a smartwatch</button></div>
+<div id="pair" aria-live="polite"></div>
+<button id="inspect">查看完整标注 ↑</button>
+</div>
+<p>英语里的 <span lang="en">used smartwatches</span> 单独出现，确实可能是“二手智能手表”。但按这里的调查语境，我们想说的是受访者用过手表。模型给 <span lang="en">used</span> 标了动词词性，却错误地让它去修饰后面的名词。<b>句子里有一个动词，不等于程序认定它是全句的中心。</b></p>
+<p>这两句是专门测试歧义的简化例句，不能替换 P005 里的百分比和自述条件。换模型、换上下文都可能改变结果。</p>
+
+<h2>想知道准不准，先数两种错</h2>
+<p>假设你抽了一批英文句子，请编辑遮住上下文，先判断每一句能不能独立表达一条清楚的观点。再让程序去筛。你会关心两个问题，留下来的有多少能用？能用的又漏掉了多少？</p>
+<div class="lab">
+<b>模拟审核　试着增加漏掉的好句子</b>
+<div id="matrix">
+<div><small>留下，编辑也认可</small><b>36</b></div>
+<div><small>留下，但编辑说不清楚</small><b id="fp-n"></b></div>
+<div><small>拦下，编辑说不清楚</small><b>12</b></div>
+<div><small>拦下，但编辑认为可用</small><b id="fn-n"></b></div>
+</div>
+<label for="fp">放过了几条不清楚的句子？<input type="range" min="0" max="20" value="4" id="fp"></label>
+<label for="fn">漏掉了几条好句子？<input type="range" min="0" max="20" value="9" id="fn"></label>
+<output id="metrics" for="fp fn" aria-live="polite"></output>
+<small>纯算术演示。调整后样本总数会变。这里没有测量 YG 的准确率，也没有把原文真实性算进来。</small>
+</div>
+<p>这两项就是精确率和召回率。漏掉好句子时，回头看它们是不是经常卡在同一种结构上。例如专门找出不带宾语的完整陈述句，送回编辑复核。不要为了救回一句 <span lang="en">The survey ended.</span>，就把所有没写完的 <span lang="en">The survey included.</span> 一起放过去。</p>
+<p>在这份专利里，我没找到三条件对英文观点句的单独评测。说明书提到的 <b>0.85</b> 是下一步核对原意时举的分数门槛，跟这里的通过率、精确率和召回率是不同的数。</p>
+
+<h2>这跟 Google 的 BERT 是同一回事吗？</h2>
+<p>你可以把 BERT 理解成一种学习词语在上下文里是什么意思的模型。依存句法分析是一项任务，要求把句子里的词按语法关系连起来。三项检查则是编辑给程序定的筛选规则。</p>
+<p>举个 SEO 例子。Google 介绍 BERT 时，展示过一条从巴西去美国的查询。<a href="https://blog.google/products-and-platforms/products/search/search-language-understanding-bert/" target="_blank" rel="noopener noreferrer">Google 用这个例子说明</a>，读懂 <span lang="en">to</span> 才分得清谁去哪里。处理那种查询时，用户即使没写完整句，搜索系统仍然要尽量读懂。</p>
+<p>模型可以针对不同任务训练。即使一个句法工具内部用到了 BERT，也不能据此说 Google 在用这三条规则给网页打分。本站做的是文章入库前的质量检查。</p>
+<div class="call"><b>这一步交给下一步的是什么？</b><br>一批结构通过的英文草稿，带着各自的原段落编号。下一步拿 P005 逐句对照，检查 AI 有没有擅自加上 <span lang="en">American</span>。</div>
+</main>
+<footer><b>对照阅读</b>
+<a href="../#dependency-check" target="_top">共识语义场 · 第二节</a>
+<a href="../#yg-prompt" target="_top">上一步 · 通过 Prompt 提取观点</a>
+<a href="../#yg" target="_top">YG 总览</a>
+<a href="https://universaldependencies.org/u/dep/root.html" target="_blank" rel="noopener noreferrer">根节点 ↗</a>
+<a href="https://universaldependencies.org/en/dep/nsubj.html" target="_blank" rel="noopener noreferrer">主语 ↗</a>
+<a href="https://universaldependencies.org/en/dep/obj.html" target="_blank" rel="noopener noreferrer">宾语 ↗</a>
+<a href="https://aclanthology.org/N19-1423/" target="_blank" rel="noopener noreferrer">BERT 原论文 ↗</a>
+</footer>
+<script type="application/json" id="parses">[{"text":"The survey included 1,000 adults.","tokens":[["The","DET",2,"det"],["survey","NOUN",3,"nsubj"],["included","VERB",0,"root"],["1,000","NUM",5,"nummod"],["adults","NOUN",3,"obj"],[".","PUNCT",3,"punct"]],"note":"survey 是主语，included 是根，adults 是宾语。1,000 修饰 adults。三个条件都满足。"},{"text":"Included 1,000 adults.","tokens":[["Included","VERB",0,"root"],["1,000","NUM",3,"nummod"],["adults","NOUN",1,"obj"],[".","PUNCT",1,"punct"]],"note":"included 仍然有宾语 adults，但缺了调查主体。要回原文找是谁包括这 1,000 人。"},{"text":"The survey included.","tokens":[["The","DET",2,"det"],["survey","NOUN",3,"nsubj"],["included","VERB",0,"root"],[".","PUNCT",3,"punct"]],"note":"已经知道是调查，也知道动作是 included。可后面没写调查包括谁。"},{"text":"The survey.","tokens":[["The","DET",2,"det"],["survey","NOUN",0,"root"],[".","PUNCT",2,"punct"]],"note":"模型找到了中心词 survey，词性是名词 NOUN。这是个话题，还没说一件事。"},{"text":"In this survey, 65% of respondents said they had used a smartwatch.","tokens":[["In","ADP",3,"case"],["this","DET",3,"det"],["survey","NOUN",9,"obl"],[",","PUNCT",9,"punct"],["65","NUM",6,"nummod"],["%","SYM",9,"nsubj"],["of","ADP",8,"case"],["respondents","NOUN",6,"nmod"],["said","VERB",0,"root"],["they","PRON",12,"nsubj"],["had","AUX",12,"aux"],["used","VERB",9,"ccomp"],["a","DET",14,"det"],["smartwatch","NOUN",12,"obj"],[".","PUNCT",9,"punct"]],"note":"主句的中心是 said，主语短语是 65% of respondents，模型把 % 标作这个短语的中心。used 连接到 said，带出受访者说的内容。点 smartwatch，再点 used 试试。"},{"text":"The survey ended.","tokens":[["The","DET",2,"det"],["survey","NOUN",3,"nsubj"],["ended","VERB",0,"root"],[".","PUNCT",3,"punct"]],"note":"ended 在这里不需要宾语。英文句子意思完整，但严格执行第三条会拦下它。"},{"text":"The screen is wide.","tokens":[["The","DET",2,"det"],["screen","NOUN",4,"nsubj"],["is","AUX",4,"cop"],["wide","ADJ",0,"root"],[".","PUNCT",4,"punct"]],"note":"wide 是形容词，is 负责连接。第一项和第二项通过。没有额外的宾语或补语，第三项没通过。这是一句能独立读懂的英文。"},{"text":"They used it.","tokens":[["They","PRON",2,"nsubj"],["used","VERB",0,"root"],["it","PRON",2,"obj"],[".","PUNCT",2,"punct"]],"note":"They 和 it 都有合格的语法位置，但离开上文就不知道具体指谁、指什么。需要补上对象。"},{"text":"The survey included 1,000 American adults.","tokens":[["The","DET",2,"det"],["survey","NOUN",3,"nsubj"],["included","VERB",0,"root"],["1,000","NUM",6,"nummod"],["American","ADJ",6,"amod"],["adults","NOUN",3,"obj"],[".","PUNCT",3,"punct"]],"note":"多出来的 American 是形容词，不影响这三项。P005 没提国籍，下一步要核对原文。"},{"text":"Respondents used smartwatches.","tokens":[["Respondents","NOUN",3,"compound"],["used","VERB",3,"amod"],["smartwatches","NOUN",0,"root"],[".","PUNCT",3,"punct"]],"note":"按调查语境，used 应该表示“用过”。这个模型却把它标成修饰 smartwatches 的 amod，把 smartwatches 当成了根。解析出错，筛选结果也跟着出错。"},{"text":"Respondents used a smartwatch.","tokens":[["Respondents","NOUN",2,"nsubj"],["used","VERB",0,"root"],["a","DET",4,"det"],["smartwatch","NOUN",2,"obj"],[".","PUNCT",2,"punct"]],"note":"模型这次找到 used 是根，Respondents 是主语，smartwatch 是宾语。对照上一句看，同一个词的依存关系变了。"},{"text":"Respondents said they had used a smartwatch.","tokens":[["Respondents","NOUN",2,"nsubj"],["said","VERB",0,"root"],["they","PRON",5,"nsubj"],["had","AUX",5,"aux"],["used","VERB",2,"ccomp"],["a","DET",7,"det"],["smartwatch","NOUN",5,"obj"],[".","PUNCT",2,"punct"]],"note":"这句的主语是 Respondents，said 是根，used 带出一整个补语从句。里面还有自己的主语 they 和宾语 smartwatch。"}]</script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const items=JSON.parse($('#parses').textContent);
+const labels={root:'全句的中心词',det:'限定后面的名词',nsubj:'主语，说明这句话在说谁或什么',obj:'宾语，说明动作涉及什么',ccomp:'补语从句的中心，带出说话的内容',cop:'连接主语和后面描述它的词',nummod:'说明数量',punct:'标点',amod:'修饰名词，说明哪一类',aux:'帮助表达时态等信息',case:'介词等标记',nmod:'修饰名词，补充范围等信息',obl:'补充时间、地点或范围等背景',compound:'和上级词合成一个概念',advmod:'补充时间、程度等信息'};
+items.forEach((item,i)=>$('#example').add(new Option(item.text,i)));
+function evaluate(tokens){
+ const root=tokens.findIndex(t=>t[2]===0&&t[3]==='root');
+ const linked=rels=>tokens.findIndex(t=>t[2]===root+1&&rels.includes(t[3]));
+ const subject=linked(['nsubj']), complement=linked(['obj','ccomp']);
+ const tests=[
+  ['中心词是动词或形容词吗？',root,root>=0&&['VERB','ADJ'].includes(tokens[root][1])],
+  ['有主语连着中心词吗？',subject,subject>=0],
+  ['有宾语或补语连着中心词吗？',complement,complement>=0]
+ ];
+ return {root,tests,ok:tests.every(t=>t[2])};
+}
+function focusWord(i){
+ const {tokens}=items[$('#example').selectedIndex];
+ const [word,tag,head,rel]=tokens[i];
+ document.querySelectorAll('[data-index]').forEach((button,j)=>{
+  button.setAttribute('aria-pressed',j===i);button.dataset.link=j===head-1;
+ });
+ const parent=head?tokens[head-1][0]:'ROOT';
+ const children=tokens.filter(t=>t[2]===i+1&&t[3]!=='punct').map(t=>t[0]+' ('+t[3]+')');
+ $('#edge').innerHTML='<div class="line" lang="en"><b>'+word+'</b><span class="rel"> ─ '+rel+' → </span>'+parent+'</div><p>'+word+' 的词性是 '+tag+'。'+(head?'它连到 '+parent+'，关系是 '+rel+'。':'它是整句的根。')+(labels[rel]?'这里标的是'+labels[rel]+'。':'')+'</p>'+(children.length?'<small>直接连到它的词（不含标点）　'+children.join('、')+'</small>':'');
+ document.querySelectorAll('#rows tbody tr').forEach((tr,j)=>tr.classList.toggle('active',i===j));
+}
+function render(){
+ const item=items[$('#example').selectedIndex],tokens=item.tokens;
+ const {root,tests,ok}=evaluate(tokens);
+ $('#words').innerHTML=tokens.map(([word,pos,head,rel],i)=>'<button data-index="'+i+'" lang="en">'+word+'<span>'+rel+'</span></button>').join('');
+ $('#rows tbody').innerHTML=tokens.map((token,i)=>'<tr>'+[i+1,...token].map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('');
+ $('#tests').innerHTML=tests.map(([label,i,pass],n)=>{
+   const evidence=i<0?'未找到对应的直接关系':tokens[i][0]+' · '+(n===0?tokens[i][1]:tokens[i][3]);
+   return '<button data-pass="'+pass+'" data-jump="'+(i<0?root:i)+'"><span>0'+(n+1)+'</span><div>'+label+'<small>'+evidence+'</small></div><strong>'+(pass?'通过':'未通过')+'</strong></button>';
+ }).join('');
+ $('#decision').innerHTML='<b>'+(ok?'结构通过，送去核对原文':'结构未通过，查看上方缺了哪一项')+'</b><p>'+item.note+'</p>';
+ document.querySelectorAll('[data-index]').forEach((el,i)=>el.onclick=()=>focusWord(i));
+ document.querySelectorAll('[data-jump]').forEach(el=>el.onclick=()=>focusWord(Number(el.dataset.jump)));
+ focusWord(root);
+}
+$('#example').oninput=render;
+$('#reset').onclick=()=>{$('#example').selectedIndex=0;render()};
+$('#jump').onclick=()=>{
+ const i=items.findIndex(item=>item.text.startsWith('In this survey'));
+ $('#example').selectedIndex=i;render();focusWord(items[i].tokens.findIndex(t=>t[0]==='used'));
+ $('#words').scrollIntoView({block:'center'});
+};
+let currentPair=0;
+function compare(index){
+ currentPair=index;
+ const item=items[9+index],{root,ok}=evaluate(item.tokens);
+ const used=item.tokens.find(t=>t[0]==='used');
+ document.querySelectorAll('[data-pair]').forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
+ $('#pair').innerHTML='<p lang="en">'+item.text.replace('used','<b>used</b>')+'</p><div id="proof"><b lang="en">used → '+(used[2]?item.tokens[used[2]-1][0]:'ROOT')+' ('+used[3]+')</b><br>模型选的中心词　'+item.tokens[root][0]+'　·　'+(ok?'通过':'拦下')+'</div><p>'+item.note+'</p>';
+}
+document.querySelectorAll('[data-pair]').forEach((b,i)=>b.onclick=()=>compare(i));
+$('#inspect').onclick=()=>{
+ $('#example').selectedIndex=9+currentPair;render();
+ focusWord(items[9+currentPair].tokens.findIndex(t=>t[0]==='used'));
+ $('#words').scrollIntoView({block:'center'});
+};
+compare(0);
+function metrics(){
+ const fp=Number($('#fp').value),fn=Number($('#fn').value);
+ $('#fp-n').textContent=fp;$('#fn-n').textContent=fn;
+ const pct=n=>(3600/(36+n)).toFixed(1)+'%';
+ $('#metrics').innerHTML='<b>留下的句子里，编辑认可多少？</b><br>精确率　36 ÷ (36 + '+fp+') = '+pct(fp)+'<p><b>编辑认可的句子里，程序找回多少？</b><br>召回率　36 ÷ (36 + '+fn+') = '+pct(fn)+'</p>';
+}
+$('#fp').oninput=$('#fn').oninput=metrics;
+render();metrics();
+</script>
+</body>
+</html>
+{% endraw %}

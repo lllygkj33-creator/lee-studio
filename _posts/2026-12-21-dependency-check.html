@@ -1,0 +1,174 @@
+---
+title: "依存句法分析：AI 拆出来的英文句子，话说全了吗？"
+section: consensus
+order: 2
+layout: none
+---
+{% raw %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>依存句法分析：AI 拆出来的英文句子，话说全了吗？ · Lee Studio</title>
+<script>if(self!==top)document.documentElement.classList.add('embedded');</script>
+<link rel="stylesheet" href="../assets/reading.css">
+<style>
+button{font:inherit;font-size:14px;color:#111;background:white;cursor:pointer;border:1px solid #1113;border-radius:0;padding:7px 12px;line-height:1.5}
+button:hover{border-color:var(--blue)}
+button[aria-pressed=true],button.primary{background:var(--blue);color:white;border-color:var(--blue)}
+.row{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.between{justify-content:space-between}
+.query,.sentence{font:650 clamp(19px,4vw,26px)/1.4 Arial,sans-serif;letter-spacing:-.02em}
+.query em,.big,.label,output b,.lab>b{color:var(--blue);font-style:normal}
+.lab p{margin:9px 0 14px}
+.lab output{white-space:normal}
+.lab output p{margin:4px 0}
+.lab small{display:block;margin:8px 0}
+.tree{display:grid;grid-template-columns:1fr 1fr;text-align:center;align-items:stretch;column-gap:16px;margin:17px 0 8px}
+.tree>div{display:grid;align-content:center;min-width:0;border:1px solid var(--blue);padding:10px 4px;background:white}
+.tree .root{grid-column:span 2;justify-self:center;min-width:47%;background:var(--blue);color:white}
+.tree .absent{border:1px dashed #1119;color:#111b;background:white}
+.tree svg{display:block;width:100%;height:34px;color:var(--blue);grid-column:span 2}
+.tree span{font-size:13px;line-height:1.5}
+.tree b{font-size:clamp(16px,3.8vw,20px)}
+.tree .absent b{font-weight:500}
+.mini{font-size:13px;color:#111b}
+#story [data-case]{flex:1;white-space:nowrap}
+#story .sentence{font-size:clamp(19px,3.3vw,24px)}
+#quiz .row button{flex:1}
+#quiz .row{margin-top:12px}
+#quiz .row button:disabled{opacity:.42;cursor:default}
+#feed{margin:12px 0}
+details{padding:12px 14px;border:1px solid var(--line);margin:15px 0}
+summary{cursor:pointer;color:var(--blue)}
+@media(max-width:520px){button{padding:7px 9px;font-size:13px}.tree{column-gap:10px}#story [data-case]{flex:1 1 44%}}
+</style>
+</head>
+<body>
+<header><a href="../#consensus">← Lee Studio · 共识语义场</a><h1>依存句法分析：AI 拆出来的英文句子，话说全了吗？</h1></header>
+<main>
+<span class="kicker">共识语义场　/　02　　英文例句 · 中文解说</span>
+<p class="lead">如果你在 Search Console 里看到 <b lang="en">smartwatch without GPS</b>，大概一眼就知道用户想找什么。但要是 AI 读完一份调查报告，只交给你这几个词，你愿意把它当成一条调查结论吗？</p>
+<p>你可能会追问，谁用过这种表？有多少人？还是说大家不想买这种表？这几个词只告诉你在谈哪种手表，没告诉你发生了什么。</p>
+
+<h2>你记得的 Google BERT，和这一步有什么关系？</h2>
+<div class="lab">
+<b>先做个 SEO 判断　只换一个词</b>
+<label for="intent">选择用户想找的产品</label>
+<select id="intent"><option>带 GPS 的手表</option><option>不带 GPS 的手表</option></select>
+<p id="query" class="query" lang="en"></p>
+<output for="intent" id="goal" aria-live="polite"></output>
+<small>这是自编的搜索意图示例。页面没有调用 Google 搜索或 BERT。</small>
+</div>
+<p>你会把这两个词投向同一组产品吗？即使主关键词完全一样，<b>with</b> 和 <b>without</b> 也足以改变你筛选商品的条件。</p>
+<p><a href="https://developers.google.com/search/docs/appearance/ranking-systems-guide#bert" target="_blank" rel="noopener noreferrer">Google 的搜索系统指南</a>介绍过 BERT。你可以先把它理解为一个会联系上下文读词的语言模型。Google 用它帮助理解一组词合起来表达的意思和意图。</p>
+<p>这节要做的工作不同。我们已经拿到了文章，AI 也拆出了草稿。现在要看一句英文里，<b>哪个词是中心，其他词跟它有什么关系</b>。这叫依存句法分析。了解这些关系之后，程序才有办法按规则筛掉残缺的草稿。</p>
+<div class="call">做 SEO 时，你会问“这个搜索词想找什么？”整理观点库时，你会问“这句话到底说了什么？”一个搜索词完全可以很有用，却不适合直接存成一句观点。</div>
+
+<h2>三个条件，为什么偏偏是这三个？</h2>
+<p>接着看<a href="../#yg-prompt" target="_top">上一节的智能手表调查</a>。下面是练习用的英文原段，数字都是虚构的。</p>
+<div class="call" lang="en"><b>P005</b>　The survey included 1,000 adults. In this survey, 65% of respondents said they had used a smartwatch.</div>
+<p>咱们先只看第一句。你听到 <b lang="en">included</b>，自然会往两边找，什么调查？包括了谁？</p>
+<div class="lab" id="story">
+<b>动手试一遍　把一句话删掉一部分</b>
+<div class="row" role="group" aria-label="选择句子版本">
+<button data-case="0">完整句</button><button data-case="1">去掉主语</button><button data-case="2">去掉宾语</button><button data-case="3">只留名词</button>
+</div>
+<div aria-live="polite">
+<p class="sentence" lang="en" id="line"></p>
+<div class="tree">
+<div class="root" id="root"></div>
+<svg viewBox="0 0 200 34" preserveAspectRatio="none" aria-hidden="true">
+<path id="left" d="M100 0 V16 H48 V34" stroke="currentColor" fill="none" vector-effect="non-scaling-stroke"/>
+<path id="right" d="M100 0 V16 H152 V34" stroke="currentColor" fill="none" vector-effect="non-scaling-stroke"/>
+</svg>
+<div id="subject"></div><div id="object"></div>
+</div>
+<output id="decision"></output>
+</div>
+<small>这张图按原句的意思拆成三块，方便看删掉了什么。真实分析器会重新读整句，可能连词性都一起改掉。配套专利篇可以查看英文模型的实际结果。</small>
+</div>
+<p><b>第一问，发生了什么，或者处在什么状态？</b> 只摘出 <span lang="en">The survey</span>，像一个小标题。加上动词 <span lang="en">included</span>，就知道接下来要说调查包括谁。程序把整句话最核心的词叫作“根节点”。有些句子用形容词描述状态，所以规则也允许形容词当根。</p>
+<p><b>第二问，说的是谁或什么？</b> 报告可能同时写了去年的调查和今年的调查。如果 AI 只留下 <span lang="en">Included 1,000 adults.</span>，等你把它放进几百条记录里，谁还能看出是哪份调查？这就是为什么要检查主语。</p>
+<p><b>第三问，后面的内容交代了吗？</b> 读到 <span lang="en">The survey included.</span>，你会等它说完。补上 <span lang="en">1,000 adults</span>，才知道包括谁。这一块叫宾语。有时要补的是一整句话，比如 <span lang="en">Respondents said <b>they had used a smartwatch</b>.</span> 加粗的部分回答了“说了什么”。</p>
+<p>你也许会问，为什么程序不用数词数？试着比较 <span lang="en">The results of the smartwatch survey</span> 和 <span lang="en">The survey ended.</span> 前面那串更长，你还是不知道结果到底怎样。后面只有三个词，事情已经说清了。</p>
+
+<h2>它判断得准吗？你先来判一次</h2>
+<p>下面只问一句英文能不能独立说清一件事。先按你的阅读习惯选，再看严格执行这三个条件会怎样。</p>
+<div class="lab" id="quiz">
+<div class="row between"><b id="progress"></b><button id="reset">重新开始</button></div>
+<p class="sentence" lang="en" id="example"></p>
+<div class="row"><button data-answer="1">能单独读懂</button><button data-answer="0">还得找上下文</button></div>
+<div id="feed" role="status"></div>
+<button class="primary" id="next">看下一句 →</button>
+</div>
+<p>碰到 <span lang="en">The survey ended.</span>，英文读者不需要再追问“结束了什么”。<span lang="en">ended</span> 在这里不用带宾语。可如果你坚持每句都得有宾语或补语，就会把它拦下来。</p>
+<p>反过来，<span lang="en">They used it.</span> 主语、动词、宾语全有。等你单独搜到这条记录，<span lang="en">they</span> 是谁，<span lang="en">it</span> 是什么？程序找到了代词，没保证你知道代词指谁。</p>
+<div class="call"><b>所以我会先把没通过的送去复核，保留原段落。</b> 这样既能发现 AI 漏了半句话，也能把被误拦的好句子找回来。这是本站的编辑建议。</div>
+<h2>回到手表调查，哪句话最容易骗过你？</h2>
+<p lang="en" class="sentence">The survey included 1,000 <span class="big">American</span> adults.</p>
+<p>这句英文读起来很顺，三个条件也能凑齐。可你往上翻 P005，找得到 <b>American</b> 吗？</p>
+<p>在这一步，它可以通过结构检查。下一步把它和原文放在一起时，就得把多出来的国籍标出来。<b>句子写完整、作者说过、现实中成立，要分别查。</b></p>
+<p>原文第二句也别漏掉。<span lang="en">65% of respondents</span> 说的是受访者，<span lang="en">said</span> 说明是自己报告的经历。想知道程序怎样找到这两层关系，打开<a href="../#yg-dependency" target="_top">第二步：通过依存句法分析检查英文句子</a>，点一下 <span lang="en">said</span> 和 <span lang="en">used</span> 看看。</p>
+</main>
+<footer><b>对照阅读</b>
+<a href="../#atomic-claims" target="_top">上一节 · 观点提取与原子化</a>
+<a href="../#yg-dependency" target="_top">YG 专利 · 第二步</a>
+<a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener noreferrer">YG 实施例 1 · S1 ↗</a>
+<a href="https://blog.google/products-and-platforms/products/search/search-language-understanding-bert/" target="_blank" rel="noopener noreferrer">Google 的 BERT 搜索案例 ↗</a>
+<a href="https://universaldependencies.org/en/dep/ccomp.html" target="_blank" rel="noopener noreferrer">英文补语从句 ↗</a>
+</footer>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+function intent(){
+ const negative=$('#intent').selectedIndex===1;
+ $('#query').innerHTML='smartwatch <em>'+(negative?'without':'with')+'</em> GPS';
+ $('#goal').innerHTML=negative?'<b>排除带 GPS 的型号。</b><p>如果落地页一直在推荐带 GPS 的手表，就算标题里有 smartwatch 和 GPS，也没接住这个需求。</p>':'<b>想找有 GPS 的型号。</b><p>下一步可以确认，是要求手表内置 GPS，还是接受连接手机定位。仅凭这几个词还分不清。</p>';
+}
+$('#intent').oninput=intent;intent();
+const versions=[
+ ['The survey included 1,000 adults.','included','The survey','1,000 adults','三项都找到了。读者知道谁包括了谁，接下来再核对人数。'],
+ ['Included 1,000 adults.','Included',null,'1,000 adults','哪一项调查？单独看这段，找不到主语。回原文找 The survey。'],
+ ['The survey included.','included','The survey',null,'包括谁？included 后面的内容被截断了。回原文补上 1,000 adults。'],
+ ['The survey.',null,null,null,'这个名词短语有自己的中心词 survey，但按这里的名词读法，它没交代发生了什么。']
+];
+function show(i){
+ const [line,root,subject,object,why]=versions[i];
+ $('#line').textContent=line;
+ document.querySelectorAll('[data-case]').forEach((el,j)=>el.setAttribute('aria-pressed',i===j));
+ for(const [key,label,value] of [['root','① 核心动作或状态',root],['subject','② 主语 · 谁',subject],['object','③ 宾语 · 包括谁',object]]){
+  const node=$('#'+key);node.classList.toggle('absent',!value);
+  node.innerHTML='<span>'+label+'</span><b lang="'+(value?'en':'zh-CN')+'">'+(value||'没找到')+'</b>';
+ }
+ $('#left').style.opacity=subject?1:.15;$('#right').style.opacity=object?1:.15;
+ $('#decision').innerHTML='<b>'+(root&&subject&&object?'结构通过':'先拦下来')+'</b><p>'+why+'</p>';
+}
+document.querySelectorAll('[data-case]').forEach((el,i)=>el.onclick=()=>show(i));show(0);
+const quiz=[
+ ['The survey ended.',true,false,'调查结束了。这里的 ended 可以单独用。人能读懂，规则却在等一个不需要的宾语。'],
+ ['They used it.',false,true,'语法上有谁、做什么、用了什么。单独做记录，你还是不知道两个代词指谁。'],
+ ['The survey included 1,000 adults.',true,true,'主语和宾语说得清楚，数量也有了。放进观点表时，仍要带上报告链接和段落号。'],
+ ['The screen is wide.',true,false,'在这套英文标注中，wide 是中心，is 是连接词。意思已经完整，规则却找不到额外的宾语或补语。']
+];
+let pos=0;
+const answers=[...document.querySelectorAll('[data-answer]')];
+function start(){
+ $('#progress').textContent='你和规则会选一样吗？ '+(pos+1)+' / '+quiz.length;
+ $('#example').textContent=quiz[pos][0];
+ answers.forEach(el=>{el.disabled=false;el.setAttribute('aria-pressed','false')});
+ $('#next').hidden=true;$('#feed').textContent='';$('#next').textContent=pos===quiz.length-1?'再来一遍 ↺':'看下一句 →';
+}
+answers.forEach(el=>el.onclick=()=>{
+ const [,human,pass,why]=quiz[pos];
+ el.setAttribute('aria-pressed','true');answers.forEach(b=>b.disabled=true);
+ $('#feed').innerHTML='<b class="big">'+(Number(el.dataset.answer)===Number(human)?'和编辑判断一致':'换个角度看')+'</b><p>独立阅读 · '+(human?'意思完整':'缺指代信息')+'　/　严格规则 · '+(pass?'通过':'拦下')+'</p>'+why;
+ $('#next').hidden=false;
+});
+$('#next').onclick=()=>{pos=(pos+1)%quiz.length;start()};
+$('#reset').onclick=()=>{pos=0;start()};start();
+</script>
+</body>
+</html>
+{% endraw %}
