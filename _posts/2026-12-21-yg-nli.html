@@ -60,24 +60,106 @@ summary{cursor:pointer;color:var(--blue);font-weight:600;font-size:14px}
 #compare{font-size:19px}
 .presets{margin:12px 0}
 @media(max-width:510px){#steps button{flex-basis:43%}#compute td,#compute th,#batch td,#batch th{font-size:12px;padding:7px 2px}#work .formula{font-size:14px;padding:8px}}
+
+.lab .cap,.cap{font-size:13px;color:var(--blue);font-weight:650;line-height:1.55}
+.cat{width:80px;height:60px;display:block;margin:5px auto}
+.twin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1px;background:#2455ff24;border:1px solid #2455ff24;font-variant-numeric:tabular-nums;margin:16px 0;font-size:15px;line-height:1.55}
+.twin>div,.twin>strong{background:white;text-align:center;padding:10px;min-width:0;display:grid;align-content:center;gap:4px}
+.twin>strong{background:#111;color:white;font-size:14px}
+.twin>strong+strong{background:var(--blue)}
+.twin .pairStep{grid-column:1/-1;background:#f5f8ff;color:var(--blue);font-size:13px;font-weight:bold;padding:6px}
+.twin small{font-size:13px;line-height:1.5}
+.twin .equation{display:block}
+.twin .key,.key{font-size:21px;font-variant-numeric:tabular-nums;font-weight:700;color:var(--blue)}
+.twin .math{font:600 15px/1.5 ui-monospace,monospace}
+.twin .numrow{display:flex;justify-content:space-between;gap:6px;font-size:14px}
+.twin .numrow i{font-style:normal;font-size:13px}
+.twin .readings{display:grid;gap:5px;width:min(100%,220px);margin:auto}
+.twin .strip{background:#2455ff12;height:7px;margin-top:2px}
+.twin .strip span{display:block;background:#2455ff;height:100%}
+.twin .ribbon{display:flex;height:14px;gap:1px}
+.twin .ribbon i{background:#2455ff;flex:1}
+.twin .ribbon i:nth-last-child(-n+3){background:#2455ff66}
+.twin .ribbon i:last-child{background:#111}
+.twin .ribbon i.blue{background:#2455ff}
+.twin .ribbon i.light{background:#2455ff66}
+.twin .ribbon i.black{background:#111}
+#same .textpair{margin:9px 0}
+#same .textpair p{font-size:16px}
+#same label{font-size:14px}
+#same .scores{margin-bottom:8px}
+#same output{border-left:3px solid var(--blue)}
+.calcFlow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center;text-align:center;margin:15px 0}
+.calcFlow>div{border:1px solid #2455ff44;background:white;padding:9px 4px;min-width:0;font-size:14px}
+.calcFlow small{display:block;font-size:12px}
+.calcFlow strong{font-size:17px;color:var(--blue)}
+@media(max-width:490px){.twin>div,.twin>strong{padding:8px 6px}.twin{font-size:14px}.twin .numrow,.twin .numrow i,.twin .math{font-size:12px}.calcFlow{gap:4px}.calcFlow strong{font-size:14px}.calcFlow>div{font-size:12px}.twin .key{font-size:17px}.twin .ribbon{gap:1px}.twin .ribbon i{min-width:0}}
+
+#hand .numrow{flex-wrap:wrap;gap:2px}
+#hand .numrow b{font-size:13px}
+#hand .ribbon{margin:6px 0}
+#hand .call{font-variant-numeric:tabular-nums;margin:12px 0}
+#hand .call p{margin:4px 0}
+@media(max-width:540px){#hand .numrow{flex-direction:column}#hand .numrow b{font-size:12px}}
+
 </style>
 </head>
 <body>
 <header><a href="../#yg">← Lee Studio · YG 门控方法解读</a><h1>第三步：NLI 原意锚定，支持分和 0.85 门槛从哪来？</h1></header>
 <main>
 <span class="kicker">YG 门控方法解读　/　03　　英文 NLI · 智能手表调查</span>
-<p class="lead">0.85 是怎么算出来的？先看清楚你问的是哪一个数。假设屏幕上写着 <b>0.89477 &gt; 0.85</b>，左边是模型这次给的分，右边是人事先画的线。</p>
-<div class="call"><b>模型给多少分？</b> 给它一段英文和一句草稿，算出“原文支持”这一类的分数。<br><b>多少分才放行？</b> 由使用者设定。YG 的说明书拿 0.85 举例，要求支持分高于这条线。</div>
-<p><a href="https://patents.google.com/patent/CN121764975B/zh#claims" target="_blank" rel="noopener noreferrer">权利要求 2</a> 提到用自然语言推理的蕴含分数过滤改动了原意的候选句。<a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener noreferrer">实施例 1 的 S1</a> 说明原段落放在前面、候选句放在后面。它没有给出把门槛选成 0.85 的推导过程，也没有公开这一关具体用哪套模型权重。</p>
+<p class="lead">你拍了一张猫的照片，模型说“猫，85%”。你肯定会问，这个 85% 是怎么算出来的？换成一句英文，屏幕上写着“原文支持，85%”，最后这段计算你其实已经学过了。</p>
+<div class="call">先分清两件事。<b>模型给这句话打了几分？</b> 需要计算。<br><b>我们愿意让多少分的句子通过？</b> 这条线由人设定。</div>
+<h2>YG 到底用哪个模型？我们能直接拿来用吗？</h2>
+<p>想象你下载了一个识图模型。它学过区分猫、狗、兔子，你就可以直接给它看新照片。可如果它只学过辨认水果，界面上把“苹果”改成“猫”，它就能认猫了吗？</p>
+<p>英文模型也一样。要做这道阅读题，选模型时先看它有没有学过 <b>NLI（自然语言推理）</b>。训练时，它看过许多带参考答案的英文句对，答错了就调整参数。使用时，你给它一对新句子，它用学好的参数打分。这个过程叫推理。</p>
+<p><b>你可以直接用别人训练好的公开模型。</b> 本站选了 <a href="https://huggingface.co/Xenova/mobilebert-uncased-mnli" target="_blank" rel="noopener noreferrer">MobileBERT-MNLI</a>。名字里的 MNLI 指的是一套训练和评测英文推理能力的数据。只有通用预训练的基础 BERT，不会自动给出这三个有明确含义的分数。</p>
+<details open><summary>专利里提到的两个大模型，用在哪一步？</summary>
+<p><b>S1 · 回到原文。</b> AI 把报告改写成一句话，你拿报告原段落来核对。<a href="https://patents.google.com/patent/CN121764975B/zh#claims" target="_blank" rel="noopener noreferrer">权利要求 2</a> 讲了这道筛选。<a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener noreferrer">实施例 1 的 S1</a> 写明用预训练的 NLI 模型，原段落作前提，候选句作假设。这里没有指定型号，也没有规定必须用下面这套 Softmax 实现。</p>
+<p><b>S2 · 再看其他证据。</b> 去其他来源找证据，逐条判断它们能不能支持这个观点。说明书在这里列举了用大规模蕴含数据微调过的 RoBERTa-large 和 DeBERTa-v3-large。不能据此断定 S1 实际用了哪一个。</p>
+</details>
 
-<h2>模型为什么会给出三个数？</h2>
-<p>先想象你在做一道英文阅读题。给你一段短文，再给你一句话。你每次只能选一个答案，原文支持、信息不足，或者意思相反。</p>
-<p>像本页用的 MobileBERT 这样的模型，在训练时见过大量带答案的句对。训练程序根据预测和参考答案之间的差距，一次次调整模型内部的参数。现在给它一对新句子，它就可以估计这对句子更像哪一类。</p>
-<p>拿 <span lang="en">The survey included 1,000 American adults.</span> 来说，大部分词都能在原文里找到。可光数相同的词，怎么知道原文有没有交代国籍？</p>
-<p>模型分别给三个答案打分。<b>Entailment</b> 代表原文能推出这句话，也叫“蕴含”。<b>Neutral</b> 表示证据不够，<b>Contradiction</b> 表示两句话互相矛盾。专利这一关只拿第一项的分数来决定去留。</p>
+<h2>给你一句草稿，你能单独判断它改错了吗？</h2>
+<p lang="en" class="call">The survey included at least 500 adults.</p>
+<p>如果报告说有 1,000 名成年人参加，这句话就说得通。如果报告只说有成年人参加，你不知道够不够 500 人。如果报告明确说总共只有 300 名成年人参加，那这句话就说错了。</p>
+<p>所以模型需要<b>同时看到原文和草稿</b>。这三种情况，依次叫支持（Entailment，也叫蕴含）、信息不足（Neutral，也叫中立）和矛盾（Contradiction）。原文给条件，草稿给结论，顺序很重要。</p>
 
-<h2>跟着算一次，从英文到支持分</h2>
-<p>先看第 06 句。1,000 人能不能推出至少 500 人？你知道答案，现在看看模型怎么给分。切换任意一句，下面的算式会重新计算。</p>
+<h2>从一张猫的照片，到一句英文</h2>
+<p>我们先用一组好算的数。假设两个分类器恰好都给出 2.833、0.693、0 三个原始分。沿着左右两列往下看，看看 85% 是在哪一步出现的。</p>
+<div id="hand">
+<div class="twin">
+<strong>图像识别 · 模拟</strong><strong>英文 NLI · 模拟</strong>
+<div class="pairStep">01　输入 → 提取特征</div>
+<div><svg class="cat" role="img" aria-label="教学示意，一只蓝白像素猫" viewBox="0 0 32 24" shape-rendering="crispEdges">
+<path fill="#2455ff" d="M4 1h3v2h3v2h12V3h3V1h3v6h1v10h-2v3h-4v2H9v-2H5v-3H3V7h1z"/>
+<path fill="white" d="M6 4h1v1h2v2H6zm19 0h1v3h-3V5h2zM7 10h6v5h6v-5h6v6h-2v2h-3v2h-8v-2H9v-2H7z"/>
+<path fill="#111" d="M9 10h3v5H9zm11 0h3v5h-3zm-6 5h4v1h-1v1h-2v-1h-1zM0 13h6v1H0zm26 0h6v1h-6zM1 17h5v1H1zm25 0h5v1h-5z"/>
+</svg><small>照片 → 一串描述图像的数字</small></div>
+<div lang="en"><small>原文</small>The survey included 1,000 adults.<small>草稿</small>The survey included at least 500 adults.<small>句对 → 一串描述这对句子的数字</small></div>
+<div class="pairStep">02　分类层 → 三个原始分</div>
+<div id="imgLog"></div><div id="nliLog"></div>
+<div class="pairStep">03 A　按计算器的 exp 键，把每一项变成正数</div>
+<div id="imgExp"></div><div id="nliExp"></div>
+<div class="pairStep">03 B　加起来算总数，再看每一类占多少</div>
+<div id="imgShare"></div><div id="nliShare"></div>
+<div class="pairStep">04　读结果</div>
+<div><small>图片最像哪一类？</small><span class="key" id="catAnswer"></span></div>
+<div><small>原文支持这句话的分数</small><span class="key" id="nliAnswer"></span></div>
+</div>
+<div class="switch" role="group" aria-label="改变模拟第一项权重"><button data-weight="16">16 份</button><button data-weight="17">17 份</button><button data-weight="18">18 份</button></div>
+<div id="boundary" class="call" role="status"></div>
+<small>点 18 份试试。两边都只改变第一项原始分，另两项仍占 2 份和 1 份。深蓝、浅蓝、黑色分别表示第一、第二、第三项。这里的份数来自数学换算，模型只作答一次。</small>
+</div>
+<p><b>03 A 加上 03 B，就是 Softmax。</b> 为什么先按 exp？原始分可能有负数，直接除以总和，可能算出负的占比。exp 把它们都变成正数，原来分最高的那项依然最高。比如 exp(0) 等于 1，所以最后一项也分到了一份。</p>
+<p>回到 17 份。支持占 17 ÷ 20 ＝ 0.85，信息不足占 2 ÷ 20 ＝ 0.10，矛盾占 1 ÷ 20 ＝ 0.05。合计刚好是 1。模型最倾向于“支持”，但按专利举例的规则，<b>支持分必须高于 0.85，刚好相等也过不了。</b></p>
+<p>上面两个 0.85 恰好重合，是为了让你看清这条边界。专利给出的是一个可选门槛，没有推导为什么偏偏选 0.85。这个分数也不能告诉你调查本身有多可信。</p>
+<details><summary>再往前一步，2.833 这样的原始分哪来的？</summary>
+<p>假设模型把句对浓缩成两个数字 [2, 1]。“支持”这一项有两个学来的权重 [1, 0.5]，还有一个用来调整结果的数 0.333，叫偏置。对应位置相乘，再加起来就行。</p>
+<div class="formula">2 × 1 ＋ 1 × 0.5 ＋ 0.333 ＝ 2.833</div>
+<p>换成“信息不足”和“矛盾”各自学来的权重和偏置，就能再算出两个数。这是缩小的分类层示例。真实模型里那串数字更长，也没有哪一项固定代表“美国人”或者“手表”。</p>
+</details>
+<h2>换成真实模型，跟着算一次 0.89477</h2>
+<p>刚才两列用了相同的模拟数字。现在用完整的 P005 原段落和第 06 句，看看公开模型到底打了多少分。1,000 人能不能推出至少 500 人？点击“下一步”，看同一组英文怎样一步步变成分数。切换任意一句，下面的算式会重新计算。</p>
 <p class="note">P005 为虚构调查。本站用公开的 MobileBERT 实测，选用三分类 Softmax 演示一种实现。专利在此处没有指定这种模型或换算方式。</p>
 <div class="lab" id="compute">
 <div class="actions"><b>用真实输出复算</b><button id="reset">重置示例</button></div>
@@ -85,7 +167,7 @@ summary{cursor:pointer;color:var(--blue);font-weight:600;font-size:14px}
 <select id="pick"></select><div class="textpair"><span class="label">原文 P005 · Premise</span><p id="premise" lang="en"></p></div>
 <div class="textpair claim"><span class="label">候选句 · Hypothesis</span><p id="claim" lang="en"></p></div>
 <div class="switch" id="steps" role="group" aria-label="选择计算阶段">
-<button data-step="0">01 读句子</button><button data-step="1">02 给原始分</button><button data-step="2">03 算占比</button><button data-step="3">04 比门槛</button>
+<button data-step="0">01 读句子</button><button data-step="1">02 给原始分</button><button data-step="2">03 Softmax</button><button data-step="3">04 比门槛</button>
 </div>
 <output id="work" aria-live="polite"></output>
 <div class="actions"><button id="prev">← 上一步</button><button class="primary" id="next">下一步 →</button></div>
@@ -96,7 +178,7 @@ summary{cursor:pointer;color:var(--blue);font-weight:600;font-size:14px}
 </div>
 <small>模型提前计算三项原始分，网页实时计算 Softmax。比较用未舍入的数，表格只显示部分小数。切换句子会保留当前步骤和门槛。</small>
 </div>
-<p>三个原始分叫 <b>logits</b>，可以是负数，也可以大于 1。你在第 03 步见到的 <b>Softmax</b>，先把每个原始分变成正数，再算它占三项总和的多少。支持分占得越多，模型就越偏向“原文能推出这句话”。</p>
+<p>原始分也叫 <b>logits</b>。在第 04 步，试着把门槛从 0.85 拖到 0.90。第 06 句的支持分一直是 0.89477，去留却变了。</p>
 <p>你可以把第 05 句和第 04 句来回切。模型都给了高分，但只有第 04 句保留了“受访者说自己曾经用过”。<b>能复算分数，不代表能从数字倒推出模型为什么漏看了时间变化。</b></p>
 <details><summary>这些数从哪来？</summary>
 <p>调查是教学虚构的，模型分数是实测的。本站用 <a href="https://huggingface.co/Xenova/mobilebert-uncased-mnli" target="_blank" rel="noopener noreferrer">Xenova/mobilebert-uncased-mnli</a> 的量化 ONNX 版本，把英文原文放在前面，英文候选句放在后面，每次输入一对。使用配套的分词器和 ONNX Runtime 1.32.0，在 CPU 上提前运行，页面用保存的原始分数重新计算。换模型、输入长度或量化方式都可能改变数值。</p>
@@ -105,16 +187,6 @@ summary{cursor:pointer;color:var(--blue);font-weight:600;font-size:14px}
 <p>输入顺序为原文、候选句。下面的数据按本模型配置固定为支持、信息不足、矛盾三个位置。其他模型可能使用不同顺序，要先读配置。每对单独推理，随后对三项原始分一起做 Softmax。</p>
 <button id="download">下载 10 组实测记录 · JSON ↓</button>
 </details>
-
-<h2>如果模型恰好算出 0.85 呢？</h2>
-<p>这里故意选三个好算的数。假设取完指数后，支持、信息不足、矛盾的权重分别是 17、2、1。总共 20 份，支持占 17 份，也就得到了 0.85。这个例子只帮你理解算法，不能用来解释专利作者为何选了 0.85。</p>
-<div class="lab">
-<b>刚好压线，能过吗？</b>
-<p>这次把门槛固定在 0.85。只改变“原文支持”的权重，另两项保持 2 和 1。</p>
-<div class="switch" role="group" aria-label="改变模拟支持权重"><button data-weight="16">16 份</button><button data-weight="17">17 份</button><button data-weight="18">18 份</button></div>
-<output id="boundary" aria-live="polite"></output>
-<small>这里的 16、17、18 是取指数后的模拟权重。没有数单词、统计赞成票，也没有让 AI 连答 20 次。</small>
-</div>
 
 <h2>换一条线，哪些句子会被留下？</h2>
 <p>选门槛之前，先让人把英文原文和候选句逐条核对。再把同一批句子放到不同的门槛下，看看放过了多少失真的句子，又拦下多少原文支持的句子。</p>
@@ -132,7 +204,7 @@ summary{cursor:pointer;color:var(--blue);font-weight:600;font-size:14px}
 <p><a href="../#nli-anchoring" target="_top">回到第三节，亲自核对英文原文</a>　·　<a href="../#yg-dependency" target="_top">上一步 · 依存句法分析</a></p>
 </main>
 <footer><b>资料与方法</b>
-<a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener noreferrer">YG 专利 · 实施例 1，S1 ↗</a>
+<a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener noreferrer">YG 专利 · 实施例 1，S1 与 S2 ↗</a>
 <a href="https://huggingface.co/Xenova/mobilebert-uncased-mnli/blob/main/onnx/model_quantized.onnx" target="_blank" rel="noopener noreferrer">本站实测模型 ↗</a>
 <a href="https://huggingface.co/Xenova/mobilebert-uncased-mnli/blob/main/config.json" target="_blank" rel="noopener noreferrer">三类标签顺序 ↗</a>
 <a href="https://aclanthology.org/N18-1101/" target="_blank" rel="noopener noreferrer">MultiNLI 论文 ↗</a>
@@ -200,13 +272,13 @@ function draw(){
  if(stage===0){
   const tokens=pairs[i].tokens,sep=tokens.indexOf('[SEP]');
   const chips=tokens.map((t,n)=>'<span class="'+(t.startsWith('[')?'special':n>sep?'hyp':'')+'">'+t+'</span>').join('');
-  html='<b>01　把两段英文排成一对</b><p>分词器把原文和候选句切成小块，在中间放上 [SEP]。黑字是原文，蓝字是候选句。</p><div class="chips" lang="en">'+chips+'</div><p>比如 smartwatch 被拆成 smart 和 ##watch。模型会结合上下文处理这些小块。[CLS] 位置最后得到一串代表整对句子的信息，供分类器打分。</p>';
+  html='<b>01　把两段英文排成一对</b><p>分词器把原文和候选句切成小块，在中间放上分隔标记 [SEP]。黑字是原文，蓝字是候选句。</p><div class="chips" lang="en">'+chips+'</div><p>比如 smartwatch 被拆成 smart 和 ##watch。模型会结合上下文处理这些小块。[CLS] 位置最后得到一串代表整对句子的信息，供分类器打分。</p>';
  }else if(stage===1){
   html='<b>02　为三个答案各打一次分</b><p>把代表这对句子的那串数字，分别乘上三组训练时学到的权重。每组乘积加起来，再加一个偏置，就得到一个原始分。</p>'+
   table(['类别','标签','原始分'],labels.map((label,k)=>[label,types[k],fmt(z[k])]))+
   '<p>这一轮最高的是“'+labels[best]+'”。数值还没有换算成占比，不能直接拿第一行跟 0.85 比。</p>';
  }else if(stage===2){
-  html='<b>03　把三项分数换成占比</b><p>先算每行的 exp(z)，也就是用 e 的 z 次方。把中间这一列相加，再用每一行的数除以总和。</p>'+
+  html='<b>03　Softmax 就是上面那两小步</b><p>先看第三列 exp(z)，这里的 z 就是原始分。它相当于刚才的 17、2、1。把第三列加起来，再拿每一行的第三列除以合计，就得到了最后一列。</p>'+
   table(['类别','原始分 z','exp(z)','占比'],labels.map((label,k)=>[label,fmt(z[k]),fmt(w[k]),fmt(scores[k])]))+
   '<div class="formula">三项合计 ≈ '+w.map(fmt).join(' + ')+' ≈ '+fmt(total)+'<br><b>支持分 ≈ '+fmt(w[0])+' ÷ '+fmt(total)+' ≈ '+fmt(scores[0])+'</b></div><p>换成公式就是 exp(支持原始分) ÷ 三个 exp 值之和。三个占比相加等于 1。</p>';
  }else{
@@ -225,7 +297,7 @@ $('#cut').oninput=updateGate;reset();
 function boundary(n){
  const score=n/(n+3);
  document.querySelectorAll('[data-weight]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.weight)===n));
- $('#boundary').innerHTML=n+' ÷ ('+n+' + 2 + 1) = '+n+' ÷ '+(n+3)+' ≈ '+fmt(score)+'<p>'+verdict(score,0.85)+'</p>'+(n===17?'相等还不够，规则写的是大于。':'');
+ $('#boundary').innerHTML='支持分　'+n+' ÷ ('+n+' + 2 + 1) = '+n+' ÷ '+(n+3)+' ≈ '+fmt(score)+'<p>'+verdict(score,0.85)+'</p>'+(n===17?'相等还不够，规则写的是大于。':'门槛一直是 0.85，改变的是模型分数。');
 }
 document.querySelectorAll('[data-weight]').forEach(b=>b.onclick=()=>boundary(Number(b.dataset.weight)));boundary(17);
 const short=['换个说法','加国籍','否认参与','保留自述','改成现在','至少 500'];
@@ -245,6 +317,22 @@ $('#download').onclick=()=>{
  const data={model:'Xenova/mobilebert-uncased-mnli',file:'onnx/model_quantized.onnx',sha256:'1dc36bc1f41b1d1da9e8f28f69f8dc6fa316410b2cde057756ddfb7083a48021',runtime:'onnxruntime 1.32.0 CPU, one pair per run',labels:types,rows:pairs.map((row,j)=>({premise:row.p,hypothesis:row.h,tokens:row.tokens,logits:row.z,scores:calculate(j).scores}))};
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='lee-studio-nli-p005.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 };
+
+function hand(n){
+ const t=n+3,ws=[n,2,1],frac=n/t;
+ const ribbon='<div class="ribbon" aria-hidden="true">'+'<i></i>'.repeat(t)+'</div>';
+ for(const [side,names] of [['img',['猫','狗','兔子']],['nli',labels]]){
+  const out=fn=>'<div class="readings">'+names.map((v,j)=>'<div class="numrow"><i>'+v+'</i><b>'+fn(ws[j])+'</b></div>').join('')+'</div>';
+  $('#'+side+'Log').innerHTML=out(v=>Math.log(v).toFixed(3));
+  $('#'+side+'Exp').innerHTML=ws.map(v=>'<span class="math">exp('+Math.log(v).toFixed(3)+') ≈ '+v+'</span>').join('');
+  $('#'+side+'Share').innerHTML='<b>'+n+' + 2 + 1 = '+t+'</b>'+ribbon+out(v=>v+' ÷ '+t+' ≈ '+(v/t*100).toFixed(1)+'%');
+ }
+ $('#catAnswer').textContent='猫 · '+(frac*100).toFixed(1)+'%';
+ $('#nliAnswer').textContent='支持 · '+fmt(frac);
+}
+document.querySelectorAll('[data-weight]').forEach(b=>b.addEventListener('click',()=>hand(Number(b.dataset.weight))));
+hand(17);
+
 </script>
 </body>
 </html>

@@ -49,20 +49,96 @@ summary{cursor:pointer;color:var(--blue);font-weight:600;font-size:14px}
 .lab .note{margin-bottom:0}
 @media(max-width:480px){button{padding:8px;font-size:13px}.switch{gap:5px}.textpair p{font-size:16px}.lab output,.textpair{padding:10px}.score{grid-template-columns:70px 1fr 64px;font-size:13px}.score strong{font-size:13px}.threshold{gap:6px}}
 
+
+.lab .cap,.cap{font-size:13px;color:var(--blue);font-weight:650;line-height:1.55}
+.cat{width:80px;height:60px;display:block;margin:5px auto}
+.twin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1px;background:#2455ff24;border:1px solid #2455ff24;font-variant-numeric:tabular-nums;margin:16px 0;font-size:15px;line-height:1.55}
+.twin>div,.twin>strong{background:white;text-align:center;padding:10px;min-width:0;display:grid;align-content:center;gap:4px}
+.twin>strong{background:#111;color:white;font-size:14px}
+.twin>strong+strong{background:var(--blue)}
+.twin .pairStep{grid-column:1/-1;background:#f5f8ff;color:var(--blue);font-size:13px;font-weight:bold;padding:6px}
+.twin small{font-size:13px;line-height:1.5}
+.twin .equation{display:block}
+.twin .key,.key{font-size:21px;font-variant-numeric:tabular-nums;font-weight:700;color:var(--blue)}
+.twin .math{font:600 15px/1.5 ui-monospace,monospace}
+.twin .numrow{display:flex;justify-content:space-between;gap:6px;font-size:14px}
+.twin .numrow i{font-style:normal;font-size:13px}
+.twin .readings{display:grid;gap:5px;width:min(100%,220px);margin:auto}
+.twin .strip{background:#2455ff12;height:7px;margin-top:2px}
+.twin .strip span{display:block;background:#2455ff;height:100%}
+.twin .ribbon{display:flex;height:14px;gap:1px}
+.twin .ribbon i{background:#2455ff;flex:1}
+.twin .ribbon i:nth-last-child(-n+3){background:#2455ff66}
+.twin .ribbon i:last-child{background:#111}
+.twin .ribbon i.blue{background:#2455ff}
+.twin .ribbon i.light{background:#2455ff66}
+.twin .ribbon i.black{background:#111}
+#same .textpair{margin:9px 0}
+#same .textpair p{font-size:16px}
+#same label{font-size:14px}
+#same .scores{margin-bottom:8px}
+#same output{border-left:3px solid var(--blue)}
+.calcFlow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center;text-align:center;margin:15px 0}
+.calcFlow>div{border:1px solid #2455ff44;background:white;padding:9px 4px;min-width:0;font-size:14px}
+.calcFlow small{display:block;font-size:12px}
+.calcFlow strong{font-size:17px;color:var(--blue)}
+@media(max-width:490px){.twin>div,.twin>strong{padding:8px 6px}.twin{font-size:14px}.twin .numrow,.twin .numrow i,.twin .math{font-size:12px}.calcFlow{gap:4px}.calcFlow strong{font-size:14px}.calcFlow>div{font-size:12px}.twin .key{font-size:17px}.twin .ribbon{gap:1px}.twin .ribbon i{min-width:0}}
+
 </style>
 </head>
 <body>
 <header><a href="../#consensus">← Lee Studio · 共识语义场</a><h1>NLI 原意锚定：AI 有没有把作者的意思改了？</h1></header>
 <main>
 <span class="kicker">共识语义场　/　03　　英文 NLI · 智能手表调查</span>
-<p class="lead">上一节有句话顺利通过了语法检查。你再读一遍，看看 AI 偷偷加了哪个词。</p>
-<div class="call"><span class="label">原文</span><span lang="en">The survey included 1,000 adults.</span><br><span class="label">AI 写的</span><span lang="en">The survey included 1,000 <mark>American</mark> adults.</span></div>
-<p>假如朋友问你，“这 1,000 人都是美国人吗？”你大概会说，“我只知道他们是成年人，报告没说国籍。”</p>
-<p>这就对了。<b>你不需要证明 AI 写的是假话。只要原文没给够信息，这句就不能当成作者的原意存下来。</b> 把草稿和原文放在一起做这道判断题，就是这一节讲的“原意锚定”。</p>
+<p class="lead">给你一张照片，问你“这是猫、狗，还是兔子？”你看照片就能答。现在我只给你一句英文，问你“AI 有没有把原文的意思改了？”</p>
+<div class="call" lang="en">The survey included 1,000 <mark>American</mark> adults.</div>
+<p>你大概会问，<b>“原文呢？你都没给我看，我怎么知道它有没有改？”</b></p>
+<p>这就是 NLI 要把两段文字一起读的原因。图像分类器要判断照片里是什么。这里的自然语言推理模型（NLI）要判断，<b>只看原文，能不能写出这句草稿？</b></p>
 
-<h2>只看原文，你会选哪个答案？</h2>
-<p>NLI 是自然语言推理的英文缩写。这里可以把它当成一次开卷考试。桌上只有 P005 这一段，不能上网查，也不能凭印象补充背景。英文原文固定，换一句 AI 的草稿试试。</p>
-<p class="note">P005 是上一节虚构的智能手表调查。句对得分来自本站提前运行的英文模型。下划线是编辑标出的对照重点。</p>
+<h2>候选句不变，换一段原文试试</h2>
+<p>还是上一节的智能手表调查。假设 AI 写的是“这次调查有 1,000 名美国成年人参加”。下面固定这句英文，换一下报告里的说法。</p>
+<div class="lab" id="same">
+<div class="actions"><b>只换原文</b><small>虚构调查 · 英文模型实测</small></div>
+<label for="which">原文交代了什么？</label>
+<select id="which"><option>明确说了这 1,000 人都是美国人</option><option>只说是成年人，没提国籍</option><option>明确说没人是美国人</option></select>
+<div class="textpair"><span class="label">原文 · 你换的这一句</span><p id="different" lang="en"></p></div>
+<div class="textpair claim"><span class="label">候选句 · 始终不动</span><p lang="en">The survey included 1,000 <mark>American</mark> adults.</p></div>
+<output for="which" id="judgement" aria-live="polite"></output>
+<div class="actions"><button id="backToFirst">恢复第一组</button><button id="another" class="primary">换一段原文 →</button></div>
+<small>上面三条分别是模型对三个答案给的分数。为了看清国籍的影响，这组只比较两句英文。</small>
+</div>
+<p>读到“没提国籍”那一组时，别急着判成“矛盾”。原文没说他们是美国人，也没说他们一定不是。最准确的回答就是“光看报告，我不知道”。</p>
+
+<h2>把猫、狗、兔子换成三个阅读答案</h2>
+<p>想想你学过的图像识别。图片送进去，模型把它变成一串数字，再给猫、狗、兔子各打一个分。做这道英文阅读题时，分类器也给三个答案打分。</p>
+<div class="twin" id="analogy">
+<strong>图像识别 · 示意</strong><strong>NLI · 跟着上面的原文变</strong>
+<div class="pairStep">01　输入什么？</div>
+<div><svg class="cat" role="img" aria-label="教学示意，一只蓝白像素猫" viewBox="0 0 32 24" shape-rendering="crispEdges">
+<path fill="#2455ff" d="M4 1h3v2h3v2h12V3h3V1h3v6h1v10h-2v3h-4v2H9v-2H5v-3H3V7h1z"/>
+<path fill="white" d="M6 4h1v1h2v2H6zm19 0h1v3h-3V5h2zM7 10h6v5h6v-5h6v6h-2v2h-3v2h-8v-2H9v-2H7z"/>
+<path fill="#111" d="M9 10h3v5H9zm11 0h3v5h-3zm-6 5h4v1h-1v1h-2v-1h-1zM0 13h6v1H0zm26 0h6v1h-6zM1 17h5v1H1zm25 0h5v1h-5z"/>
+</svg><small>一张图片</small></div>
+<div><small>原文</small><span lang="en" id="pairCue"></span><small>↓ 核对这句草稿</small><span class="blue" lang="en">The survey included 1,000 American adults.</span></div>
+<div class="pairStep">02　提取特征，得到一串数字</div>
+<div>图像特征向量<small>描述这张图的特征</small></div>
+<div>句对特征向量<small>同时考虑两段文字</small></div>
+<div class="pairStep">03　分类层给三个原始分（Logits）</div>
+<div id="catRaw"></div><div id="textRaw"></div>
+<div class="pairStep">04　Softmax 先把原始分换成正数，再除以总和</div>
+<div><small>猫、狗、兔子各占多少份？</small><span class="math">17 ＋ 2 ＋ 1 ＝ 20</span><small>猫占了 20 份里的 17 份</small><b>17 ÷ 20 ＝ 85%</b></div>
+<div id="liveMath"></div>
+<div id="catProb"></div><div id="textProb"></div>
+<div class="pairStep">05　哪一类得分最高？</div>
+<div><span class="key">猫</span></div><div><span class="key" id="winner"></span></div>
+</div>
+<div class="actions"><button class="primary" id="swapPair">切换右侧原文 →</button><small id="whichCase" aria-live="polite"></small></div>
+<p class="note">左边的猫和分数用于讲解，没有运行图像模型。右边来自公开英文模型的真实输出。两边比较的是分类过程，每一行的类别之间没有固定对应关系。</p>
+<p>为什么要有 Softmax？如果猫的原始分是 2.83，你不会说“有 283% 的可能是猫”。原始分可以大于 1，也可以是负数。Softmax 做的就是你学过的归一化，把这三个数换成三个合计为 100% 的占比。</p><p>比如猫的 2.833 先经过计算器上的 exp 键，变成约 17。狗和兔子同样算，得到约 2 和 1。加在一起有 20 份，猫占了 17 份，所以猫这一栏就是 17 ÷ 20，也就是 85%。右边也这样算，页面用完整数值计算，展示时才四舍五入。</p>
+<div class="call"><b>“算占比”和“做 Softmax”说的是同一步。</b><br>找到最高分，你知道模型倾向选哪个答案。要决定一句话能不能进观点库，还得单看“原文支持”这一项有多高。</div>
+<h2>现在固定原文，看看 AI 会在哪儿改错</h2>
+<p>刚才我们换的是原文。现在反过来，把上一节的英文段落 P005 放回去，试 6 种改写。先自己选答案，再看模型跟你想的是不是一样。</p>
+<p class="note">调查数字是虚构的。蓝色下划线由编辑标出，方便对照。三类得分来自本站提前运行的英文模型。</p>
 <div class="lab" id="reader">
 <div class="actions"><b>你来判断</b><small>6 组英文句对 · 公开模型实测</small></div>
 <label for="pick">换一句候选句</label>
@@ -91,9 +167,11 @@ summary{cursor:pointer;color:var(--blue);font-weight:600;font-size:14px}
 </div>
 <p>所以，把英文文章交给程序时，一定要把原段落放在前面，再放 AI 提取的句子。问的是“只读这段原文，能不能得出这个结论？”</p>
 
-<h2>0.85 到底是谁给的？</h2>
-<p>想象你考了 89 分，老师事先规定超过 85 分才算通过。你考了多少分，和老师把线画在哪里，是两件事。老师把线改成 90 分，你的卷子没变，结果却变了。</p>
-<p>这里也一样。英文模型会算出三个分数，程序拿其中的<b>原文支持分</b>和门槛比较。<a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener noreferrer">YG 专利实施例 1 的 S1</a> 举了 0.85 这个门槛。它没有说每个英文模型都应该用这个数。</p>
+<h2>支持分排第一，就可以收进观点库吗？</h2>
+<p>假设两张图片都被分成了猫。第一张的分数是猫 45%、狗 35%、兔子 20%。第二张是猫 96%、狗 3%、兔子 1%。如果今天是给猫做一本相册，你更愿意把哪张直接放进去？</p>
+<p>你看，第一名都叫“猫”，把握却差很多。换成 NLI 也是一样。哪怕模型最倾向于“支持”，你仍然可以要求它超过一条线才放行。</p>
+<div class="calcFlow"><div><small>模型给分</small><strong>0.89477</strong></div><span>＞</span><div><small>人设门槛</small><strong>0.85</strong></div><span>→</span><div><small>程序执行</small><strong>保留</strong></div></div>
+<p><a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener noreferrer">YG 专利实施例 1 的 S1</a> 用 0.85 举例。你可以把它当成老师提前定好的及格线。老师改了及格线，你卷子上的分数不会跟着变。</p>
 <div class="lab">
 <b>原文有 1,000 人，改写成至少 500 人</b>
 <p lang="en">The survey included <mark>at least 500</mark> adults.</p>
@@ -105,14 +183,14 @@ summary{cursor:pointer;color:var(--blue);font-weight:600;font-size:14px}
 <p>这句虽然能从原文推出，却把更有用的 1,000 改成了至少 500。你要写调查报告，当然应该保留原数字。可见“原文能推出”这关没法保证信息没有缩水。</p>
 
 <h2>模型打了 0.9831 分，为什么我还会退回？</h2>
-<p>回看第 05 句。有人去年借朋友的手表戴过一天，现在已经不用了。你问他以前用过吗，他说“用过”。你问他现在用吗，他说“不用”。这两个答案并不矛盾。</p>
+<p>别漏看第 05 句。有人去年借朋友的手表戴过一天，现在已经不用了。你问他以前用过吗，他说“用过”。你问他现在用吗，他说“不用”。这两个答案并不矛盾。</p>
 <div class="call"><span class="label">P005 · 过去的经历，由受访者自述</span><span lang="en">In this survey, 65% of respondents <mark>said they had used</mark> a smartwatch.</span><br><span class="label">AI · 现在的使用情况</span><span lang="en">65% of respondents <mark>currently use</mark> a smartwatch.</span></div>
-<p>这次实测，模型给后一句的支持分高达 <b>0.98308</b>，按 0.85 会放行。可原文根本没有给出现在还在用的人数。我会删掉 <span lang="en">currently use</span>，把 <span lang="en">said they had used</span> 补回来。</p>
+<p>用完整的 P005 实测，模型给后一句的支持分高达 <b>0.98308</b>，按 0.85 会放行。可原文根本没有给出现在还在用的人数。我会删掉 <span lang="en">currently use</span>，把 <span lang="en">said they had used</span> 补回来。</p>
 <p>如果你手里有几百条英文观点，可以先让模型筛一遍，再把涉及数字、人群、时间、否定词和引述的改动挑出来复核。尤其别漏掉得分很高、却偷偷把“曾经”改成“现在”的句子。</p>
 <details><summary>这些数从哪来？</summary>
 <p>调查是教学虚构的，模型分数是实测的。本站用 <a href="https://huggingface.co/Xenova/mobilebert-uncased-mnli" target="_blank" rel="noopener noreferrer">Xenova/mobilebert-uncased-mnli</a> 的量化 ONNX 版本，把英文原文放在前面，英文候选句放在后面，每次输入一对。使用配套的分词器和 ONNX Runtime 1.32.0，在 CPU 上提前运行，页面用保存的原始分数重新计算。换模型、输入长度或量化方式都可能改变数值。</p>
 <p>蓝色下划线和中文解释由编辑标注，方便你看出改动。它们没有参与打分，也不代表模型实际关注了哪些词。这里没有接入翼果的系统。</p></details>
-<div class="call">想知道 0.98308 怎么算出来？去 <a href="../#yg-nli" target="_top">YG 第三步 · 看模型打分</a>，选第 05 句。你可以看到模型给的三个原始数，再亲手把它们换算成支持分。</div>
+<div class="call">想自己算一遍 17 ÷ 20，再复算模型给的 0.98308？去 <a href="../#yg-nli" target="_top">YG 第三步 · 看模型打分</a>，选第 05 句。你可以看到模型给的三个原始数，再亲手把它们换算成支持分。</div>
 <a href="../#dependency-check" target="_top">← 第二节 · 依存句法分析</a>
 </main>
 <footer><b>资料与方法</b>
@@ -204,6 +282,36 @@ function gate(){
 }
 $('#cut').oninput=gate;
 document.querySelectorAll('[data-cut]').forEach(b=>b.onclick=()=>{$('#cut').value=b.dataset.cut;gate()});gate();
+
+const samePairs=[{"p":"All 1,000 adults in the survey were American.","h":"The survey included 1,000 American adults.","tokens":["[CLS]","all","1",",","000","adults","in","the","survey","were","american",".","[SEP]","the","survey","included","1",",","000","american","adults",".","[SEP]"],"z":[3.7451741695404053,-2.569729804992676,-3.0036892890930176]},{"p":"The survey included 1,000 adults.","h":"The survey included 1,000 American adults.","tokens":["[CLS]","the","survey","included","1",",","000","adults",".","[SEP]","the","survey","included","1",",","000","american","adults",".","[SEP]"],"z":[-3.2745285034179688,5.4190993309021,-3.56571364402771]},{"p":"None of the adults in the survey were American.","h":"The survey included 1,000 American adults.","tokens":["[CLS]","none","of","the","adults","in","the","survey","were","american",".","[SEP]","the","survey","included","1",",","000","american","adults",".","[SEP]"],"z":[-4.9471821784973145,-0.41243213415145874,2.6831071376800537]}];
+const catZ=[Math.log(17),Math.log(2),0];
+const catP=[.85,.10,.05];
+function group(names,values,pct){
+ return '<div class="readings">'+names.map((name,i)=>'<div><div class="numrow"><i>'+name+'</i><b>'+(pct?(values[i]*100).toFixed(2)+'%':values[i].toFixed(3))+'</b></div>'+(pct?'<div class="strip"><span style="width:'+values[i]*100+'%"></span></div>':'')+'</div>').join('')+'</div>';
+}
+function same(){
+ const idx=$('#which').selectedIndex;
+ const row=samePairs[idx];
+ const weights=row.z.map(x=>Math.exp(x));
+ const scores=weights.map(x=>x/sum(weights));
+ const best=scores.indexOf(Math.max(...scores));
+ const notes=['报告明确说 1,000 人都是美国人。这句话有依据。','成年人来自哪里？原文没说。不能凭空把 American 添进去。','原文明确说没人是美国人。草稿却说有 1,000 名美国成年人，正好说反了。'];
+ $('#different').innerHTML=highlight(row.p,[[ 'All','American'],['adults'],['None','American']][idx]);
+ $('#judgement').innerHTML='<b>'+labels[best]+' · '+types[best]+'</b><p>'+notes[idx]+'</p>'+bars(scores,best);
+ $('#pairCue').textContent=row.p;
+ $('#catRaw').innerHTML=group(['猫','狗','兔子'],catZ,false);
+ $('#textRaw').innerHTML=group(labels,row.z,false);
+ $('#catProb').innerHTML=group(['猫','狗','兔子'],catP,true);
+ $('#liveMath').innerHTML='<small>支持、信息不足、矛盾各占多少份？</small><span class="math">'+weights.map(x=>x.toFixed(3)).join(' + ')+'</span><small>总计约 '+sum(weights).toFixed(3)+' 份，支持占</small><b>'+weights[0].toFixed(3)+' ÷ '+sum(weights).toFixed(3)+' ≈ '+(scores[0]*100).toFixed(2)+'%</b>';
+ $('#textProb').innerHTML=group(labels,scores,true);
+ $('#winner').textContent=labels[best];
+ $('#whichCase').textContent='第 '+(idx+1)+' 组 · '+['明确国籍','未提国籍','明确否认'][idx];
+}
+$('#which').oninput=same;
+$('#backToFirst').onclick=()=>{$('#which').selectedIndex=0;same()};
+$('#swapPair').onclick=$('#another').onclick=()=>{$('#which').selectedIndex=($('#which').selectedIndex+1)%3;same()};
+same();
+
 </script>
 </body>
 </html>
