@@ -27,7 +27,8 @@ const showProduction=(()=>{
   ];
   const axes=['横向空间','观看角度','表格操作'];
   const titles=['目标查询 Query','SERP Top N 文档采集','正文清洗与段落提取','原子化观点句分解','语义向量化','排名衰减权重','共识语义场','候选文章语义对齐','识别冗余、冲突与新增观点'];
-  const defaults=()=>({n:2,clean:0,axis:0,decay:0.7,mode:'macro',candidate:0,frozen:0});
+  const defaults=()=>({n:2,clean:0,axis:0,decay:0.7,mode:'macro',candidate:0,frozen:0,
+    macro:0,micro:0,topic:0,temp:0.3,epsilon:0.01,paragraph:[0,0,0]});
   let state=defaults();
   const percent=x=>(100*x).toFixed(1)+'%';
   const source=i=>'<a href="'+links[i]+'" target="_blank" rel="noopener noreferrer">'+sources[i][0]+' ↗</a>';
@@ -35,25 +36,172 @@ const showProduction=(()=>{
   const note=x=>'<p class="muted">'+x+'</p>';
   const table=(headers,rows)=>'<table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(cells=>'<tr>'+cells.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
   function choices(name,options){
-    return '<div class="switch">'+options.map(([v,label])=>'<button data-option="'+name+'" data-value="'+v+'" aria-pressed="'+(state[name]===v)+'">'+label+'</button>').join('')+'</div>';
+    const active=name==='ratio'?state.paragraph[state.axis>>1]:state[name];
+    return '<div class="switch">'+options.map(([v,label])=>'<button data-option="'+name+'" data-value="'+v+'" aria-pressed="'+(active===v)+'">'+label+'</button>').join('')+'</div>';
   }
   const countSwitch=()=>choices('n',[[2,'Top 2'],[3,'Top 3']]);
   function bars(names,values){
     return '<div class="meters">'+names.map((name,i)=>'<div class="meter"><span>'+name+'</span><i><em style="width:'+percent(values[i])+'"></em></i><strong>'+percent(values[i])+'</strong></div>').join('')+'</div>';
   }
   const cosine=(a,b)=>a.reduce((sum,v,k)=>sum+v*b[k],0)/(Math.hypot(...a)*Math.hypot(...b));
-  function model(){
-    const docs=sources.slice(0,state.n);
-    const pool=claims.slice(0,state.n*2);
+  const sum=a=>a.reduce((s,x)=>s+x,0);
+  const normalize=a=>a.map(x=>x/sum(a));
+  const centers=[[1,0,0],[0,1,0],[0,0,1]];
+  const ratios=[[1,1],[2,1],[1,2]];
+  function model(n=state.n){
+    const docs=sources.slice(0,n);
+    const pool=claims.slice(0,n*2);
     const raw=docs.map((_,i)=>Math.exp(-state.decay*i));
-    const weights=raw.map(x=>x/raw.reduce((a,b)=>a+b,0));
-    const shares=docs.map((_,i)=>axes.map((_,j)=>(pool[2*i][2][j]+pool[2*i+1][2][j])/20));
-    const distribution=axes.map((_,j)=>weights.reduce((sum,w,i)=>sum+w*shares[i][j],0));
+    const weights=normalize(raw);
+    const sims=pool.map(([, ,v])=>centers.map(c=>cosine(v,c)));
+    const exp=sims.map(row=>row.map(x=>Math.exp(x/state.temp)));
+    const q=exp.map(normalize);
+    const factors=docs.map((_,i)=>ratios[state.paragraph[i]]);
+    const local=factors.map(normalize);
+    const means=docs.map((_,i)=>axes.map((_,k)=>sum(local[i].map((b,j)=>b*q[2*i+j][k]))));
+    const shares=means.map(row=>normalize(row.map(x=>x+state.epsilon)));
+    const distribution=axes.map((_,k)=>sum(weights.map((w,i)=>w*shares[i][k])));
+    const library=pool.map(([id,claim,vec],i)=>{
+      const doc=i>>1,j=i%2;
+      return {id,claim,vec,doc,j,weight:weights[doc]*local[doc][j]};
+    });
     const matches=candidates.map(([,v])=>pool.map(([id,claim,vec])=>({id,claim,sim:cosine(v,vec)})).sort((a,b)=>b.sim-a.sim));
-    return {docs,pool,weights,shares,distribution,matches};
+    return {docs,pool,raw,weights,sims,exp,q,factors,local,means,shares,distribution,library,matches};
+  }
+  // A worked reconstruction of S1. All intermediate and final figures share one model.
+  const digits=x=>x.toFixed(x>0&&x<0.0001?6:4);
+  const pc=x=>(x*100).toFixed(x>0&&x<0.0001?4:2)+'%';
+  const vector=v=>'['+v.join(', ')+']';
+  const options=(name,list)=>choices(name,list.map((label,i)=>[i,label]));
+  const row=(a,b)=>'<div class="action-row"><b>'+a+'</b>'+b+'</div>';
+  const equation=(rule,work)=>'<div class="equation"><div>'+rule+'</div><strong>'+work+'</strong></div>';
+  const calcNote='<a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener noreferrer">YG · CN121764975B 实施例 1 / S1 ↗</a>';
+  function consensus(data){
+    const {docs,pool,raw,weights,sims,exp,q,factors,local,means,shares,distribution,library}=data;
+    const macro=state.mode==='macro', page=state[state.mode], a=state.axis,k=state.topic;
+    const {id,claim,vec,doc:d,j,weight}=library[a], name=docs[d][0], concept=axes[k];
+    const T=state.temp, eps=state.epsilon, pair=factors[d], part=local[d][j];
+    const rank=weights[d], start=2*d, ids=pool.slice(start,start+2).map(x=>x[0]);
+    const steps=macro?['算相似度','句子分布','文档汇总','平滑处理','排名加权']:['汇集观点','来源权重','段落权重','生成句库'];
+    const selection=options('axis',pool.map(x=>x[0]));
+    const example=`<div class="trace-pick">`+row('追踪一句话',selection)+
+      `<div><strong>${id}</strong>　${claim} <small>· ${source(d)} / 示例段落 ${j+1}</small></div></div>`;
+    const topics=options('topic',axes);
+    const paragraph=row(name+' 段落 1 ∶ 段落 2',options('ratio',['1 ∶ 1','2 ∶ 1','1 ∶ 2']));
+    const rankRule=()=>row('排名衰减 λ · 同步第 6 步',choices('decay',Array.from(new Set([0,0.7,1.4,state.decay])).sort((x,y)=>x-y).map(x=>[x,x.toFixed(1)])))+
+      equation('原始值 uᵢ = exp[−λ × (名次 − 1)]　 ·　页权重 wᵢ = uᵢ / Σu',
+        `${name}　exp[−${state.decay} × ${d}] ÷ (${raw.map(digits).join(' + ')}) ≈ ${pc(rank)}`);
+    const stage=(heading,info,html)=>`<div class="calc-body"><h3>${heading}</h3><p>${info}</p>${html}</div>`;
+    const highlight=(i,v)=>i===k?'<strong>'+v+'</strong>':v;
+    const strip=(value,width)=>`<span class="calc-strip" style="--amount:${pc(width)}">${value}</span>`;
+    const perConcept=(head,fn)=>table(['概念',...head],axes.map((label,i)=>[label,...fn(i)].map((v,j)=>{
+      if(j===head.length){
+        const matrix=[sims[a],q[a],means[d],shares[d]][page];
+        return strip(highlight(i,v),matrix[i]);
+      }
+      return highlight(i,v);
+    })));
+    const ledger=()=>'<div class="ledger">'+table(['编号','来源与观点 · 中文转述','句权重'],library.map((r,i)=>[
+      `<button data-option="axis" data-value="${i}" aria-pressed="${a===i}">${r.id}</button>`,
+      `<small>${source(r.doc)} · 段 ${r.j+1}</small><br>${r.claim}`,
+      `<b>${pc(r.weight)}</b><i style="width:${pc(r.weight)}"></i>`]))+'</div>';
+    let body;
+    if(macro){
+      const sim=sims[a], e=exp[a], len=Math.hypot(...vec);
+      const col=means[d][k], smooth=shares[d][k], first=q[start][k], second=q[start+1][k];
+      const contributions=weights.map((w,i)=>w*shares[i][k]);
+      switch(page){
+      case 0:
+        body=stage('这句话最接近哪个主题？','把第 5 步的三维向量与三个概念方向逐一比较。选一个主题，蓝色行会展开对应的计算。',
+          row('h('+id+') = '+vector(vec),topics)+
+          perConcept(['概念向量 c','点积','余弦'],i=>[vector(centers[i]),vec[i],digits(sim[i])])+
+          equation('sₖ = cos(h, cₖ) = (h · cₖ) / (‖h‖ × ‖cₖ‖)',
+            `${concept}　${vec[k]} ÷ (√(${vec.join('² + ')}²) × 1) = ${vec[k]} ÷ ${digits(len)} ≈ ${digits(sim[k])}`)+
+          note('概念向量选用三条单位坐标轴，所以点积正好取出对应的一格数值。三个余弦值的和可以超过 1，下一步再转成占比。'));
+        break;
+      case 1:
+        body=stage('把三个相似度换成一组占比','先把每个余弦值除以温度 τ，再取指数。每一项除以三项之和，就是这句话分给相应主题的比例。',
+          row('温度 τ',choices('temp',[[0.1,'0.1 集中'],[0.3,'0.3'],[1,'1.0 分散']]))+
+          perConcept(['余弦 s','exp(s / τ)','Q(v)'],i=>[digits(sim[i]),digits(e[i]),pc(q[a][i])])+
+          topics+equation('Qₖ(v) = exp(sₖ / τ) / Σⱼ exp(sⱼ / τ)',
+            `${concept}　exp(${digits(sim[k])} ÷ ${T}) ÷ ${digits(sum(e))} ≈ ${pc(q[a][k])}`)+
+          note('三个主题合计 100%。降低 τ 会让最接近的主题更突出。即使余弦为 0，exp(0) 也等于 1，所以仍可能分到很小的比例。'));
+        break;
+      case 2:
+        body=stage('把两条观点合成一页','同一页先单独汇总。这里每段选一句，段落系数为 b。试试将第一段调成第二段的两倍，观察整页的变化。',
+          paragraph+perConcept([ids[0]+' × '+pair[0],ids[1]+' × '+pair[1],'页内占比'],i=>[
+            pc(q[start][i]*pair[0]),pc(q[start+1][i]*pair[1]),pc(means[d][i])])+
+          topics+equation('Pᵢ,ₖ = Σᵥ bᵥ Qₖ(v) / Σᵥ bᵥ',
+            `${name} · ${concept}　(${pair[0]} × ${pc(first)} + ${pair[1]} × ${pc(second)}) ÷ ${sum(pair)} ≈ ${pc(col)}`)+
+          note('前两列是乘了系数的数值，可以超过 100%。除以系数之和后得到整页占比。这个比例也会同步到微观句库。'));
+        break;
+      case 3:
+        body=stage('给每个主题留一点余量','为减少后续比较分布时零值带来的问题，这里给每个主题加同样的 ε，再除以新的总和。切换为 0 可以查看原值。',
+          row('平滑量 ε · 示例选值',choices('epsilon',[[0,'0 关闭'],[0.01,'0.01'],[0.05,'0.05']]))+
+          perConcept(['平滑前','加 ε','归一化后'],i=>[pc(means[d][i]),digits(means[d][i]+eps),pc(shares[d][i])])+
+          topics+equation('本例的加性平滑　P̃ᵢ,ₖ = (Pᵢ,ₖ + ε) / (1 + 3ε)',
+            `${name} · ${concept}　(${digits(col)} + ${eps}) ÷ ${(1+3*eps).toFixed(2)} ≈ ${pc(smooth)}`)+
+          note('平滑只改变数值。即使「表格操作」有占比，也要回到句库查证有没有人写过冻结窗格。'));
+        break;
+      case 4:
+        body=stage('合并所有页面，得到宏观分布','每页对一个主题的贡献，等于它在搜索样本中的权重乘以该主题在页内的占比。把各页贡献加起来即可。',
+          rankRule()+row('按主题拆开查看',topics)+
+          table(['来源','页权重','平滑后占比','贡献'],docs.map((doc,i)=>[source(i),pc(weights[i]),pc(shares[i][k]),strip(pc(contributions[i]),contributions[i])]))+
+          equation('P共识(k) = Σᵢ wᵢ × P̃ᵢ,ₖ',concept+'　'+contributions.map(pc).join(' + ')+' ≈ '+pc(distribution[k]))+
+          note('换一个主题重复相同运算。三个主题合起来是 100%，这描述了样本讨论的侧重点，不能直接判断哪条主张成立。'));
+      }
+    }else{
+      const origin=docs.map((doc,i)=>[source(i),'段 1 → '+pool[i*2][0],'段 2 → '+pool[i*2+1][0]]);
+      switch(page){
+      case 0:
+        body=stage('把每条观点和出处一起留下','沿用第 4 步的规范化观点。每页取两个示例段落，各保留一句。KTC 是待分析的文章，不放进参照库。',
+          table(['来源','第一个观点','第二个观点'],origin)+
+          equation('V = ⋃ᵢ Vᵢ　汇集各页的观点句',docs.map((_,i)=>'{'+pool[2*i][0]+', '+pool[2*i+1][0]+'}').join(' ∪ ')+' → '+pool.length+' 条')+
+          note('点选 R2 和 L2。两句的手工向量完全相同，但 R2 讲侧面看不全，L2 讲角度容易预判。保留两条记录，后面才能核对原意。'));
+        break;
+      case 1:
+        body=stage('先找到这句话来自哪一页',id+' 来自 '+name+'，示例排名第 '+(d+1)+'。先按第 6 步计算整页的权重，再看这一句在页内占多少。',
+          rankRule()+bars(docs.map(doc=>doc[0]),weights)+
+          note('把 λ 设成 0，所有页面获得相同的权重。切换 Top 3 后，原来的两个页面也会重新分配权重。'));
+        break;
+      case 2:
+        body=stage('把页面权重分给两条观点','S1 将来源页和段落的重要性一起考虑。本例先把段落系数归一化，再与页权重相乘。试着让第二段更重要。',
+          paragraph+equation('段落份额 g(v) = bᵥ / Σ同页 b　 ·　句权重 W(v) = w来源页 × g(v)',
+            `${id}　${pc(rank)} × ${pair[j]} ÷ (${pair.join(' + ')}) ≈ ${pc(weight)}`)+
+          table(['观点','段落系数','页内份额','句权重'],ids.map((x,i)=>[x,pair[i],pc(local[d][i]),strip(pc(library[start+i].weight),library[start+i].weight)]))+
+          note(ids.join(' 与 ')+' 的权重相加仍是 '+pc(rank)+'。本例按页分配权重，给长文章多拆几句也不会提高整页总权重。'));
+        break;
+      case 3:
+        body=stage('保留带出处和权重的句子','点表格中的编号，查看这条记录如何生成。第 8 步会用候选句与这里的向量逐条比较，再回到文本核对。',
+          equation('记录 = 句子 + 来源 + 段落 + 向量 + 权重',
+            `${id} · ${name} / 段 ${j+1} · ${vector(vec)} · ${pc(rank)} × ${pc(part)} ≈ ${pc(weight)}`)+ledger()+
+          note('全部句权重合计 '+pc(sum(library.map(r=>r.weight)))+'。权重说明这句话在样本中的分量，不能用来推断它为真的概率。'));
+      }
+    }
+    const last=page===steps.length-1;
+    const jump=(key,value,text)=>`<button type="button" data-advance="${key}" data-to="${value}">${text}</button>`;
+    const advance=last?jump(macro?'micro':'macro',0,macro?'接着看微观句库 →':'回看宏观分布 →'):jump(state.mode,page+1,'继续 · '+steps[page+1]+' →');
+    const nav=`<div class="calc-nav">${page?jump(state.mode,page-1,'← 上一小步'):'<small>逐步演算</small>'}${advance}</div>`;
+    const other=model(state.n===2?3:2), op=distribution[2], op2=other.distribution[2];
+    const lookup=library.find(r=>r.id==='M1');
+    const result=`<div class="calc-out"><div class="action-row"><b>对照结果 · KTC 的跨列核对问题</b><small>Top ${state.n}　λ = ${state.decay}　τ = ${T}　ε = ${eps}</small></div>
+      <div class="out-grid"><div><small>宏观 · 样本讨论什么？</small>${bars(axes,distribution)}</div>
+      <div><small>微观 · 有人说过如何固定 A、B 列吗？</small>
+      <b>${lookup?'M1 · 句权重 '+pc(lookup.weight):'本组 '+pool.length+' 句中未找到'}</b>
+      <p>${lookup?lookup.claim:'L1 谈到表格直线精度，没有给出冻结操作。'}</p></div></div>
+      <p>${lookup?'移除 Microsoft':'加入 Microsoft'} 后，「表格操作」占比从 <strong>${pc(op)}</strong> 变为 <strong>${pc(op2)}</strong>，${lookup?'句库随之少了 M1 和 M2。':'句库多了 M1 和 M2，才有明确的操作依据。'}</p></div>`;
+    const stepper=options(state.mode,steps.map((s,i)=>'0'+(i+1)+' '+s));
+    return ['共识语义场是怎么算出来的？',
+      '沿用 KTC 的问题：曲面屏适合做表格吗？用同一批参考页，先看各主题占多少，再查具体说过哪句话。',
+      '<div class="action-row">'+choices('mode',[['macro','宏观语义分布'],['micro','微观观点句库']])+countSwitch()+'</div>'+
+      `<div class="calc-rail">${stepper}</div>`+example+body+nav+result+
+      note(calcNote+'　按说明书文字复建算式，原网页部分公式缺失。三维向量、排名函数、温度、段落系数、平滑方法和句权重归一化均为教学设定。计算保留完整精度，展示值四舍五入。'),
+      macro?'整组样本中，「表格操作」占 '+pc(op)+'。要判断冻结窗格是不是已有建议，还需查微观观点句库。':
+        pool.length+' 条带出处和权重的观点。'+(lookup?'M1 给出了具体的冻结步骤。':'没有找到冻结前两列的操作。')+'下一步用候选句逐条比对。'];
   }
   function explain(step){
-    const {docs,pool,weights,shares,distribution,matches}=model();
+    const data=model();
+    const {docs,pool,weights,matches}=data;
     const withMS=state.n===3;
     const n=state.n;
     const branch=withMS?'已纳入微软说明':'未纳入微软说明';
@@ -106,7 +254,7 @@ const showProduction=(()=>{
         field(id+'　示意向量 ['+vec.join(', ')+']',claim)+bars(axes,vec.map(x=>x/10))+
         '<div class="line-score"><span>与 R1「同高时超宽屏更宽」的余弦相似度</span><strong>'+cosine(vec,pool[0][2]).toFixed(3)+'</strong></div>'+
         note('这里手工标注三个维度来解释向量。余弦值按向量实际计算；真实句向量通常有更多维度。相似度高也可能只是谈论同一件事。'),
-        pool.length+' 个向量。每份文档的两条向量取平均，再除以 10，得到这份文档的主题占比。'];
+        pool.length+' 个手工向量。这里的百分比表示分配的格数。第 7 步会用余弦相似度和 Softmax 把它们转换成主题概率。'];
     }
     case 6:return [
       '排在前面的页面影响有多大？',
@@ -118,17 +266,7 @@ const showProduction=(()=>{
       note('权重只影响样本如何汇总。高排名不保证陈述正确，也不会把相反的观点自动消掉。'),
       '第 1 页占 '+percent(weights[0])+'。下一步沿用当前权重，计算整个样本最常讨论什么。'
     ];
-    case 7:{
-      const macro=state.mode==='macro';
-      return ['共识语义场有两种看法',
-        macro?'看整体：先算出每页的主题占比，再按第 6 步的权重汇总。比如 RTINGS 的横向空间占比为 (9 + 1) ÷ 20 = 50%。':'看细节：逐条保留来源、观点和权重。每份文档选了两条观点，这里让两条平分文档权重。',
-        '<div class="action-row">'+choices('mode',[['macro','宏观语义分布'],['micro','微观观点句库']])+countSwitch()+'</div>'+
-        (macro?bars(axes,distribution)+table(['来源','页权重','空间','视角','操作'],docs.map((d,i)=>[d[0],percent(weights[i]),...shares[i].map(x=>Math.round(100*x)+'%')]))+
-        note('以“表格操作”为例：'+shares.map((v,i)=>percent(weights[i])+' × '+Math.round(v[2]*100)+'%').join(' + ')+' ≈ '+percent(distribution[2])+'。显示结果已四舍五入。'):
-        table(['来源','观点句','句权重'],pool.map(([id,t],i)=>[id+' · '+source(i>>1),t,percent(weights[i>>1]/2)])))+
-        note('当前 λ = '+state.decay.toFixed(1)+'。可返回第 6 步调节。分布只描述选定样本，不能证明观点正确。'),
-        macro?'三个主题的加权占比。切换「微观观点句库」，可查看具体是哪句话支撑了这些比例。':pool.length+' 条带来源的基准观点。下一步逐句对齐新稿，区分已经说过的内容和真正缺失的内容。'];
-    }
+    case 7:return consensus(data);
     case 8:{
       const j=state.candidate,m=matches[j][0],sim=m.sim;
       return ['候选稿的这句话，最像哪条已有观点？',
@@ -179,21 +317,36 @@ const showProduction=(()=>{
       if(to===step){paint();return;}
       location.hash='process/'+to;
     }
+    function traceFocus(){
+      const target=find('.calc-rail [aria-pressed=true]');
+      target.focus({preventScroll:true});
+      const toolbar=find('.flow-demo');
+      if(toolbar.getBoundingClientRect().top<document.querySelector('header').offsetHeight)
+        toolbar.scrollIntoView({block:'start'});
+    }
     picker.onchange=()=>go(Number(picker.value));
     root.onclick=event=>{
       const button=event.target.closest('button');
       if(!button)return;
       const d=button.dataset;
       if(d.step)go(Number(d.step));
-      if(d.mode){state.mode=d.mode;go(7);}
+      if(d.mode){state.mode=d.mode;go(7);if(step===7)traceFocus();}
+      if(d.advance){
+        state.mode=d.advance;
+        state[d.advance]=Number(d.to);
+        paint();
+        traceFocus();
+      }
       if('prev' in d&&step>1)go(step-1);
       if('next' in d)go(step===9?1:step+1);
       if('reset' in d){state=defaults();go(1);}
       if(d.option){
-        state[d.option]=d.option==='mode'?d.value:Number(d.value);
+        const inLedger=button.closest('.ledger');
+        if(d.option==='ratio')state.paragraph[state.axis>>1]=Number(d.value);
+        else state[d.option]=d.option==='mode'?d.value:Number(d.value);
         if(state.axis>=state.n*2)state.axis=0;
         paint();
-        find('[data-option="'+d.option+'"][data-value="'+d.value+'"]').focus({preventScroll:true});
+        find((inLedger?'.ledger ':'')+'[data-option="'+d.option+'"][data-value="'+d.value+'"]').focus({preventScroll:true});
       }
     };
     root.oninput=event=>{
