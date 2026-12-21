@@ -85,6 +85,7 @@ summary{cursor:pointer;color:var(--blue);font-weight:600;font-size:14px}
 @media(max-width:490px){.twin>div,.twin>strong{padding:8px 6px}.twin{font-size:14px}.twin .numrow,.twin .numrow i,.twin .math{font-size:12px}.calcFlow{gap:4px}.calcFlow strong{font-size:14px}.calcFlow>div{font-size:12px}.twin .key{font-size:17px}.twin .ribbon{gap:1px}.twin .ribbon i{min-width:0}}
 
 </style>
+<link rel="stylesheet" href="../assets/nli-lab.css">
 </head>
 <body>
 <header><a href="../#consensus">← Lee Studio · 共识语义场</a><h1>NLI 原意锚定：AI 有没有把作者的意思改了？</h1></header>
@@ -105,7 +106,7 @@ summary{cursor:pointer;color:var(--blue);font-weight:600;font-size:14px}
 <div class="textpair claim"><span class="label">候选句 · 始终不动</span><p lang="en">The survey included 1,000 <mark>American</mark> adults.</p></div>
 <output for="which" id="judgement" aria-live="polite"></output>
 <div class="actions"><button id="backToFirst">恢复第一组</button><button id="another" class="primary">换一段原文 →</button></div>
-<small>上面三条分别是模型对三个答案给的分数。为了看清国籍的影响，这组只比较两句英文。</small>
+<small>上面三条分别是 MobileBERT对三个答案给的分数。为了看清国籍的影响，这组只比较两句英文。</small>
 </div>
 <p>读到“没提国籍”那一组时，别急着判成“矛盾”。原文没说他们是美国人，也没说他们一定不是。最准确的回答就是“光看报告，我不知道”。</p>
 
@@ -133,12 +134,12 @@ summary{cursor:pointer;color:var(--blue);font-weight:600;font-size:14px}
 <div><span class="key">猫</span></div><div><span class="key" id="winner"></span></div>
 </div>
 <div class="actions"><button class="primary" id="swapPair">切换右侧原文 →</button><small id="whichCase" aria-live="polite"></small></div>
-<p class="note">左边的猫和分数用于讲解，没有运行图像模型。右边来自公开英文模型的真实输出。两边比较的是分类过程，每一行的类别之间没有固定对应关系。</p>
+<p class="note">左边的猫和分数用于讲解，没有运行图像模型。右边来自 MobileBERT 的真实输出。两边比较的是分类过程，每一行的类别之间没有固定对应关系。</p>
 <p>为什么要有 Softmax？如果猫的原始分是 2.83，你不会说“有 283% 的可能是猫”。原始分可以大于 1，也可以是负数。Softmax 做的就是你学过的归一化，把这三个数换成三个合计为 100% 的占比。</p><p>比如猫的 2.833 先经过计算器上的 exp 键，变成约 17。狗和兔子同样算，得到约 2 和 1。加在一起有 20 份，猫占了 17 份，所以猫这一栏就是 17 ÷ 20，也就是 85%。右边也这样算，页面用完整数值计算，展示时才四舍五入。</p>
 <div class="call"><b>“算占比”和“做 Softmax”说的是同一步。</b><br>找到最高分，你知道模型倾向选哪个答案。要决定一句话能不能进观点库，还得单看“原文支持”这一项有多高。</div>
 <h2>现在固定原文，看看 AI 会在哪儿改错</h2>
 <p>刚才我们换的是原文。现在反过来，把上一节的英文段落 P005 放回去，试 6 种改写。先自己选答案，再看模型跟你想的是不是一样。</p>
-<p class="note">调查数字是虚构的。蓝色下划线由编辑标出，方便对照。三类得分来自本站提前运行的英文模型。</p>
+<p class="note">调查数字是虚构的。蓝色下划线由编辑标出，方便对照。三类得分来自本站提前运行的 MobileBERT。</p>
 <div class="lab" id="reader">
 <div class="actions"><b>你来判断</b><small>6 组英文句对 · 公开模型实测</small></div>
 <label for="pick">换一句候选句</label>
@@ -170,7 +171,7 @@ summary{cursor:pointer;color:var(--blue);font-weight:600;font-size:14px}
 <h2>支持分排第一，就可以收进观点库吗？</h2>
 <p>假设两张图片都被分成了猫。第一张的分数是猫 45%、狗 35%、兔子 20%。第二张是猫 96%、狗 3%、兔子 1%。如果今天是给猫做一本相册，你更愿意把哪张直接放进去？</p>
 <p>你看，第一名都叫“猫”，把握却差很多。换成 NLI 也是一样。哪怕模型最倾向于“支持”，你仍然可以要求它超过一条线才放行。</p>
-<div class="calcFlow"><div><small>模型给分</small><strong>0.89477</strong></div><span>＞</span><div><small>人设门槛</small><strong>0.85</strong></div><span>→</span><div><small>程序执行</small><strong>保留</strong></div></div>
+<div class="calcFlow"><div><small>模型给分</small><strong>0.89477</strong></div><span>＞</span><div><small>设定门槛</small><strong>0.85</strong></div><span>→</span><div><small>程序执行</small><strong>保留</strong></div></div>
 <p><a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener noreferrer">YG 专利实施例 1 的 S1</a> 用 0.85 举例。你可以把它当成老师提前定好的及格线。老师改了及格线，你卷子上的分数不会跟着变。</p>
 <div class="lab">
 <b>原文有 1,000 人，改写成至少 500 人</b>
@@ -182,12 +183,72 @@ summary{cursor:pointer;color:var(--blue);font-weight:600;font-size:14px}
 </div>
 <p>这句虽然能从原文推出，却把更有用的 1,000 改成了至少 500。你要写调查报告，当然应该保留原数字。可见“原文能推出”这关没法保证信息没有缩水。</p>
 
-<h2>模型打了 0.9831 分，为什么我还会退回？</h2>
-<p>别漏看第 05 句。有人去年借朋友的手表戴过一天，现在已经不用了。你问他以前用过吗，他说“用过”。你问他现在用吗，他说“不用”。这两个答案并不矛盾。</p>
-<div class="call"><span class="label">P005 · 过去的经历，由受访者自述</span><span lang="en">In this survey, 65% of respondents <mark>said they had used</mark> a smartwatch.</span><br><span class="label">AI · 现在的使用情况</span><span lang="en">65% of respondents <mark>currently use</mark> a smartwatch.</span></div>
-<p>用完整的 P005 实测，模型给后一句的支持分高达 <b>0.98308</b>，按 0.85 会放行。可原文根本没有给出现在还在用的人数。我会删掉 <span lang="en">currently use</span>，把 <span lang="en">said they had used</span> 补回来。</p>
-<p>如果你手里有几百条英文观点，可以先让模型筛一遍，再把涉及数字、人群、时间、否定词和引述的改动挑出来复核。尤其别漏掉得分很高、却偷偷把“曾经”改成“现在”的句子。</p>
-<details><summary>这些数从哪来？</summary>
+<h2>实测｜“曾经用过”能改成“现在使用”吗？</h2>
+<p>报告只说 65% 的受访者表示自己用过智能手表。AI 写成了“65% 的受访者现在还在用”。你会放行吗？</p>
+<div id="duo" class="lab">
+<div class="duo-in">
+<div class="actions"><b>同一道英文题 · 两款模型实测</b><button id="duo-restore">恢复原例</button></div>
+<div class="switch" role="group" aria-label="原文范围"><button data-context="full">完整原文 P005</button><button data-context="single">只看手表这句</button></div>
+<p lang="en" id="duo-p">The survey included 1,000 adults. In this survey, 65% of respondents <mark>said they had used</mark> a smartwatch.</p>
+<div class="switch" role="group" aria-label="选择英文候选句"><button data-case="0">保留原意</button><button data-case="1">只改时间</button><button data-case="2">原例 · 改两处</button></div>
+<p lang="en" id="duo-h">65% of respondents <mark>currently use</mark> a smartwatch.</p>
+<p id="duo-reference">人工核对 · 信息不足。原文没有交代现在的使用比例。</p>
+</div>
+<div class="duo-grid" id="duo-cards" aria-live="polite">
+<div>MobileBERT · 支持 98.31% · 误放</div><div>DeBERTa-v3-large · 支持 0.94% · 正确拦下</div>
+</div>
+<div class="duo-in">
+<div class="duo-options"><b>放行门槛</b><div class="switch" role="group" aria-label="调整两边的支持分门槛"><button data-limit="0.85">0.85</button><button data-limit="0.99">0.99</button></div></div>
+<p id="duo-why" role="status"></p>
+</div>
+<details><summary>两边的支持分怎么算？看三步算式</summary>
+<p>每列都按支持、信息不足、矛盾排序。先按 exp 键把三项原始分变成正数，再看第一项占总和的多少。网页用完整值计算，最后才四舍五入。</p>
+<div class="duo-grid" id="duo-math"></div>
+</details>
+<details><summary>实验方法与数据下载</summary>
+<p>调查为虚构，分数为实测。两边收到完全相同的英文。每次把一段原文放在前面，一句草稿放在后面，用各自的分词器分别处理。蓝色标记和中文解释由编辑添加。</p>
+<p>两款模型都取公开的 ONNX 量化版本。左边用 <a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/Xenova/mobilebert-uncased-mnli/blob/main/onnx/model_quantized.onnx">MobileBERT-MNLI</a>，右边用 <a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli/blob/b3546ea6b0346eb6f8d5d68b13c7dc6d0376b3d7/onnx/model_quantized.onnx">DeBERTa-v3-large-mnli-fever-anli-ling-wanli</a>。CPU 单对推理，ONNX Runtime 1.32.0，按各自配置核对标签，再对三类原始分做 Softmax。切换按钮调用已实测的数据，浏览器无需下载权重。</p>
+<p>前六组是 P005 的六种改写，第七组只改时间。最后三组只给原文第二句。人工答案用 0、1、2 依次表示支持、信息不足、矛盾。第 05 句对应数组下标 4，网页默认展示这组。</p>
+<button id="duo-export">下载 10 组句对 × 2 款模型 · JSON ↓</button>
+</details>
+</div>
+<p><b>默认原例 · 完整原文和第 05 句。</b> MobileBERT 把 98.31% 给了“支持”，误放。DeBERTa 把 91.52% 给了“信息不足”，只给“支持” 0.94%，正确拦下。</p>
+<p>点一下<b>“只改时间”</b>。保留 <span lang="en">said they</span>，只把 <span lang="en">had used</span> 换成 <span lang="en">currently use</span>。在完整原文上，MobileBERT 仍给了 96.90% 的支持分。DeBERTa 选对了，但“信息不足”占 53.76%，“矛盾”占 45.61%，这次两项很接近。</p>
+<p class="note">这几个例子只说明两款量化模型在这组英文上的表现。分数反映模型倾向，不能当成它在其他文章上的准确率。</p>
+<div class="call"><b>那我会怎么改？</b><br><span lang="en">65% of respondents <mark>said they had used</mark> a smartwatch.</span><br>留住“受访者说”和“曾经用过”。要写“现在还在用”，得再找一条能说明现在使用情况的证据。</div>
+<section id="train-lesson">
+<h2>每句都给 95% 的支持分，会怎样？</h2>
+<p>先想想识图。给它看一只狗，它却有 95% 的把握说是猫。你会希望它下次把高分给谁？</p>
+<div class="lab">
+<b>试着给模型判卷 · 数字为教学模拟</b>
+<div class="textpair"><span class="label">英文原文</span><p lang="en">The survey included 1,000 adults.</p></div>
+<div class="switch" role="group" aria-label="切换模拟打分方式">
+<button type="button" id="train-all">每句都判支持</button>
+<button type="button" id="train-right">给正确答案高分</button>
+</div>
+<div id="train-results"></div>
+<div id="train-summary" role="status"></div>
+<small>这里只让支持分高于 0.85 的句子通过。点“给正确答案高分”，看看哪些句子会被拦下。这里切换的是模拟分数，门槛一直没变。</small>
+</div>
+<p>第二句多了一个 American。报告没说国籍，模型应该把高分给<b>中立（信息不足）</b>。第三句说一个成年人也没参加，模型应该把高分给<b>矛盾</b>。只有第一句该拿很高的蕴含分，也就是支持分。</p>
+<h3>模型是怎么学会的？</h3>
+<div class="calcFlow">
+<div><strong>预训练</strong><small>读大量英文</small></div><span>→</span>
+<div><strong>NLI 微调</strong><small>练习判断关系</small></div><span>→</span>
+<div><strong>推理</strong><small>给新句对打分</small></div>
+</div>
+<p>预训练，就是模型已经先学过一轮。比如，先读大量英文，学会联系上下文。选一个还做过英文 NLI 微调的公开模型，前两步别人都做完了，你可以直接用它做第三步。</p>
+<details open><summary>训练集、验证集、测试集各管什么？</summary>
+<p><b>训练集 · 练习题</b><br>人先标好每对英文的正确类别。假设标准答案是“中立”，模型只给它 3%，这次扣分就多。如果给它 97%，扣分就少。程序把这批题的扣分汇总，得到损失（Loss）。再通过反向传播，算出参数该往哪个方向调，更新参数，接着练。</p>
+<p><b>验证集 · 模拟考</b><br>另外拿一批题，看看哪个版本错得少、哪条门槛更合适。这里不拿答案直接更新模型参数。</p>
+<p><b>测试集 · 正式考</b><br>模型和门槛都选定后，再拿没用过的文章检查。数一数，改了原意却被放行的有几句？忠实原文却被拦下的又有几句？</p>
+</details>
+<p>有现成的模型就可以先试。比如 <a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/Xenova/mobilebert-uncased-mnli">MobileBERT-MNLI</a>、<a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/FacebookAI/roberta-large-mnli">RoBERTa-large-MNLI</a> 和 <a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli">DeBERTa-v3-large-NLI</a>。本次实测选了第一款和第三款。第三款模型的作者用五套数据集、共 885,242 组句对做了微调。它在你自己的文章上表现如何，得用你的例子去测。</p>
+</section>
+<h2>换成自己的文章，先做什么？</h2>
+<p>先拿一批自己的英文文章，请编辑核对每个候选句。可以从 200～500 组开始试，数量按手头的材料来。把改时间、改人数、漏掉否定、扩大人群的改写都放进去，也放一些忠实的改写。</p>
+<p>按原文分组，把一部分文章留到最后。用其余文章试模型和门槛，数一数错放和误拦各有几条。选定后再用留出的文章复查。如果总在时间上出错，就把涉及时间的句子交给人复核，再考虑要不要微调。</p>
+<details><summary>前面单独演示的 MobileBERT 分数从哪来？</summary>
 <p>调查是教学虚构的，模型分数是实测的。本站用 <a href="https://huggingface.co/Xenova/mobilebert-uncased-mnli" target="_blank" rel="noopener noreferrer">Xenova/mobilebert-uncased-mnli</a> 的量化 ONNX 版本，把英文原文放在前面，英文候选句放在后面，每次输入一对。使用配套的分词器和 ONNX Runtime 1.32.0，在 CPU 上提前运行，页面用保存的原始分数重新计算。换模型、输入长度或量化方式都可能改变数值。</p>
 <p>蓝色下划线和中文解释由编辑标注，方便你看出改动。它们没有参与打分，也不代表模型实际关注了哪些词。这里没有接入翼果的系统。</p></details>
 <div class="call">想自己算一遍 17 ÷ 20，再复算模型给的 0.98308？去 <a href="../#yg-nli" target="_top">YG 第三步 · 看模型打分</a>，选第 05 句。你可以看到模型给的三个原始数，再亲手把它们换算成支持分。</div>
@@ -195,10 +256,13 @@ summary{cursor:pointer;color:var(--blue);font-weight:600;font-size:14px}
 </main>
 <footer><b>资料与方法</b>
 <a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener noreferrer">YG 专利 · 实施例 1，S1 ↗</a>
-<a href="https://huggingface.co/Xenova/mobilebert-uncased-mnli/blob/main/onnx/model_quantized.onnx" target="_blank" rel="noopener noreferrer">本站实测模型 ↗</a>
-<a href="https://huggingface.co/Xenova/mobilebert-uncased-mnli/blob/main/config.json" target="_blank" rel="noopener noreferrer">三类标签顺序 ↗</a>
+<a href="https://huggingface.co/Xenova/mobilebert-uncased-mnli/blob/main/onnx/model_quantized.onnx" target="_blank" rel="noopener noreferrer">MobileBERT 实测权重 ↗</a>
+<a href="https://huggingface.co/Xenova/mobilebert-uncased-mnli/blob/main/config.json" target="_blank" rel="noopener noreferrer">MobileBERT 标签 ↗</a>
 <a href="https://aclanthology.org/N18-1101/" target="_blank" rel="noopener noreferrer">MultiNLI 论文 ↗</a>
 <a href="https://onnx.ai/onnx/operators/onnx__Softmax.html" target="_blank" rel="noopener noreferrer">Softmax 算法 ↗</a>
+<a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli">DeBERTa 模型与训练数据 ↗</a>
+<a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli/blob/main/config.json">DeBERTa 标签 ↗</a>
+<a target="_blank" rel="noopener noreferrer" href="https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets">训练、验证与测试 ↗</a>
 </footer>
 <script type="application/json" id="pairs">[{"p":"The survey included 1,000 adults. In this survey, 65% of respondents said they had used a smartwatch.","h":"One thousand adults took part in the survey.","z":[3.972668170928955,-2.3998570442199707,-2.560102939605713],"tokens":["[CLS]","the","survey","included","1",",","000","adults",".","in","this","survey",",","65","%","of","respondents","said","they","had","used","a","smart","##watch",".","[SEP]","one","thousand","adults","took","part","in","the","survey",".","[SEP]"]},{"p":"The survey included 1,000 adults. In this survey, 65% of respondents said they had used a smartwatch.","h":"The survey included 1,000 American adults.","z":[-3.005136728286743,4.915530204772949,-3.8270504474639893],"tokens":["[CLS]","the","survey","included","1",",","000","adults",".","in","this","survey",",","65","%","of","respondents","said","they","had","used","a","smart","##watch",".","[SEP]","the","survey","included","1",",","000","american","adults",".","[SEP]"]},{"p":"The survey included 1,000 adults. In this survey, 65% of respondents said they had used a smartwatch.","h":"The survey included no adults.","z":[-5.021605968475342,-3.1295464038848877,4.711123466491699],"tokens":["[CLS]","the","survey","included","1",",","000","adults",".","in","this","survey",",","65","%","of","respondents","said","they","had","used","a","smart","##watch",".","[SEP]","the","survey","included","no","adults",".","[SEP]"]},{"p":"The survey included 1,000 adults. In this survey, 65% of respondents said they had used a smartwatch.","h":"65% of respondents said they had used a smartwatch.","z":[4.3241729736328125,-1.7239465713500977,-3.309119701385498],"tokens":["[CLS]","the","survey","included","1",",","000","adults",".","in","this","survey",",","65","%","of","respondents","said","they","had","used","a","smart","##watch",".","[SEP]","65","%","of","respondents","said","they","had","used","a","smart","##watch",".","[SEP]"]},{"p":"The survey included 1,000 adults. In this survey, 65% of respondents said they had used a smartwatch.","h":"65% of respondents currently use a smartwatch.","z":[2.871673583984375,-1.9424571990966797,-1.827830195426941],"tokens":["[CLS]","the","survey","included","1",",","000","adults",".","in","this","survey",",","65","%","of","respondents","said","they","had","used","a","smart","##watch",".","[SEP]","65","%","of","respondents","currently","use","a","smart","##watch",".","[SEP]"]},{"p":"The survey included 1,000 adults. In this survey, 65% of respondents said they had used a smartwatch.","h":"The survey included at least 500 adults.","z":[1.452666997909546,-1.2714403867721558,-1.503748893737793],"tokens":["[CLS]","the","survey","included","1",",","000","adults",".","in","this","survey",",","65","%","of","respondents","said","they","had","used","a","smart","##watch",".","[SEP]","the","survey","included","at","least","500","adults",".","[SEP]"]},{"p":"The survey included 1,000 adults.","h":"The survey included 1,000 American adults.","z":[-3.2745285034179688,5.4190993309021,-3.56571364402771],"tokens":["[CLS]","the","survey","included","1",",","000","adults",".","[SEP]","the","survey","included","1",",","000","american","adults",".","[SEP]"]},{"p":"The survey included 1,000 American adults.","h":"The survey included 1,000 adults.","z":[3.1835224628448486,-2.171882152557373,-2.6571011543273926],"tokens":["[CLS]","the","survey","included","1",",","000","american","adults",".","[SEP]","the","survey","included","1",",","000","adults",".","[SEP]"]},{"p":"The survey included 1,000 adults.","h":"The survey included at least 500 adults.","z":[0.35720357298851013,-1.0666874647140503,-0.7373510003089905],"tokens":["[CLS]","the","survey","included","1",",","000","adults",".","[SEP]","the","survey","included","at","least","500","adults",".","[SEP]"]},{"p":"The survey included 1,000 adults.","h":"Some adults participated in a survey.","z":[0.8717490434646606,-0.9638468623161316,-2.5772173404693604],"tokens":["[CLS]","the","survey","included","1",",","000","adults",".","[SEP]","some","adults","participated","in","a","survey",".","[SEP]"]}]</script>
 <script>
@@ -313,6 +377,7 @@ $('#swapPair').onclick=$('#another').onclick=()=>{$('#which').selectedIndex=($('
 same();
 
 </script>
+<script src="../assets/nli-lab.js"></script>
 </body>
 </html>
 {% endraw %}

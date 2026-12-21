@@ -1,0 +1,66 @@
+#duo{background:white;padding:0;border:1px solid #2455ff44;font-size:15px;line-height:1.55}
+#duo .duo-in{background:#2455ff06;padding:clamp(12px,2.8vw,22px)}
+#duo .switch{flex-wrap:nowrap;gap:5px}
+#duo button{min-width:0;font-weight:500}
+#duo .actions{gap:4px}
+#duo .actions button{font-size:13px;padding:5px 8px}
+#duo-p,#duo-h{margin:6px 0 14px;font-size:16px}
+#duo-h{border-left:3px solid var(--blue);padding:6px 10px;background:white;margin:10px 0}
+#duo-reference{font-size:14px;margin-bottom:0}
+.duo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#2455ff33}
+.duo-card,.duo-grid>div{background:white;min-width:0}
+.duo-name{padding:9px 2px;font:bold 15px/1.4 Arial,sans-serif;background:#111;text-align:center;color:white}
+.duo-card+div .duo-name{background:var(--blue)}
+.duo-pad,#duo-math>div{padding:clamp(10px,2.5vw,21px)}
+.duo-top,.duo-pad>small,.duo-bottom{text-align:center}
+.duo-top{font-weight:700;font-size:22px}
+.duo-row{font-size:14px;margin:14px 0}
+.duo-row>div:first-child{display:flex;justify-content:space-between;gap:2px}
+.duo-row.leading{color:var(--blue);font-weight:700}
+.duo-track{height:8px;background:#2455ff12;margin-top:4px}
+.duo-track i{display:block;height:100%;background:#1119}
+.leading .duo-track i{background:var(--blue)}
+.duo-bottom{font-size:13px;border-top:1px solid #2455ff30;padding-top:11px}
+.duo-bottom strong{display:block;font-size:18px}
+#duo-why{font-size:15px;margin:12px 0 2px}
+#duo .duo-options{display:flex;align-items:center;gap:12px}
+#duo .duo-options .switch{flex:1}
+#duo details{margin:0;border:none;border-top:1px solid #2455ff33;padding:10px 14px;font-size:14px}
+#duo details[open] summary{margin-bottom:10px}
+#duo-math samp{display:block;font-size:13px;margin-bottom:8px}
+#duo-math>div{padding:7px}
+#deb-batch tr.flag{background:#2455ff10}
+#deb-counts{color:var(--blue);padding:12px 0;font-weight:650}
+#batch-lab>.switch{margin:10px 0}
+#batch-lab .switch button{min-width:0}
+#batch-lab table tr.flag td:last-child{color:var(--blue);font-weight:bold}
+#batch-lab td:first-child{width:27%}
+.nli-path{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#2455ff33;border:1px solid #2455ff33;font-size:15px;margin:1em 0}
+.nli-path>div{background:white;padding:14px;text-align:center}
+.nli-path>div:first-child{grid-column:1/-1;color:white;font-weight:600;background:var(--blue)}
+.nli-path b{display:block;font-size:17px}
+.nli-path small{display:block}
+.nli-path .wide{grid-column:1/-1}
+#train-lesson summary,#duo summary,summary{cursor:pointer;color:var(--blue)}
+@media(max-width:540px){
+#duo .switch button,#batch-lab .switch button{padding:9px 3px;font-size:13px}
+#duo .duo-options{gap:4px;font-size:13px}
+.duo-name{font-size:13px}.duo-row,.duo-bottom{font-size:12px}.duo-top{font-size:19px}
+#duo details{padding:10px}#duo-math{grid-template-columns:1fr}
+#batch-lab th,#batch-lab td{font-size:12px;padding:7px 2px}
+}
+@media(max-width:360px){.duo-pad{padding:8px 5px}#duo .switch button{font-size:12px}}
+.tile-meter{display:flex;gap:2px;margin-top:18px}
+.tile-meter i{flex:1;background:var(--blue);height:32px}
+.tile-meter i:nth-last-child(-n+3){background:#2455ff66}
+.tile-meter i:last-child{background:#111}
+#tile-score{margin:8px 0;text-align:center}
+#duo .actions{margin-bottom:12px}
+#duo .actions>b{font-size:14px}
+
+#train-lesson .train-card{margin:10px 0;background:white;padding:10px 12px;font-size:15px}
+#train-lesson .train-points{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:3px;margin:6px 0;font-size:13px}
+#train-lesson .train-points span{padding:4px 0;background:#2455ff0c}
+#train-lesson .train-points .train-top{background:var(--blue);color:white}
+#train-summary{font-weight:650;margin:12px 0 6px}
+@media(max-width:390px){#train-lesson .train-points{font-size:12px}#train-lesson .train-card{padding:8px}}
