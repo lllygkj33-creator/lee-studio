@@ -1,0 +1,275 @@
+---
+title: "观点提取与原子化：如何将一篇文章拆成独立的、可验证的观点？"
+section: consensus
+order: 1
+layout: none
+---
+{% raw %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>观点提取与原子化：如何将一篇文章拆成独立的、可验证的观点？ · Lee Studio</title>
+<script>if(self!==top)document.documentElement.classList.add('embedded');</script>
+<link rel="stylesheet" href="../assets/reading.css">
+<style>
+button,input{border-radius:0}
+button{font:inherit;font-size:14px;line-height:1.5;color:#111;background:white;border:1px solid #1113;padding:7px 12px;cursor:pointer}
+button:hover{border-color:var(--blue)}
+button:disabled{cursor:default}
+button.primary:disabled{opacity:.38}
+button[aria-pressed=true],.primary{color:white;background:var(--blue);border-color:var(--blue)}
+.choices,.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.actions{justify-content:space-between}
+.choices label{font-size:14px;padding:4px 10px 4px 0}
+.lab p{margin:10px 0}
+.lab output{white-space:normal}
+.lab output b,.trace b,.review b,.label{color:var(--blue)}
+.lab output p:last-child{margin-bottom:0}
+.trace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin:15px 0}
+.trace>div{background:white;border-top:2px solid #111;padding:12px 14px}
+.trace>div+div{border-color:var(--blue)}
+.trace p{margin-bottom:0}
+.trace mark{color:var(--blue);background:#2455ff10;border-bottom:1px solid currentColor;padding:1px 0}
+.trace small,.lab small{display:block}
+.trace .label,.label{font:600 13px/1.65 system-ui,sans-serif}
+.trace [data-fragment]{color:#111a}
+.lab .review{border-top:1px solid var(--line);padding-top:12px;min-height:3.5em}
+#test .choices button{flex:1;min-width:72px}
+#test blockquote{margin:14px 0;padding:12px 16px;background:white;font-weight:600}
+details{margin:18px 0;border:1px solid var(--line);padding:12px 15px}
+summary{cursor:pointer;color:var(--blue);font-weight:600}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:14px;line-height:1.8}
+@media(max-width:575px){.trace{grid-template-columns:1fr;gap:9px}.choices{gap:5px}button{padding:7px 9px}.trace>div{padding:10px}.choices label{padding:4px 5px 4px 0}}
+</style>
+</head>
+<body>
+<header><a href="../#consensus">← Lee Studio · 共识语义场</a><h1>观点提取与原子化：如何将一篇文章拆成独立的、可验证的观点？</h1></header>
+<main>
+<span class="kicker">共识语义场　/　01　　KTC · 电子表格与曲面屏</span>
+<p class="lead">“我总要左右滚动，才能对照 Excel 的 B 列和 AF 列，所以我该换一台曲面屏。”如果你是编辑，会给这句话打一个勾，还是一个叉？</p>
+<p>先把它从“所以”处断开。录下屏幕，就能看见用户有没有左右滚动。至于要不要买曲面屏，即使把录像看上一百遍，你也看不出换成同样宽的平面屏会怎样。</p>
+<p>这句话是根据 <a href="https://us.ktcplay.com/blogs/buying-guides/curved-monitor-spreadsheet-work" target="_blank" rel="noopener noreferrer">KTC 的选购指南</a>编写的练习。原文把 B 列与 AF 列当作假设场景，特意留下了选择屏幕形状的余地。假如把练习里的购买建议录进观点库，后面的系统就可能把一个编辑加上的推论当成 KTC 的结论。</p>
+<div class="call"><b>判断要不要再拆，问两个问题。</b><br>前半句成立时，后半句有没有可能不成立？如果有，就分开核查。拆开后，读者还能不能说清在什么条件下、谁对什么作了什么判断？如果不能，就把缺失的条件补回去。</div>
+
+<h2>一、哪些条件不能拆开？</h2>
+<p>一条原子观点只承担一个可以单独核查的判断。它可以很长，尤其当结论只在特定条件下成立时。看 KTC 正文里这句比较。</p>
+<div class="lab" id="bounds">
+<b>练习 01　删掉一个条件，判断还成立吗？</b>
+<small lang="en">A curved and a flat screen with the same size and resolution show the same cells.</small>
+<p>勾选要在中文观点里保留的条件。</p>
+<div class="choices">
+<label><input type="checkbox" id="size" checked>尺寸相同</label>
+<label><input type="checkbox" id="resolution" checked>分辨率相同</label>
+</div>
+<output aria-live="polite" for="size resolution"></output>
+</div>
+<p>这里的“同尺寸”和“同分辨率”共同限定一次比较。拆成“曲面屏和平面屏尺寸相同”“两者分辨率相同”会产生两条原文没有说过的产品规格。<b>比较条件要跟着结论走。</b></p>
+<p>再往前一步，怎样实测这条观点？可以打开同一份表格，固定窗口大小、系统缩放、工作表缩放、列宽及起始位置，分别记录两块屏幕最后一列完整可见的列号。只数列就只能检验横向范围，要验证可见单元格集合，还得记录行范围。这里补充的是实验设计，不能反过来写成 KTC 已经做过的测试。</p>
+
+<h2>二、从一段正文拆出四条观点</h2>
+<p>回到 B 列和 AF 列。KTC 在 <i>Typical and wide worksheet layouts</i> 一节里，先描述一个工作场景，再给出两种可能的解决办法。读到“都可以”时，试着给两种办法分别找证据。</p>
+<div class="lab" id="split">
+<b>练习 02　点选观点，回看它来自哪一段</b>
+<div class="choices" role="group" aria-label="追踪四条观点">
+<button data-index="0" aria-pressed="true">A1 空间需求</button>
+<button data-index="1" aria-pressed="false">A2 平面屏</button>
+<button data-index="2" aria-pressed="false">A3 曲面屏</button>
+<button data-index="3" aria-pressed="false">A4 选择边界</button>
+</div>
+<div class="trace" aria-live="polite">
+<div><span class="label">材料　/　段落节选 · 中文转述</span>
+<p><span data-fragment="0">假如你反复向右滚动来对照 B 列和 AF 列，说明需要更多横向空间。</span><span data-fragment="1">宽幅平面屏</span>或<span data-fragment="2">宽幅曲面屏</span><span data-fragment="1 2">都可能提供这样的空间。</span><span data-fragment="3">仅凭工作表布局，还无法决定屏幕形状。</span></p></div>
+<div><span class="label" id="type">A1　/　条件判断</span><p id="claim">在 KTC 的假设中，为对照 B 列和 AF 列反复向右滚动，提示用户需要更多横向显示空间。</p></div>
+</div>
+<div class="review" aria-live="polite"><b>怎样核查　</b><span id="verify"></span></div>
+</div>
+<p>A2 与 A3 共用一个谓语，拆开后都要补回“可能提供更多横向显示空间”。一台平面屏的测试结果只能直接说明这台平面屏的表现。要核查曲面屏，还得单独看曲面屏的记录。</p>
+<p>A1 与 A4 之间还有一个容易漏掉的区别。前者提出一种需求，后者限制我们能从需求推出什么。如果删掉 A4，下一位作者很容易把“需要更多横向空间”写成“需要曲面屏”。</p>
+
+<h2>三、让每条候选句回到原文</h2>
+<p><a href="https://patents.google.com/patent/CN121764975B/zh#claims" target="_blank" rel="noopener noreferrer">翼果专利 CN121764975B 的权利要求 2</a> 和说明书实施例 1 的 S1 给出三道检查。下面把它们换成编辑可以直接做的动作。</p>
+<table>
+<thead><tr><th>环节</th><th>拿 KTC 这段话怎么做</th></tr></thead>
+<tbody>
+<tr><td>生成候选句</td><td>模型逐段提取判断。给并列对象分别写句子，保留“假如”“可能”“仅凭”等限定。问题、标题和例子保留为上下文。</td></tr>
+<tr><td>检查结构</td><td>专利用依存句法检查句子是否完整。人工复核时，把“它也可以”单独拿出来读。补成“宽幅曲面屏也可能提供更多横向显示空间”，才知道谁能做什么。</td></tr>
+<tr><td>核对原意</td><td>以原段落为前提，以拆出的句子为假设，检查前提能否推出假设。这是自然语言推理（NLI）里的蕴含判断。把两者位置倒过来，过强的改写就可能漏过检查。</td></tr>
+</tbody>
+</table>
+<p>比如“这两台屏幕都能显示到 AF 列”可以推出“其中至少一台能显示到 AF 列”。反过来，知道至少一台能显示到 AF 列，仍然不知道另一台的表现。两句话用词很接近，结论却有强弱之分。</p>
+<div class="lab" id="test">
+<b>练习 03　只依据材料判断</b>
+<small id="progress"></small>
+<p id="premise"></p>
+<blockquote id="hypothesis"></blockquote>
+<div class="choices" role="group" aria-label="材料与候选句之间的关系">
+<button data-answer="0">能推出</button><button data-answer="1">相矛盾</button><button data-answer="2">证据不足</button>
+</div>
+<output aria-live="polite" id="feedback"></output>
+<div class="actions"><small id="score"></small><button class="primary" id="next" type="button">下一题 →</button></div>
+</div>
+<p class="note">练习采用人工编写的判断和解释。专利实施例用模型的蕴含分数筛选候选句，并举了 0.85 作为阈值示例。这里没有运行模型，也没有把这个数字当成事实成立的概率。</p>
+<p>原文能推出某个判断，只说明提取时保住了作者的意思。要判断现实中是否成立，还需要外部材料或实测。<a href="https://aclanthology.org/2023.emnlp-main.741/" target="_blank" rel="noopener noreferrer">Min 等人的 FActScore</a> 就将长文本拆成原子事实，再逐条核对可靠知识来源。这里把它作为补充阅读，帮助区分“忠于原文”和“有外部支持”。</p>
+
+<h2>四、把整篇文章整理成观点表</h2>
+<p>从标题到页尾，给每个正文段落、表格和问答编号。逐段提取后再回头检查空白行，标明哪些只是导航、哪些是例子、哪些仍需要人来判断。表格里的数字要连着行名、列名和单位读，FAQ 里的简短回答要带上问题。</p>
+<p>例如 KTC 在回答“曲面屏会显示更多列吗”时，开头只有 <i>Not by itself.</i> 补全之后才能得到一条可核查的判断，“仅凭屏幕有曲率，无法判断能否多显示几列”。</p>
+<p>下面从这篇文章选四处材料走一遍。P 是这次练习的位置编号。表中只列本次选取的判断，未统计全文的所有观点。</p>
+<table>
+<thead><tr><th>原文位置</th><th>提取和合并结果</th></tr></thead>
+<tbody>
+<tr><td>P1 · 开头</td><td>C1、C2。作者说没找到可靠证据证明曲面屏在常规或宽表格任务中占优，也没找到可靠证据证明它处于劣势。两个方向分开记，并保留“作者没找到”。</td></tr>
+<tr><td>P2 · 首节正文</td><td>B1。保留尺寸与分辨率两个条件，记录可见单元格的比较。</td></tr>
+<tr><td>P3 · 宽表格场景</td><td>A1 至 A4。分别记录需求、两种可能的方案，以及从布局推断屏幕形状的限制。</td></tr>
+<tr><td>P4 · FAQ 首问</td><td>其中一句再次说明同尺寸、同分辨率下的可见单元格。把 P4 追加到 B1 的出处，保留两个位置，仍计一个来源。</td></tr>
+</tbody>
+</table>
+<div class="lab" id="register">
+<b>观点表　/　4 处材料 · 8 次出现 · 7 条独立记录</b>
+<label for="entry">查阅一条记录</label>
+<select id="entry" aria-label="查阅观点记录">
+<option value="B1">B1　相同条件下的可见单元格</option>
+<option value="A1">A1　反复滚动与空间需求</option>
+<option value="A2">A2　宽幅平面屏</option>
+<option value="A3">A3　宽幅曲面屏</option>
+<option value="A4">A4　布局能决定什么</option>
+<option value="C1">C1　未找到占优证据</option>
+<option value="C2">C2　未找到处于劣势的证据</option>
+</select>
+<output id="record" aria-live="polite"></output>
+<div class="actions"><small>包含网址、段落定位和核查方法</small><button id="download" class="primary">下载 7 条记录 · JSON ↓</button></div>
+</div>
+<p>判断两条记录能否合并，可以把句子互换位置读一遍。对象、条件、比较基准、结论和语气都对得上，才合并出处。C1 和 C2 用词几乎相同，但一个关心是否更好，另一个关心是否更差。只检索到其中一句时，另一个问题仍然悬着。</p>
+<p>翼果专利的引文表里还有一项审查员引用的<a href="https://patents.google.com/patent/CN121166892A/zh" target="_blank" rel="noopener noreferrer">中文语义增强型模糊检索专利</a>。它关心如何找到相关文档并排序。这里可以用检索找回 C1 和 C2，再逐条核对方向。仅凭两句同时被搜到，无法认定它们在说同一件事。</p>
+<details>
+<summary>展开可复用的观点提取提示词</summary>
+<pre id="prompt">请从下列文章中提取能单独核查的观点。只依据输入材料，不补充外部常识。
+
+输入
+目标查询、文章网址、标题、按段落编号的正文。保留问答配对、表头和单位。
+
+操作
+1. 逐段阅读。先区分作者判断、引述、假设场景、建议和问题。保留判断的说话者。
+2. 如果两个结论能分别成立或被否定，就分别写出。把共同的主语、前提和比较对象补回每一句。
+3. 保留时间、适用范围、数值、单位、否定词和可能性。无法确定的指代标记为“待复核”。
+4. 回查原文。为每条观点附一段能定位的原文短句。原文无法推出的候选句另列，并写明缺了哪一步证据。
+5. 仅在语义双向一致时合并，保留所有段落编号。相同来源重复出现不增加独立来源数。
+6. 输出表格。每行包含编号、独立观点、类型、限定条件、出处、原文短句、原文支持状态、外部核查方法。未实际核查的事实标明“待验证”。
+7. 最后列出未收录段落和理由，检查是否遗漏表格、脚注、例外条件及 FAQ。</pre>
+<div class="actions"><button id="copy">复制提示词</button><small id="copied" aria-live="polite"></small></div>
+</details>
+
+<h2>五、哪些观点进入共识语义场？</h2>
+<p>回到开头的购买建议。你现在能标出它多走的那一步了。KTC 给出了横向空间的需求，也保留了平面屏这个选项。要写出“该换曲面屏”，还得补一份比较，解释为什么平面屏或冻结参照列无法满足同一个任务。</p>
+<p>实际做 GEO 时，先决定文章在本轮扮演什么角色。若 KTC 是搜索样本，就把通过原文核对的相关观点和出处放进参照库。若 KTC 是待评估文章，就把这七条留在候选侧。让同一篇文章同时参与两边的比较，会让它很容易命中自己的原句。</p>
+<div class="call">在本站的 <a href="../#process/4" target="_top">GEO 内容生产过程 · 第 4 步</a> 里，KTC 放在候选侧。试着找出 RTINGS 的 R2 里哪几个词不能删，再到<a href="../#process/7" target="_top">第 7 步</a>看这句话如何进入微观观点句库。</div>
+</main>
+<footer><b>原文与资料</b>
+<a href="https://us.ktcplay.com/blogs/buying-guides/curved-monitor-spreadsheet-work" target="_blank" rel="noopener noreferrer">KTC 选购指南 ↗</a>
+<a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener noreferrer">YG 专利 · 实施例 1，S1 ↗</a>
+<a href="https://patents.google.com/patent/CN121166892A/zh" target="_blank" rel="noopener noreferrer">审查员引文 CN121166892A ↗</a>
+<a href="https://aclanthology.org/2023.emnlp-main.741/" target="_blank" rel="noopener noreferrer">FActScore · EMNLP 2023 ↗</a>
+</footer>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const url=document.querySelector('footer a').href;
+const positions={
+ P1:'引言，第一段',
+ P2:'Is a curved monitor a good fit for spreadsheet work? / 第一段',
+ P3:'Typical and wide worksheet layouts / 第一段',
+ P4:'FAQs / Does a curved monitor show more spreadsheet columns than a flat one?'
+};
+const records=[
+ ['A1','条件判断','在 KTC 的假设中，为对照 B 列和 AF 列反复向右滚动，提示用户需要更多横向显示空间。','假设场景，需对照远隔的两列',['P3'],'先记录原布局的滚动次数，再增加可用显示宽度，保持缩放和表格内容一致。也可以测试冻结参照列，区分空间不足和参照列滑出视野。'],
+ ['A2','可能的方案','宽幅平面屏可能为宽表格提供更多横向显示空间。','与原有工作区比较，保留“可能”',['P3'],'在宽幅平面屏与原设备上打开同一张表，保持系统缩放、表格缩放和列宽一致，比较完整可见的列数。'],
+ ['A3','可能的方案','宽幅曲面屏可能为宽表格提供更多横向显示空间。','与原有工作区比较，保留“可能”',['P3'],'在宽幅曲面屏上重复相同的列数测试。若分辨率也改变了，不能把增加的列数全部归因于曲率。'],
+ ['A4','推断边界','仅凭工作表布局，无法确定应该选平面屏还是曲面屏。','只知道工作表布局',['P3'],'检查同一张宽表格是否能在两种屏幕上完成同一项核对任务。若都可以，布局就不能唯一指定形状。'],
+ ['B1','条件比较','KTC 认为，尺寸和分辨率相同时，曲面屏和平面屏显示相同的单元格。','尺寸相同，分辨率相同',['P2','P4'],'保持同一工作区和缩放设置，记录两块屏幕上完整可见的首末行与首末列。'],
+ ['C1','作者的证据说明','KTC 表示，未找到可靠证据证明曲面屏在常规或宽表格任务中优于平面屏。','仅限作者报告的证据情况',['P1'],'回看作者的措辞。若要另行判断优劣，需先确定任务、指标和比较条件，再查找支持曲面屏占优的对照研究。'],
+ ['C2','作者的证据说明','KTC 表示，未找到可靠证据证明曲面屏在常规或宽表格任务中逊于平面屏。','仅限作者报告的证据情况',['P1'],'核对作者是否也谈到劣势。要判断实际表现，另查同任务下曲面屏表现更差的对照证据。']
+].map(([id,type,claim,scope,refs,check])=>({id,type,claim,scope,url,locations:refs.map(key=>key+' · '+positions[key]),support:'原文支持这条转述',verification:'未进行外部验证',check}));
+function bounds(){
+ const conditions=[$('#size'),$('#resolution')];
+ const kept=conditions.filter(x=>x.checked).map(x=>x.parentElement.textContent);
+ const missing=conditions.filter(x=>!x.checked).map(x=>x.parentElement.textContent);
+ const line=(kept.length?'在'+kept.join('、')+'的情况下，':'')+'曲面屏和平面屏显示相同的单元格。';
+ $('#bounds output').innerHTML='<b>'+(missing.length?'范围扩大了':'原文支持这条转述')+'</b><p>'+line+'</p><small>'+(missing.length?'删掉“'+missing.join('、')+'”后，改写覆盖了原文没有比较的设备组合。原文不足以支持这句话。':'两项条件都留在同一个判断里。试着取消其中一项。')+'</small>';
+}
+$('#bounds').addEventListener('input',bounds);
+bounds();
+function trace(i){
+ const r=records[i];
+ document.querySelectorAll('[data-index]').forEach((el,j)=>el.setAttribute('aria-pressed',i===j));
+ document.querySelectorAll('[data-fragment]').forEach(el=>{
+   const text=el.textContent;
+   el.textContent='';
+   if(el.dataset.fragment.split(' ').includes(String(i))){
+     const mark=document.createElement('mark');mark.textContent=text;el.append(mark);
+   }else el.textContent=text;
+ });
+ $('#type').textContent=r.id+'　/　'+r.type;
+ $('#claim').textContent=r.claim;
+ $('#verify').textContent=r.check;
+}
+document.querySelectorAll('[data-index]').forEach((b,i)=>b.onclick=()=>trace(i));
+trace(0);
+const questions=[
+ ['KTC 用反复滚动核对 B 列和 AF 列作假设。','KTC 测试人员在真实实验中反复滚动了表格。',2,'假设只提供情境，没有提供测试记录。也不能仅凭这一段断言测试从未发生。'],
+ ['宽幅平面屏和宽幅曲面屏都可能提供更多横向空间。','宽幅平面屏也可能提供更多横向空间。',0,'从并列对象中取出一个，保留了“可能”和比较方向。'],
+ ['仅凭工作表布局，无法决定屏幕形状。','只看工作表布局就足以决定屏幕形状。',1,'同一个前提下，“足以”和“不足以”直接冲突。'],
+ ['KTC 表示，未找到可靠证据表明曲面屏在表格工作中优于或逊于平面屏。','两种屏幕已经被证明能让人以同样速度完成表格任务。',2,'作者报告的是证据情况。改写额外引入了完成速度和已经证明相等这两个判断。']
+];
+let current=0,correct=0,answered=false;
+const buttons=Array.from(document.querySelectorAll('[data-answer]'));
+function quiz(){
+ const [premise,claim]=questions[current];
+ $('#progress').textContent='第 '+(current+1)+' / '+questions.length+' 题 · 原文意译';
+ $('#premise').textContent=premise;
+ $('#hypothesis').textContent='候选句　'+claim;
+ buttons.forEach(b=>{b.setAttribute('aria-pressed','false');b.disabled=false});
+ $('#feedback').textContent='选择原文与候选句之间的关系。';
+ $('#score').textContent='已答对 '+correct+' 题';
+ $('#next').textContent=current===questions.length-1?'再练一次 ↺':'下一题 →';
+ $('#next').disabled=true;answered=false;
+}
+buttons.forEach((b,i)=>b.onclick=()=>{
+ if(answered)return;
+ answered=true;
+ const [, ,key,reason]=questions[current];
+ if(i===key)correct++;
+ buttons.forEach(btn=>btn.disabled=true);
+ b.setAttribute('aria-pressed','true');
+ $('#feedback').innerHTML='<b>'+(i===key?'判断正确':'再看一下')+' · '+buttons[key].textContent+'</b><p>'+reason+'</p>';
+ $('#score').textContent='已答对 '+correct+' / '+(current+1)+' 题';
+ $('#next').disabled=false;
+});
+$('#next').onclick=()=>{if(!answered)return;current=(current+1)%questions.length;if(!current)correct=0;quiz()};
+quiz();
+function showRecord(){
+ const r=records.find(row=>row.id===$('#entry').value);
+ $('#record').innerHTML='<b>'+r.id+' · '+r.type+'</b><p>'+r.claim+'</p><small>限定　'+r.scope+'<br>出处　'+r.locations.join('<br>　　　')+'<br>状态　'+r.support+'，'+r.verification+'</small><p>核查方法　'+r.check+'</p>';
+}
+$('#entry').onchange=showRecord;
+showRecord();
+$('#download').onclick=()=>{
+ const data={title:'KTC 宽表格案例 · 节选观点表',source:url,records};
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+ a.download='ktc-atomic-claims.json';document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+};
+$('#copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('#prompt').textContent);$('#copied').textContent='已复制'}
+ catch{
+  const range=document.createRange();range.selectNodeContents($('#prompt'));
+  const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
+  $('#copied').textContent='已选中，请按 ⌘C 或 Ctrl+C 复制';
+ }
+};
+</script>
+</body>
+</html>
+{% endraw %}
