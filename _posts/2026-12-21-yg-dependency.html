@@ -62,7 +62,7 @@ summary{cursor:pointer;color:var(--blue);font-size:14px}
 <span class="kicker">YG 门控方法解读　/　02　　权利要求 2 · 实施例 1 · S1</span>
 <p class="lead">上一节，AI 从调查报告里拆出了 <b lang="en">The survey included 1,000 adults.</b> 假如它漏掉前两个词，只给你 <b lang="en">Included 1,000 adults.</b>，程序怎么把这半句话找出来？</p>
 <p>先让英文句法分析器给每个词标上两个信息。这个词归哪个词管？它在这里起什么作用？再用三个条件，检查标出来的关系够不够。</p>
-<div class="call">可以把它想成你做 SEO 时先抓取网页，再用筛选条件找出缺少标题的页面。这里先读句子，拿到词与词的关系，再筛掉缺少关键关系的草稿。抓取和筛选是两件事。</div>
+<div class="call">假如朋友说“小李买了……”就停住了，你多半会追问一句“买了什么？”等他补上“一块手表”，这句话就说全了。<br><br>换成英文也是一样。读到 <span lang="en">Lee <b>bought</b> a watch.</span>，程序先找出谁买的（<span lang="en">Lee</span>）、买了什么（<span lang="en">a watch</span>），这叫<b>句法分析</b>。再看这两个问题是不是都有答案，这叫<b>完整性检查</b>。</div>
 
 <h2>先看程序读到了什么</h2>
 <p>先点 <b lang="en">survey</b>，再点 <b lang="en">adults</b>。它们都连着 <b lang="en">included</b>，但一个回答“谁包括”，另一个回答“包括谁”。再点 <b lang="en">1,000</b>，看这个数字在修饰谁。</p>
