@@ -1,0 +1,57 @@
+---
+title: "GEO 原论文：怎样读懂“可见度提升 40%”"
+section: papers
+order: 2
+layout: none
+---
+{% raw %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEO 原论文：怎样读懂“可见度提升 40%” · Lee Studio</title>
+<script>if(self!==top)document.documentElement.classList.add('embedded');</script>
+<link rel="stylesheet" href="../assets/reading.css">
+</head>
+<body>
+<header><a href="../#papers">← Lee Studio</a><h1>GEO 原论文：怎样读懂“可见度提升 40%”</h1></header>
+<main>
+<span class="kicker">02　/　GEO: Generative Engine Optimization · KDD 2024</span>
+<p class="lead">在论文表 1 中，加入引语后，一项指标从 19.3 升至 27.2。相对变化约为 41%。这个数字描述的是生成答案如何使用来源，不能直接换算成访问量或成交量。</p>
+
+<h2>把“出现过”拆成两个问题</h2>
+<p>一段答案可以同时引用多个来源。甲页面支撑了第一段的关键判断，乙页面只在结尾补充一句。按链接次数看，两者可能打平。论文从回答篇幅、引用出现的位置，以及来源对回答的实际贡献等角度衡量可见度。</p>
+<p>研究者在 GEO-bench 上改变来源内容，观察生成结果。位置调整后的字数指标会考虑被引用内容的份量与位置。主观印象指标另从相关性、影响力等维度评价来源的作用。两者测量的问题不同。</p>
+<h2>重读表 1 的九种改写</h2>
+<div class="lab"><b>选择一项改写方法</b>
+<select aria-label="改写方法"><option>加入直接引语</option><option>增加统计数据</option><option>引用来源</option><option>改善行文流畅度</option><option>增加专业术语</option><option>简化表述</option><option>增强权威语气</option><option>使用少见词</option><option>堆叠关键词</option></select>
+<output aria-live="polite"></output>
+<div class="bar"><div></div></div><small>蓝条表示位置调整指标，刻度从 0 到 30。</small></div>
+<p class="note">数据来自论文表 1 的 Overall 和 Average 两列。两列基线均为 19.3。相对变化按（改写后数值 − 基线）÷ 基线计算。论文对主观印象分做了归一化。</p>
+<h2>为何要看两个指标</h2>
+<p>选“堆叠关键词”时，位置调整指标降到 17.7，主观印象均值却略高于基线。若事后只挑表现更好的指标，同一个实验就能讲出相反的故事。评估之前需要确定主要指标，给不利结果留位置。</p>
+<h2>为自己的站点设计复测</h2>
+<ol><li>固定一组查询，区分“如何操作”和“哪个更好”。先保存原答案、检索来源、时间和模型版本。</li><li>每次只改一个因素。例如把“充电很快”换成有测试条件和原始记录的时间。引语必须能回到原文。</li><li>对每个查询重复测量，分开记录有没有检索到页面、有没有引用、引用是否准确。把零引用的运行也纳入分母。</li></ol>
+<p>论文仓库中有实验代码、数据和评价提示词。复现时要注明生成引擎与论文设置的差别。论文中的相对提升不能保证在今天的任一系统上重现。</p>
+
+</main>
+<footer><b>原文与资料</b><a href="https://arxiv.org/abs/2311.09735" target="_blank" rel="noopener noreferrer">论文 ↗</a><a href="https://arxiv.org/pdf/2311.09735#page=6" target="_blank" rel="noopener noreferrer">PDF · 表 1 ↗</a><a href="https://github.com/GEO-optim/GEO" target="_blank" rel="noopener noreferrer">GitHub 实验代码 ↗</a><a href="https://github.com/GEO-optim/GEO/tree/main/geval_prompts" target="_blank" rel="noopener noreferrer">评价 Prompt ↗</a></footer>
+<script>
+'use strict';
+const $=selector=>document.querySelector(selector);
+const result=$('output');
+
+function update(){
+ const [a,b]=[[27.2,24.7],[25.2,23.7],[24.6,21.9],[24.7,21.9],[22.7,21.4],[22.0,20.5],[21.3,22.9],[20.5,20.4],[17.7,20.2]][$('select').selectedIndex];
+ const delta=x=>(x>19.3?'+':'')+((x/19.3-1)*100).toFixed(1)+'%';
+ result.textContent='位置调整指标　'+a.toFixed(1)+'（'+delta(a)+'）\n主观印象均值　'+b.toFixed(1)+'（'+delta(b)+'）';
+ $('.bar div').style.width=a/30*100+'%';
+}
+
+document.querySelector('.lab').addEventListener('input',update);
+update();
+</script>
+</body>
+</html>
+{% endraw %}

@@ -1,0 +1,57 @@
+---
+title: "Google 高质量测评指南：让读者复核一次实测"
+section: papers
+order: 6
+layout: none
+---
+{% raw %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google 高质量测评指南：让读者复核一次实测 · Lee Studio</title>
+<script>if(self!==top)document.documentElement.classList.add('embedded');</script>
+<link rel="stylesheet" href="../assets/reading.css">
+</head>
+<body>
+<header><a href="../#papers">← Lee Studio</a><h1>Google 高质量测评指南：让读者复核一次实测</h1></header>
+<main>
+<span class="kicker">06　/　Write High Quality Reviews · Google Search Central</span>
+<p class="lead">“更安静”是作者的判断。写清设备在什么距离、什么负载下测得多少噪声，读者才有机会把这条判断带回自己的使用场景。</p>
+
+<h2>先决定测量能改变什么</h2>
+<p>Google 建议测评作者从使用者角度出发，展示亲身体验的证据，给出适当的量化结果，并解释它们和替代方案的差别。以便携投影仪为例，固定摆放在卧室的人可能在意风扇噪声，频繁出差的人可能更在意整套设备的重量。</p>
+<p>两个人看同一张参数表，最后完全可以选不同产品。好的比较需要把这种分歧写清楚。</p>
+<h2>同一组数据，两种选择</h2>
+<table><thead><tr><th>演示设备</th><th>整套重量</th><th>同档位噪声</th></tr></thead><tbody><tr><td>A</td><td>1.2 kg</td><td>34 dBA</td></tr><tr><td>B</td><td>1.8 kg</td><td>29 dBA</td></tr></tbody></table>
+<div class="lab"><b>设定你的上限</b>
+<label>随身重量 / kg<input type="number" id="mass" min="0" step="0.1" value="1.5"></label>
+<label>噪声 / dBA<input type="number" id="noise" min="0" step="1" value="35"></label>
+<output aria-live="polite"></output></div>
+<p class="note">表格为虚构数据，仅演示筛选逻辑。噪声值假设在相同的距离、档位和环境下测得。</p>
+<h2>一份可以被复核的测试记录</h2>
+<ol><li><b>样机与条件。</b>记录固件、模式、预热时长、测量距离、环境底噪和仪器型号。说明重量是否包含电源与收纳包。</li><li><b>原始证据。</b>保留称重照片、测试位置图和分次读数。若设备出现间歇性风扇升速，单独描述时间与触发条件。</li><li><b>比较与限制。</b>同一口径比较，指出某个优势需要牺牲什么。若只测过一台样机，就避免把个体表现推广到整个批次。</li></ol>
+<h2>把推荐写成一句能撤回的话</h2>
+<p>按照上面的例子，可以写成“若整套设备必须轻于 1.5 kg，且可接受 34 dBA，A 满足这两项条件”。把噪声上限改成 30 dBA，原推荐就应撤回。写明会改变结论的条件，读者才知道何时应该考虑别的选择。</p>
+
+</main>
+<footer><b>原文与资料</b><a href="https://developers.google.com/search/docs/specialty/ecommerce/write-high-quality-reviews" target="_blank" rel="noopener noreferrer">Google 高质量测评指南 ↗</a><a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content" target="_blank" rel="noopener noreferrer">实用可靠的内容自评指南 ↗</a></footer>
+<script>
+'use strict';
+const $=selector=>document.querySelector(selector);
+const result=$('output');
+
+function update(){
+ const m=$('#mass').valueAsNumber,n=$('#noise').valueAsNumber;
+ if(!Number.isFinite(m+n)||Math.min(m,n)<0){result.textContent='请填写两个非负数值。';return;}
+ const a=m>=1.2&&n>=34,b=m>=1.8&&n>=29;
+ result.textContent=a&&b?'两款都满足。A 更轻，B 更安静，可按使用频率取舍。':a?'只有 A 符合。B 超出重量上限。':b?'只有 B 符合。A 的噪声超过上限。':'两款都不符合。保留这两项要求，继续查找其他型号。';
+}
+
+document.querySelector('.lab').addEventListener('input',update);
+update();
+</script>
+</body>
+</html>
+{% endraw %}

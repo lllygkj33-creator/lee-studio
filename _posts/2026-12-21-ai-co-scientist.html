@@ -1,0 +1,59 @@
+---
+title: "AI Co-Scientist：让两种解释接受同一场检验"
+section: papers
+order: 4
+layout: none
+---
+{% raw %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Co-Scientist：让两种解释接受同一场检验 · Lee Studio</title>
+<script>if(self!==top)document.documentElement.classList.add('embedded');</script>
+<link rel="stylesheet" href="../assets/reading.css">
+</head>
+<body>
+<header><a href="../#papers">← Lee Studio</a><h1>AI Co-Scientist：让两种解释接受同一场检验</h1></header>
+<main>
+<span class="kicker">04　/　Google Research · AI co-scientist</span>
+<p class="lead">一篇文章补了表格，随后被引用的次数上升。表格让数据更容易被提取，还是同一周新增的外部链接让页面更容易被发现？两种解释都通顺，下一步需要能区分它们的观测。</p>
+
+<h2>从生成想法到筛选假设</h2>
+<p>Google Research 介绍的系统把研究任务分配给多个角色。有人提出候选解释，有人检查漏洞；系统还会比较候选方案、修改方案、识别相似想法，并把多轮评审中反复出现的问题反馈给后续研究。</p>
+<p>这些角色可以帮助内容团队分开回答两个问题。哪一个想法值得优先检验？需要什么外部证据才能接受它？第一问适合做相对比较，第二问必须回到可观察的事实。</p>
+<h2>练习：引用率变化的两种解释</h2>
+<p>假设 A 认为表格改善了信息提取，假设 B 认为页面被检索到的机会增加了。切换观测结果，看看下一轮应该收集什么。</p>
+<div class="lab"><b>选择观测结果</b>
+<select aria-label="观测结果"><option>召回次数接近，被准确引用的比例提高</option><option>召回次数增加，召回后引用比例接近</option><option>只有总引用量，没有召回记录</option><option>两项比例都在变化</option></select>
+<output aria-live="polite"></output></div>
+<h2>把“反思”写成可以推翻的条件</h2>
+<p>先把分母写在纸上。十次问答有六次检索到目标页，其中三次正确引用，则检索到页面的比例为 6/10，检索到之后正确引用的比例为 3/6。两者相乘才得到总体的 3/10。只看最终数值，会把完全不同的问题混在一起。</p>
+<p>如果拿不到检索日志，就要承认召回阶段不可观测。可以在可控环境里把同一组材料交给模型，随机交换表格版和段落版的位置，用预先写好的核对表检查单位、条件与结论是否准确。这个实验只能回答固定来源下的提取问题。</p>
+<h2>模型投票的边界</h2>
+<p>原研究用竞赛结果形成 Elo 相对评分。研究者也明确区分了自动评价与独立真值。多个评审模型可能因为相同的表达偏好而一起选错。给 GEO 团队的建议是保留落选解释，尤其要保存哪条新证据会让团队重新考虑它。</p>
+<div class="call">以上引用实验是 Lee Studio 对研究方法的迁移示例。Google 的研究没有检验网页表格对引用率的影响。</div>
+
+</main>
+<footer><b>原文与资料</b><a href="https://research.google/blog/accelerating-scientific-breakthroughs-with-an-ai-co-scientist/" target="_blank" rel="noopener noreferrer">Google Research 研究文章 ↗</a><a href="https://blog.google/feed/google-research-ai-co-scientist/" target="_blank" rel="noopener noreferrer">Google 发布公告 ↗</a><a href="https://arxiv.org/abs/2502.18864" target="_blank" rel="noopener noreferrer">研究论文 ↗</a></footer>
+<script>
+'use strict';
+const $=selector=>document.querySelector(selector);
+const result=$('output');
+
+function update(){
+ result.textContent=[
+ '更符合 A 的预测。固定来源与数字，只变换排版，再盲评单位、限定条件和结论是否被正确引用。',
+ '优先检查 B。核对重新抓取时间、外部链接与检索日志。仍需排除同期其他变化。',
+ '两种解释暂时无法区分。先取得召回记录，或明确把问题缩小到固定来源后的提取表现。',
+ '可能两个环节同时变化。分开做固定候选集实验和真实检索观测，分别报告结果。'
+  ][$('select').selectedIndex];
+}
+
+document.querySelector('.lab').addEventListener('input',update);
+update();
+</script>
+</body>
+</html>
+{% endraw %}

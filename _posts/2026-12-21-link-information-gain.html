@@ -1,0 +1,59 @@
+---
+title: "Google 信息增益专利：同一篇文章，对谁有新意？"
+section: papers
+order: 1
+layout: none
+---
+{% raw %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google 信息增益专利：同一篇文章，对谁有新意？ · Lee Studio</title>
+<script>if(self!==top)document.documentElement.classList.add('embedded');</script>
+<link rel="stylesheet" href="../assets/reading.css">
+</head>
+<body>
+<header><a href="../#papers">← Lee Studio</a><h1>Google 信息增益专利：同一篇文章，对谁有新意？</h1></header>
+<main>
+<span class="kicker">01　/　Contextual Estimation of Link Information Gain · US11354342B2</span>
+<p class="lead">一个人刚看完相机参数，另一个人已经看过夜拍对比。把同一份夜拍报告递给他们，两人能得到的新信息并不相同。</p>
+
+<h2>先确定读者已经看过什么</h2>
+<p>这份 Google 专利讨论的是连续获取信息的场景。在权利要求 1 描述的助手交互里，系统先确定同一主题下已经向用户呈现过的信息，再考虑尚未展示的新文档。对每一份候选材料，问题是如果此时提取并展示它，用户还会知道什么？</p>
+<p>这里有一个容易忽略的区别。读者收到一段摘要，不代表他读过来源网页的所有细节。如果上一轮只提到相机支持夜景模式，那张对比样片仍有可能提供增量。把整个网页都划为已知，会高估读者已经掌握的信息。</p>
+<h2>切换读者的已知信息</h2>
+<p>假设候选文章包含下面三项材料。勾选上一轮已经呈现的内容，观察下一步最值得展示什么。</p>
+<div class="lab"><b>读者已看过哪些内容？</b>
+<label><input type="checkbox" checked>夜景模式的开关位置</label>
+<label><input type="checkbox">同一机位的开关对比样片</label>
+<label><input type="checkbox">移动主体发生拖影的失败样本</label>
+<output aria-live="polite"></output>
+</div>
+<p class="note">这是 Lee Studio 的集合差演示。三项信息等权，实际专利没有把这套计数规定为通用公式。</p>
+<h2>把段落改成能验证的补充</h2>
+<p>如果前三篇结果都建议打开夜景模式，再写一篇操作指南，可能只能帮到初次使用的人。换成一组同机位样张，保留拍摄参数，并加一组移动主体，读者就能自己判断何时值得打开这一功能。失败样本尤其有用，因为它可以改变下一次拍摄的选择。</p>
+<div class="call">编辑时可以给每个段落加一句批注：“读到这里，读者能多做哪一个判断？”若删掉一段不影响回答，先考虑合并它。</div>
+<h2>专利能说明什么</h2>
+<p>说明书讨论了机器学习等实现方式。公开专利可以帮助理解一个技术问题，却不足以证明当前 Google Search 对所有页面采用同一打分规则。做内容研究时，可以把同一查询的搜索结果当作近似参照，但要把这个假设写清楚。搜索结果集合与个人实际阅读历史有不同的含义。</p>
+
+</main>
+<footer><b>原文与资料</b><a href="https://patents.google.com/patent/US11354342B2/en" target="_blank" rel="noopener noreferrer">Google Patents · 英文授权文本 ↗</a><a href="https://patents.google.com/patent/US11354342B2/zh" target="_blank" rel="noopener noreferrer">中文译文 ↗</a></footer>
+<script>
+'use strict';
+const $=selector=>document.querySelector(selector);
+const result=$('output');
+
+function update(){
+  const next=['先交代功能入口，让读者能复现操作。','补上同机位对照，展示开启前后的差别。','优先展示失败样本，说明什么情况下该关闭夜景模式。'];
+  const left=[...document.querySelectorAll('input')].map((el,i)=>el.checked?null:next[i]).filter(Boolean);
+  result.textContent='还可补充 '+left.length+' 项信息。\n'+(left[0]||'三项都已看过。试着寻找新的拍摄条件，或结束这轮推荐。');
+}
+
+document.querySelector('.lab').addEventListener('input',update);
+update();
+</script>
+</body>
+</html>
+{% endraw %}

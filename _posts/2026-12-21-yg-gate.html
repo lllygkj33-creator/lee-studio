@@ -1,0 +1,92 @@
+---
+title: "YG 门控方法解读：一条新观点怎样通过发布审核？"
+section: yg
+order: 0
+layout: none
+---
+{% raw %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YG 门控方法解读：一条新观点怎样通过发布审核？ · Lee Studio</title>
+<script>if(self!==top)document.documentElement.classList.add('embedded');</script>
+<link rel="stylesheet" href="../assets/reading.css">
+</head>
+<body>
+<header><a href="../#yg">← Lee Studio</a><h1>YG 门控方法解读：一条新观点怎样通过发布审核？</h1></header>
+<main>
+<span class="kicker">YG　/　CN121764975B · 授权公告 2026-06-02</span>
+<p class="lead">一篇稿子找到了十个搜索结果都没提到的结论。它可能回答了一个被忽略的问题，也可能只是把两件不相干的事连到一起。翼果这项专利把两种情况拆开检查。</p>
+
+<p>本文解读《一种基于信息增益的 SEO 内容检测与发布门控方法及系统》。下文按授权版的七项权利要求阅读，再用一个虚构的产品测评演示发布判断。这里讨论编辑审核流程，不能据此推断搜索平台的内部评分规则。</p>
+<h2>一、建立共识语义场</h2>
+<p>先固定一个查询：“带保护壳的手机，能否夹进这款支架？”搜索结果里有些页面谈适配屏幕尺寸，有些写夹口宽度，也有页面讨论承重。候选稿声称：“只要屏幕小于 6.7 英寸，戴壳也一定能装。”</p>
+<p>权利要求 1 先建立两个参照。宏观上，按搜索排名对文档赋予衰减权重，汇总它们讨论各类概念的比重。微观上，保留每篇材料里能单独核查的观点和相应权重。前者描述大家在谈什么，后者让编辑追溯大家究竟说过什么。</p>
+<div class="call">“屏幕为 6.7 英寸”和“带壳后的机身宽度不超过夹口极限”是两条不同的主张。把前者改写成后者，已经改变了原始证据的含义。</div>
+<p>权利要求 2 进一步涉及观点提取、句法完整性与原文忠实度。编辑可以先把一句复合判断拆成对象、条件、结论，再检查原文能否推出每一项。记录查询日期、地区和样本网址，是为了日后能解释参照集为什么发生变化。</p>
+<h2>二、对齐观点，再判断证据</h2>
+<p>权利要求 3 和 4 分别展开语义筛选和证据验证。先把离题内容排除，再用已有观点区分重复、可能冲突和可能新增。可能新增的句子仍然需要查证。支持、矛盾和中立要分开记录，来源权威性、时效性和与该主张的相关程度都会影响证据权重。</p>
+<table><thead><tr><th>候选材料</th><th>能支撑什么</th></tr></thead><tbody>
+<tr><td>规格说明</td><td>给出夹口标称上限，不能单凭它推断所有手机壳的实际宽度。</td></tr>
+<tr><td>带壳测量照片</td><td>能核对这一台手机与这一款壳的组合。要记录测量位置和误差。</td></tr>
+<tr><td>独立装夹记录</td><td>能补充实际接触情况，比如壳边凸起是否阻挡夹臂。</td></tr>
+<tr><td>转载规格的网页</td><td>若沿用同一份说明书，不能把每次转载都当作独立复验。</td></tr></tbody></table>
+<p>专利中的宏观新颖性有一个前提。只有经过相关性、重复性、冲突和可靠性检查的新增观点，才参与重建候选分布。随后用 Jensen–Shannon 散度衡量它与共识分布的差异。这样，一段离题却很罕见的描述难以仅凭用词陌生就贡献有效增量。</p>
+<h2>三、结构洞为什么需要两次验证</h2>
+<p>从已有观点抽取实体及其关系后，可以得到一张图。如果两个节点目前没有直接关系，但模型预测它们很可能相关，这对节点会成为待核查的结构洞。预测值高，只能说明值得调查。</p>
+<p>在支架例子里，已知“夹口最多张开 82 mm”，又测得“某款带壳手机宽 81 mm”。真正缺少的是这组条件下能否正常装夹。1 mm 的名义余量无法交代凸起、夹臂形状与按键位置。若有同一型号、同一壳体的装夹记录，才更有理由保留限定后的结论。</p>
+<p>授权文本要求同时检查关系是否连接了目标节点、该连接是否通过多源证据验证。满足这两项的缺口才能贡献其对应权重。文章把两个名词放进同一个段落，仍可能没有补上关系。</p>
+<h2>四、试一次发布门控</h2>
+<p>权利要求 5 的联合评分涉及结构洞增益、宏观新颖性、观点级有效增益的平均值以及语义熵。说明书 S4 另设决策规则。即使某一维度很亮眼，一条达到硬冲突条件的观点仍可能让整稿被驳回。</p>
+<div class="lab"><b>演示稿　某款手机戴壳后可装入支架</b>
+<label><input type="checkbox" id="intent" checked>全文回应了带壳装夹问题</label>
+<label><input type="checkbox" id="conflict">存在已核实的硬冲突</label>
+<label>结构洞填补程度</label>
+<select aria-label="结构洞填补程度" id="gap"><option>核心关系没有得到有效填补</option><option>达到最低要求，仍缺高价值关系</option><option selected>关键关系已经验证</option></select>
+<label><input type="checkbox" id="score" checked>综合评分达到发布门槛</label>
+<label><input type="checkbox" id="support">其余新增观点的证据也已达标</label>
+<output aria-live="polite"></output>
+</div>
+<p class="note">演示依据说明书 S4 简化成条件判断。控件输入的是人工假定的审核状态，未运行语义模型，也没有假设专利采用某组固定数值。示例将硬性驳回条件优先处理，再处理可补证的情况。</p>
+<h2>五、怎样把重写意见交给作者</h2>
+<p>权利要求 6 关注决策与证据包。若编辑只发回一个低分，作者不知道该改哪句话。下面是 Lee Studio 对前述虚构案例的一条审核记录。</p>
+<table><tbody>
+<tr><td>原句</td><td>小于 6.7 英寸的手机戴壳都能装。</td></tr>
+<tr><td>对齐结果</td><td>与裸机适配信息有重叠，新增了戴壳适配的全称判断。</td></tr>
+<tr><td>证据边界</td><td>规格和照片只涉及一个组合。其余尺寸、壳型及装夹结果缺少独立证据。</td></tr>
+<tr><td>缺失关系</td><td>实际外廓尺寸、夹臂接触位置与稳定装夹之间的关系。</td></tr>
+<tr><td>改稿动作</td><td>删除“都能装”，附型号及壳型，补充装夹照片和失败组合。保留原始来源、版本与复核日期。</td></tr>
+</tbody></table>
+<p>一份完整记录还应保存匹配的共识观点、证据片段、可靠性指标、关联缺口与触发规则。权利要求 7 把前面的处理分配到采集、拆句、共识建模、证据评估、增益计算和决策反馈等系统模块。实际采用时，可以先让编辑对同一批稿件独立复核，观察分歧集中在哪一步。</p>
+<h2>六、与 Google 信息增益专利的区别</h2>
+<p>Google 的 US11354342B2 讨论用户此前获得的信息怎样影响下一份材料的增量。这里的 CN121764975B 把当前查询的搜索结果作为共识参照，再对待发稿件执行证据与发布审核。读者个人的已知信息和一组搜索结果之间有差距，所以两套问题的答案可以不同。</p>
+<p>例如常见的快速上手说明可能对初学者很有帮助，同时几乎没有给搜索结果集合增加新知识。编辑需要先明确稿件是服务入门读者，还是要贡献新的比较证据，再决定如何使用审核结果。</p>
+
+</main>
+<footer><b>原文与资料</b><a href="https://patents.google.com/patent/CN121764975B/zh" target="_blank" rel="noopener noreferrer">授权文本 CN121764975B ↗</a><a href="https://patents.google.com/patent/CN121764975B/zh#claims" target="_blank" rel="noopener noreferrer">授权权利要求 1–7 ↗</a><a href="https://patents.google.com/patent/US11354342B2/en" target="_blank" rel="noopener noreferrer">Google 信息增益专利 ↗</a></footer>
+<script>
+'use strict';
+const $=selector=>document.querySelector(selector);
+const result=$('output');
+
+function update(){
+ const reject=[],revise=[],gap=$('#gap').selectedIndex;
+ if(!$('#intent').checked)reject.push('整稿偏离目标查询');
+ if($('#conflict').checked)reject.push('存在硬冲突，先追溯矛盾的来源和适用条件');
+ if(gap===0)reject.push('核心关系缺乏有效填补');
+ if(!$('#score').checked)reject.push('综合评分未过门槛');
+ if(gap===1)revise.push('补充高权重缺口的直接验证');
+ if(!$('#support').checked)revise.push('其余新增观点仍需补证，或缩小断言范围');
+ const reasons=reject.length?reject:revise;
+ const status=reject.length?'驳回 · REJECT':revise.length?'重写 · REWRITE':'通过 · PASS';
+ result.innerHTML='<strong>'+status+'</strong>\n'+(reasons.length?reasons.join('。')+'。':'本次演示中的全部条件均已满足。保留证据包供复核。');
+}
+
+document.querySelector('.lab').addEventListener('input',update);
+update();
+</script>
+</body>
+</html>
+{% endraw %}

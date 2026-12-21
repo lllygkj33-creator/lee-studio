@@ -1,0 +1,63 @@
+---
+title: "STORM：用不同视角找出提纲漏掉的问题"
+section: papers
+order: 3
+layout: none
+---
+{% raw %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STORM：用不同视角找出提纲漏掉的问题 · Lee Studio</title>
+<script>if(self!==top)document.documentElement.classList.add('embedded');</script>
+<link rel="stylesheet" href="../assets/reading.css">
+</head>
+<body>
+<header><a href="../#papers">← Lee Studio</a><h1>STORM：用不同视角找出提纲漏掉的问题</h1></header>
+<main>
+<span class="kicker">03　/　Assisting in Writing Wikipedia-like Articles From Scratch with Large Language Models · NAACL 2024</span>
+<p class="lead">先写好提纲再检索，容易让每一次搜索都去填已经存在的空格。STORM 把研究往前移，让证据有机会改变提纲本身。</p>
+
+<h2>研究从哪里开始</h2>
+<p>给定一个主题，STORM 先从相关材料寻找值得追问的视角，再让带着不同视角的写作者与检索资料的专家展开多轮对话。作者整理这些对话与来源后形成提纲，后续写作可以继续使用前期积累的材料。</p>
+<p>关键环节在第二轮。假设第一次检索发现“远程访问支持多个账户”，追问可以变成“账户被移除后，已经发出的分享链接还有效吗？”这个问题很难从一张功能清单里直接读出来，却可能改变整份购买指南的章节顺序。</p>
+<h2>换一位提问者，提纲会怎样变</h2>
+<div class="lab"><b>例题　家庭照片如何长期保存？</b>
+<select aria-label="研究视角"><option>第一次备份照片的用户</option><option>管理共享相册的家人</option><option>负责恢复数据的人</option></select>
+<output aria-live="polite"></output></div>
+<p class="note">这里用预设问题演示研究设计，不会实时调用模型或检索外部网站。</p>
+<h2>在提纲里记录证据缺口</h2>
+<table><thead><tr><th>要记录的项目</th><th>一条可复查的笔记</th></tr></thead><tbody>
+<tr><td>当前发现</td><td>帮助文档列出了共享链接的有效期选项。</td></tr>
+<tr><td>尚待确认</td><td>成员退出与链接失效是否由同一个权限机制控制？</td></tr>
+<tr><td>补证方式</td><td>用两个测试账户复现撤权前后行为，记录版本、链接类型和时间。</td></tr>
+<tr><td>写作决定</td><td>没有验证前，把“自动失效”保留为问题，不写成产品特性。</td></tr>
+</tbody></table>
+<h2>论文中的提升发生在哪里</h2>
+<p>论文团队用 FreshWiki 研究提纲质量，并邀请有经验的维基百科编辑审阅文章。相较于先定提纲再检索的基线，更多 STORM 文章在组织性与覆盖面上获得认可。编辑同时指出，来源偏见可能延续到成稿，模型也可能把关系很弱的事实串在一起。</p>
+<p>将它用于 GEO 研究时，可以在定稿前反向检查每个标题。删去专家对话，只保留原始资料，这个标题还能得到支持吗？如果只剩一个有趣的猜测，就把它移到待验证清单。</p>
+
+</main>
+<footer><b>原文与资料</b><a href="https://aclanthology.org/2024.naacl-long.347/" target="_blank" rel="noopener noreferrer">ACL 论文页 ↗</a><a href="https://aclanthology.org/2024.naacl-long.347.pdf" target="_blank" rel="noopener noreferrer">PDF ↗</a><a href="https://github.com/stanford-oval/storm" target="_blank" rel="noopener noreferrer">Stanford 开源项目 ↗</a></footer>
+<script>
+'use strict';
+const $=selector=>document.querySelector(selector);
+const result=$('output');
+
+function update(){
+ const rows=[
+ ['手机显示已备份后，能否删除本机照片？','本地删除会不会同步到云端？','查同步策略，用一张测试图演示删除与恢复。','同步与备份的区别'],
+ ['家人能看到哪些相册？','取消共享后，旧链接和离线副本分别怎样？','核对权限文档，分别测试账户与匿名链接。','分享范围与撤权边界'],
+ ['如果设备损坏，如何取回原片？','恢复后拍摄时间和相册结构还在吗？','比对恢复前后的样本文件、元数据及目录。','恢复演练与验收标准']];
+ const r=rows[$('select').selectedIndex];
+ result.textContent=['首问　','追问　','查证　','新增小节　'].map((v,i)=>v+r[i]).join('\n');
+}
+
+document.querySelector('.lab').addEventListener('input',update);
+update();
+</script>
+</body>
+</html>
+{% endraw %}

@@ -12,7 +12,7 @@ function icon(name,fill=false){
   return '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="'+(fill?'currentColor':'none')+'"><path d="'+paths[name]+'"/></svg>';
 }
 document.querySelectorAll('[data-icon]').forEach(el=>el.insertAdjacentHTML('afterbegin',icon(el.dataset.icon)));
-const labels={consensus:'共识语义场',holes:'结构洞',evidence:'多源证据交叉',cases:'案例'};
+const labels={consensus:'共识语义场',holes:'结构洞',evidence:'多源证据交叉',cases:'案例',papers:'论文解读',yg:'YG 门控方法解读'};
 const key='lee-studio.stars', tree=$('#tree'), main=$('main'), search=$('#search');
 const escapeText=value=>value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 let docs=[],route,doc,section,grid=false,failed=false;
@@ -34,6 +34,27 @@ function library(){
   main.innerHTML=(home?'<div class="hero"><canvas aria-hidden="true"></canvas><h1>Lee <span>Studio</span></h1><p>GEO 研究与实战</p></div>':'<h1>'+heading+'</h1>')+
     '<div class="line section"><h2>'+(home?heading:'文档 · '+list.length)+'</h2><div class="tools">'+tool('list','列表视图','list',!grid)+tool('grid','网格视图','grid',grid)+'</div></div><div id="entries"></div>';
   if(home)landscape.observe($('canvas'));
+  if(route==='papers'){
+    const guide=document.createElement('details');
+    guide.className='reading-order';
+    guide.innerHTML='<summary>建议阅读顺序</summary>';
+    for(const [label,order] of [['P0 · 研究与判断',[3,4,1]],['P1 · 验证与写作',[2,5,6]]]){
+      const line=document.createElement('div');
+      const group=document.createElement('b');
+      group.textContent=label;
+      line.append(group);
+      for(const index of order){
+        const paper=list.find(x=>x.order===index);
+        if(!paper)continue;
+        const link=document.createElement('a');
+        link.href='#'+paper.id;
+        link.textContent=paper.title.split('：')[0];
+        line.append(link);
+      }
+      guide.append(line);
+    }
+    $('main h1').after(guide);
+  }
   function view(value){
     grid=value;
     $('#list').setAttribute('aria-pressed',!grid);
@@ -147,13 +168,13 @@ function render(){
   landscape.disconnect();
   menu(false);
   const [target,anchor]=location.hash.slice(1).split('/');
-  if(doc&&target===doc.id){
+  if(doc&&(target===doc.id||(target==='yg'&&doc.id==='yg-gate'))){
     if(anchor)jumpToPart();else window.scrollTo(0,0);
     return;
   }
   frameObserver?.disconnect();
   route=target||'home';
-  doc=docs.find(d=>d.id===route);
+  doc=route==='yg'?docs.find(d=>d.id==='yg-gate'):docs.find(d=>d.id===route);
   if(!doc&&!['home',...Object.keys(labels),'favorites'].includes(route))route='home';
   section=doc?.section||route;
   document.title=(doc?.title||labels[route]||(route==='favorites'?'我的收藏':'GEO 研究与实战'))+' · Lee Studio';
@@ -161,6 +182,10 @@ function render(){
     if(a.hash==='#'+section)a.setAttribute('aria-current','page');
     else a.removeAttribute('aria-current');
   });
+  const activeTab=$('nav [aria-current]');
+  if(activeTab&&activeTab.parentElement.scrollWidth>activeTab.parentElement.clientWidth){
+    activeTab.scrollIntoView({block:'nearest',inline:'nearest'});
+  }
   renderDirectory();
   if(doc)reader();else library();
   window.scrollTo(0,0);
@@ -202,7 +227,7 @@ async function load(){
       const id=encodeURIComponent(item.id);
       return {...item,id,url:url.href,body:item.body||'',star:saved.has(id),
         section:Object.hasOwn(labels,item.section)?item.section:'consensus'};
-    }).filter(Boolean);
+    }).filter(Boolean).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)||a.order-b.order);
   }catch{failed=true;}
   render();
   if(search.open)results();

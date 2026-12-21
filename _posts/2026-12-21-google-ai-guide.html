@@ -1,0 +1,58 @@
+---
+title: "Google 生成式搜索指南：一页内容能多回答什么？"
+section: papers
+order: 5
+layout: none
+---
+{% raw %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google 生成式搜索指南：一页内容能多回答什么？ · Lee Studio</title>
+<script>if(self!==top)document.documentElement.classList.add('embedded');</script>
+<link rel="stylesheet" href="../assets/reading.css">
+</head>
+<body>
+<header><a href="../#papers">← Lee Studio</a><h1>Google 生成式搜索指南：一页内容能多回答什么？</h1></header>
+<main>
+<span class="kicker">05　/　Guide to Optimizing for Generative AI Features on Google Search · Google Search Central</span>
+<p class="lead">假设把品牌名遮住，竞争对手可以原样发布你的整篇内容吗？如果可以，最值得补的往往是一段只有你掌握的观察。</p>
+
+<h2>把通用建议改成有条件的判断</h2>
+<p>Google 的指南强调对读者有独特价值的内容，同时要求维持清楚的技术结构。一个实用的判断办法，是检查页面能否帮助读者排除一个选项，或者改变一次具体操作。</p>
+<p>以“选购桌面灯”为例。“注意亮度、色温和尺寸”可以出现在几乎任何页面。换成“把显示器升到最高时，灯臂能否越过屏幕上沿”，问题就有了可测量的边界。读者可以拿自己的桌面尺寸来核对。</p>
+<h2>检查一段内容还缺什么</h2>
+<div class="lab"><b>逐项勾选页面已有的内容</b>
+<label><input type="checkbox">明确读者要解决的具体问题</label>
+<label><input type="checkbox">有原始记录、对照图片或独立观察</label>
+<label><input type="checkbox">交代适用范围与失败条件</label>
+<label><input type="checkbox">主要结论在页面正文中可直接读取</label>
+<output aria-live="polite"></output></div>
+<p class="note">这是编辑自检表。勾选结果只用于安排下一步工作，没有对应的 Google 排名分值。</p>
+<h2>查询扩展如何影响选题</h2>
+<p>在生成式搜索中，一个复杂问题可能引出多个相关检索。桌面灯这个主题下，桌板厚度、屏幕反光、夹具宽度都可能影响选择。如果三个问题都能通过同一组测量解释，可以在一页完成；若安装操作需要完整步骤和故障排查，再单独拆页。</p>
+<p>把同义问法批量做成相似页面，无法增加真实证据。Google 的指南也没有要求为生成式搜索额外制作一套专用文件，或把正文机械切成固定长度。</p>
+<h2>交互页面还要保留文字结论</h2>
+<p>对可拖动的对比图，给它配一段可独立阅读的说明。写出测量口径、关键结果和限制，再让用户自行改变参数。上线后从栏目链接进入页面，检查正文、图片说明和源文件是否能访问。需要限制摘要展示时，再逐项检查页面的预览控制设置。</p>
+
+</main>
+<footer><b>原文与资料</b><a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" target="_blank" rel="noopener noreferrer">Google 生成式搜索优化指南 ↗</a><a href="https://developers.google.com/search/blog/2025/05/succeeding-in-ai-search" target="_blank" rel="noopener noreferrer">2025 年 AI 搜索指南 ↗</a></footer>
+<script>
+'use strict';
+const $=selector=>document.querySelector(selector);
+const result=$('output');
+
+function update(){
+ const tips=['补上读者的场景。例如桌板靠墙时，背面还要留多大安装空间？','记录一次实际安装，附夹具尺寸、照片与测量方式。','写出夹具装不上的具体条件，给出替代方案。','将图中的关键数值和结论写入正文，给图片补上说明。'];
+ const missing=[...document.querySelectorAll('input')].findIndex(x=>!x.checked);
+ result.textContent=missing<0?'下一步请一位没参与写作的人按页面完成选择，并记录他仍然需要追问的问题。':tips[missing];
+}
+
+document.querySelector('.lab').addEventListener('input',update);
+update();
+</script>
+</body>
+</html>
+{% endraw %}

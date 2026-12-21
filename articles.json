@@ -9,6 +9,7 @@ layout: null
 {% unless first %},{% endunless %}
 {
   "id": {{ post.slug | jsonify }},
+  "order": {{ post.order | default: 99 | jsonify }},
   "title": {{ post.title | jsonify }},
   "section": {{ post.section | jsonify }},
   "date": {{ post.date | date_to_xmlschema | jsonify }},
