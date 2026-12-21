@@ -1,5 +1,5 @@
 ---
-title: "语义向量化：从买机票到选题，384 个数有什么用？"
+title: "语义向量化：写圣诞礼物推荐，每个 H2 先读哪份资料？"
 section: consensus
 order: 4
 layout: none
@@ -10,7 +10,7 @@ layout: none
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>语义向量化：从买机票到选题，384 个数有什么用？ · Lee Studio</title>
+<title>语义向量化：写圣诞礼物推荐，每个 H2 先读哪份资料？ · Lee Studio</title>
 <script>if(self!==top)document.documentElement.classList.add('embedded')</script>
 <link rel="stylesheet" href="../assets/reading.css">
 <style>button{font:inherit;font-size:14px;line-height:1.45;padding:9px 12px;background:white;color:#111;border:1px solid #1113;border-radius:0;cursor:pointer}
@@ -63,97 +63,69 @@ details[open]>summary{margin-bottom:10px}
 #split{display:flex;height:24px;gap:1px;margin:16px 0}
 #split i{background:var(--blue)}#split i:nth-child(2){background:#2455ff55}#split i:last-child{background:#111}
 @media(max-width:510px){#entries>div{display:grid;padding:4px 7px;gap:0}#grid{gap:1px}button,.flow b,.flow small,.path small{font-size:12px}.path b{font-size:14px}.flow{gap:1px}.flow>div{padding:6px 1px}.pairs>div{padding:8px;font-size:14px}td,th{font-size:12px;padding:8px 2px}.math{font-size:13px}#pieces{gap:4px}.lab{padding:12px}}
-.air{margin:18px 0;border:1px solid #2455ff47;font-size:15px;line-height:1.6;font-variant-numeric:tabular-nums}
-.air section{padding:clamp(13px,3vw,22px);border-top:1px solid #2455ff28}
-.air section:first-child{border:0}
-.air section:nth-child(odd){background:#2455ff05}
-.air p{margin:7px 0}
-.air h4{margin:0;font-size:16px}
-.air .mini{display:block;color:var(--blue);font-size:13px;font-weight:600;margin-bottom:5px}
-.air .opts{gap:5px;margin:10px 0}
-.air .query{font-size:18px;line-height:1.45;font-weight:600;padding:5px 0}
-.air .hint{border-left:3px solid var(--blue);padding:4px 12px;background:white;margin-top:10px}
-.air .row{display:grid;grid-template-columns:4em 1fr;gap:10px;text-align:left;width:100%;margin-top:7px;align-items:center;padding:11px}
-.air .row[aria-pressed=true]{background:#2455ff09;color:#111;border-color:var(--blue);box-shadow:inset 3px 0 var(--blue)}
-.air .row strong{display:block;color:var(--blue);font-size:14px}
-.air .scale{display:block;margin:4px 0;height:5px;background:#2455ff14}
-.air .scale i{display:block;height:100%;background:var(--blue)}
-.air .row small{display:block;font-size:13px;color:#111b}
-.air .decision{border-left:3px solid var(--blue);padding-left:12px}
-.air .decision b{color:var(--blue)}
-.air .list{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0}
-.air .list>div{background:white;border:1px solid var(--line);padding:10px}
-.air .list b{display:block}
-.air .list small{font-size:13px}
-.air .list .picked{border-color:var(--blue);color:var(--blue)}
-.air .check{display:flex;align-items:start;gap:10px;border:1px solid var(--line);padding:12px;margin:8px 0;background:white}
-.air .check input{margin-top:4px}
-.air .check small{display:block}
-.air .check:has(input:checked){border-color:var(--blue)}
-.air .status{background:#111;color:white;padding:12px;margin:10px 0 0;font-weight:600}
-.air details{margin:10px 0 0;padding:8px 0 0}
-.air details ol{font-size:14px}
-.air summary{font-size:14px}
-.air details li{margin:8px 0}
-.air .supply{font-weight:600;color:var(--blue)}
-.air .more{margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:6px}
-.air .more button{padding:7px 10px}
-.air .date{display:grid;grid-template-columns:1fr 22px 1fr;text-align:center;align-items:center;margin:10px 0}
-.air .date div{padding:10px 4px;border:1px solid var(--line);background:white}
-.air .date b,.air .date small{display:block}
-.air .date .focus{background:var(--blue);color:white}
-.air .date .focus small{color:white}
-@media(max-width:440px){.air .row{grid-template-columns:3.8em 1fr;padding:9px 8px;font-size:13px}.air .query{font-size:16px}.air .list{grid-template-columns:1fr}.air .list small{font-size:12px}.air .date small{font-size:12px}.air .opts button{font-size:13px}}
 </style>
+<link rel="stylesheet" href="../assets/gift-lesson.css">
 </head>
 <body>
-<header><a href="../#consensus" target="_top">← Lee Studio · 共识语义场</a><h1>语义向量化：从买机票到选题，384 个数有什么用？</h1></header>
+<header><a href="../#consensus" target="_top">← Lee Studio · 共识语义场</a><h1>语义向量化：写圣诞礼物推荐，每个 H2 先读哪份资料？</h1></header>
 <main>
-<span class="kicker">共识语义场　/　04　　机票选题实战 · 智能手表计算演示</span>
-<p class="lead">读者问“今天周四，买机票要不要再等一天？”你找到一份报告，专门比较周五和周一出发的票价。拿它来回答，行吗？</p>
-<div class="pairs"><div><b>周五买票</b><br><span lang="en">book on Friday</span><small>我能改的是付款时间</small></div><div><b>周五出发</b><br><span lang="en">fly on Friday</span><small>我能改的是行程</small></div></div>
-<p>这份报告能帮第二个人。第一个人可能早就定好了出发日期，只想知道今天要不要付款。</p>
-<h2>为什么做完 NLI，还要做向量化？</h2>
-<p>假设我们抓了 100 篇文章，前三步拆出了 3,000 条有原文依据的观点。接下来要给编辑选题。一个人问起周五买票，我们怎么从 3,000 条里找出最值得先读的几条？</p>
-<p>给每条观点算一串数字，连同原句和出处一起保存。读者的问题也用同一个模型算一串数字。让程序比较这两串数字，就能把说法不同、内容相近的材料排到前面。<b>给句子算这串数字，就叫语义向量化。</b></p>
-<div class="path"><div><b>前三节</b><small>留下有出处的观点</small></div><div><b>第四节</b><small>每句变成一串数</small></div><div><b>接下来</b><small>找相近材料，核对问题</small></div></div>
-<h2>你来选，哪条材料值得打开？</h2>
-<p>把 3,000 条缩成 7 条做一次练习。先看“周五买票”排第一的材料，再点第二条。只差一个动词，选题就变了。</p>
-<div class="air" id="air-demo">
+<span class="kicker">共识语义场　/　04　　圣诞礼物推荐 · 英文资料检索</span>
+<p class="lead">今天我们写《圣诞节送女朋友什么？十大礼物推荐》。资料库里正好有三段话，你会先读哪一段？</p>
+<div class="call"><p><b>① 圣诞购买指南</b>　怎么定预算、查配送和退货规则。</p><p><b>② 女朋友礼物指南</b>　从共同回忆和她的爱好里挑礼物。</p><p><b>③ 恋爱心理</b>　怎样让对方感到你在认真听她说话。</p></div>
+<p>整篇文章先读②，很合理。可写到“怎样让她觉得你真的懂她”时，刚才排最后的③反而最有用。<b>如果只按主标题搜一次，再把后两份删掉，写到这里就找不到它了。</b></p>
+<h2>换一个 H2，看看第三名怎么变第一</h2>
+<p>主 Query 是整篇文章想回答的问题。每个 H2 是一个小标题，也各自回答一个更具体的问题。先点“如何表达用心”，再点“预算怎么定”。三段原文完全不动。</p>
+<div class="gift" id="gift-demo">
 <section>
-<span class="mini">01　读者要做什么决定？</span>
-<div id="air-modes" class="opts" role="group" aria-label="切换买机票问题"><button>周五买票</button><button>周五出发</button><button>提前约 30 天</button></div>
-<p id="air-text"></p><div id="air-dates" class="date"></div>
-<div class="query" id="air-q" lang="en"></div>
+<div class="head"><span class="mini">01　点一个章节，换个问题</span><button id="gift-next">下一节 →</button></div>
+<div id="gift-chapters" class="chapters" role="group" aria-label="选择主问题或五个 H2"></div>
+<div class="question"><div id="gift-title" class="ask"></div><p lang="en" id="gift-query"></p></div>
 </section>
 <section>
-<span class="mini">02　模型按相似度找出前三条</span>
-<small>点一条，看看它究竟比较了什么。左边是余弦相似度。</small>
-<div id="air-matches"></div>
-<div class="hint" id="air-check" aria-live="polite"></div>
-<details><summary>看其余四条和分数</summary><ol start="4" id="air-rest"></ol></details>
+<div class="head"><span class="mini">02　哪份资料先读？</span><small>蓝色是这一列的第一名</small></div>
+<div class="scorehead"><span>固定三份资料</span><b>主 Query</b><b id="gift-active"></b></div>
+<div id="gift-rows"></div>
+<div class="takeaway" role="status" id="gift-result"></div>
+<div class="evidence" id="gift-source"><b id="gift-doc-title"></b><p lang="en" id="gift-doc"></p><small id="gift-translation"></small></div>
+<small>点任意一行读原文。左列始终是整篇文章，右列跟着你点的章节变。短竖线代表 0，负数表示这次匹配很弱。</small>
+<details><summary>一次看完五个 H2 的参考顺序</summary>
+<table><thead><tr><th>写到哪里</th><th>先读</th><th>再读</th><th>最后读</th></tr></thead><tbody id="gift-matrix"></tbody></table></details>
+<details><summary>可选 · 换一组模型示例分数</summary>
+<div id="gift-models" class="models" role="group" aria-label="切换已保存的教学示例"><button>MiniLM</button><button>BGE-base</button></div>
+<p>两组示例的具体分数不同，六个问题的资料顺序碰巧相同。只在同一个模型、同一个问题下比较三份资料。0.69 不代表资料有 69% 可信。</p></details>
 </section>
 <section>
-<span class="mini">03　编辑拿到的候选题</span>
-<p class="query" id="air-title" lang="en"></p>
-<p id="air-scope"></p>
-<div class="decision"><b>还要查什么？</b><p id="air-need"></p></div>
-<div class="more"><small>目前只有问题，没有票价结论。</small><button id="air-next" class="main">换个问题 →</button></div>
-</section></div>
-<p class="note">问题和报告摘句是教学虚构的。相似度由 all-MiniLM-L6-v2 对英文原句实测，按钮切换保存的结果。候选题和判断由编辑预先写好，未采集真实票价或搜索量。</p>
-<p><b>第一名也会答偏。</b> 在本次示例里，问“周五买票”时，排第一的是周五出发的材料。两道英文问题本身的相似度也高达 0.9185。向量替你缩小阅读范围，最后还得看读者究竟能改变什么。</p>
-<h2>“提前 30 天”这个条件从哪儿来？</h2>
-<p>假设有人留言：“还有一个月就出发了，现在要不要等到周五再买？”这时“一个月”是他的实际处境，删掉它可能就答偏了。如果你只是在两篇文章里分别看到了“周五”和“30 天”，还没有理由认定读者会把它们放在一起问。</p>
-<div class="call"><b>我们做选题时，先留三条记录</b><ol><li><b>谁在问？</b> 留下查询、客服对话或评论原话，圈出他要做的决定。</li><li><b>已经讲了什么？</b> 用向量找相近观点，再核对原文里的动作、时间、对象。</li><li><b>还缺什么？</b> 本例缺少在相同条件下比较下单日的结果。写进待查清单，先别写成“周五买最省”。</li></ol></div>
-<p>想试试什么情况下可以把题目交给作者？去 <a href="../#yg-vector" target="_top">YG 第四步，模拟一次选题审核</a>。</p>
-<h2>回到手表那句话，看看数字怎么来</h2>
-<p>刚才计算机票问题和七条材料，用的就是下面这套方法。换回第三节那句已经通过审核的英文，方便你从头跟到尾。</p>
+<span class="mini">03　拿到资料，怎么写？</span>
+<p id="gift-advice"></p>
+<div class="chapterNote"><b>还不能直接写什么？</b><p id="gift-missing"></p></div>
+</section>
+
+</div>
+<p class="note">三段英文都是为教学编写的例子。页面展示预先保存的相似度，切换时不会调用模型。章节建议由编辑编写，示例段落不能当作真实研究或商家承诺。</p>
+
+<h2>这和第四节的向量化有什么关系？</h2>
+<p>只有三段话，你一眼就能挑出来。换成几千段，程序怎么帮你找？先把每段英文换成一串数字，连同原文和出处一起保存。写到哪个小标题，就把那一节的问题也换成一串数字，和库里的每一段比一遍。</p>
+<div class="path"><div><b>建观点库</b><small>每段算一次，存起来</small></div><div><b>定大纲</b><small>主问题找核心资料</small></div><div><b>写每个 H2</b><small>用子问题重新找</small></div></div>
+<p>比如③的原文没变，存下来的那串数字也没变。换成“怎么让她感到被理解”后，拿来和它比较的问题变了，所以它的名次变了。<b>这就是为什么我们要保留整座观点库。</b></p>
+<h2>把两份资料放在一起，具体怎么写？</h2>
+<p>只看②，你可以推荐一本旅行相册。再读③，你就会追问一句，她在那次旅行里，反复提过哪个小细节？</p>
+<div class="call"><b>示例写法</b><p>如果她总提起旅行时那家小咖啡馆，可以把那天的照片放在相册第一页，旁边写上她当时说过的一句话。</p></div>
+<p>②提供礼物，③提供挑选的理由。咖啡馆是为了说明写法虚构的场景。至于相册售价、制作时间和能否按时收到，要再查商品页和配送说明。</p>
+<h2>这一步有现成模型吗？</h2>
+<p><b>有。英文观点库可以直接用训练好的句向量模型。</b> 做第一版时，建议先用 <a href="https://huggingface.co/BAAI/bge-base-en-v1.5" target="_blank" rel="noopener noreferrer">BGE-base-en-v1.5</a> 做“短问题找英文段落”，再用 <a href="https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2" target="_blank" rel="noopener noreferrer">MiniLM</a> 做轻量对照。</p>
+<div class="pairs"><div><b>写之前 · 找资料</b><br>BGE 或 MiniLM<small>我要写预算，先读哪段？</small></div><div><b>写之后 · 核对原意</b><br>DeBERTa-NLI<small>原文支持我写的这句话吗？</small></div></div>
+<details><summary>真正接到内容生产流程里，怎么选？</summary>
+<p>拿一批写过的英文文章，让编辑给每个 H2 圈出有用的段落。分别用两款模型检索，看各自的前三条里有多少次能找到编辑圈出的材料，再比较速度和成本。保留一批没参与选择的新文章做最后检查。</p>
+<p>MiniLM 给每段生成 384 个数，BGE-base 给每段生成 768 个。换模型要重新计算库里各段的向量。问题和段落要用同一款模型，不能混着比较。</p>
+<p>礼物示例按两款模型各自的用法计算。MiniLM 对有效位置求平均。BGE 按模型说明只给问题加检索提示，取首位标记的输出。两边各自统一向量长度，再算余弦相似度。三段资料太少，无法分出哪款更适合整个业务。</p>
+</details>
+<h2>回到手表的例子，看这一串数字怎么算</h2>
+<p>现在知道为什么要比了。下面换回第三节已经通过审核的那句英文，跟着 MiniLM 看它怎样变成 384 个数。</p>
 <div class="call" lang="en">65% of respondents <mark>said they had used</mark> a smartwatch.</div>
-<p>从这里开始，我们只追踪这句话的第一个数。</p>
 <div class="strip"><span>这句英文的前四个数</span><strong>−0.00121, 0.04171, 0.07685, 0.00238 …</strong></div>
-<p>这 384 个数按顺序排好，就是<b>句向量</b>。第一个数为什么是 −0.00121？</p>
-<h2>算向量时，要把支持分也交给模型吗？</h2>
-<div class="lab"><label for="choose">接着上一节，我们给模型看什么？</label><select id="choose"><option>通过审核的观点句</option><option>上一步的支持分 0.99735</option><option>被退回的“现在使用”</option></select><output id="hint" aria-live="polite">可以。把整句英文交给句子编码器，让它从头读一遍。</output></div>
+<p>这串有固定顺序的数字，就是<b>句向量</b>。我们追着第一个数走一遍。为什么它会是 −0.00121？</p>
+<h2>要把上一节的支持分交给模型吗？</h2>
+<div class="lab"><label for="choose">选一项，看看能不能接着用</label><select id="choose"><option>通过审核的观点句</option><option>上一步的支持分 0.99735</option><option>被退回的“现在使用”</option></select><output id="hint" aria-live="polite">可以。把整句英文交给句子编码器，让它从头读一遍。</output></div>
 <p>上一节，DeBERTa 读的是“原文＋草稿”，给这句的支持分约为 99.74%。这一节，我们取出通过的<b>英文原句</b>，单独交给另一个模型 all-MiniLM-L6-v2。这个模型学过如何把意思相近的句子放得更近。</p>
 <div class="path"><div><b>一句话</b><small>送进编码器</small></div><div><b>14 行 × 384 列</b><small>每个位置一行</small></div><div><b>1 行 × 384 列</b><small>整句话一行</small></div>
 <h2>先点 used，看模型怎么读这个词</h2>
@@ -168,7 +140,7 @@ details[open]>summary{margin-bottom:10px}
 <div class="math">三项相加 ≈ <b id="start"></b><br>整行调整后，第一个数 ≈ <b id="ready"></b></div>
 <details><summary>为什么相加后还要调整？</summary>
 <p>同一个词放在不同位置，读法可能不同。模型把词、位置、句段三行对应相加。这里只有一句英文，各位置都用同一组句段标记。</p>
-<p>程序会看这一整行的平均值和波动幅度，把每个数放到相同的尺度上，再用训练时学到的参数调整。这个步骤叫层归一化。只看第一列，算不出这一步。</p></details>
+<p>随后做层归一化（LayerNorm）。先求这一行 384 个数的平均值，每个数减去平均值，再除以这一行的标准差（计算时给方差加一个极小值），最后各自乘一个学到的系数，再加一个学到的偏移量。只看第一列，算不出这一步。</p></details>
 <p><b>② 再读上下文。</b> 你单看 used，可能会想到“二手的”。看见前面的 had 和后面的 a smartwatch，你就知道说的是曾用过手表。模型也会让各个位置交换信息。</p>
 <div class="series" id="layers"></div>
 <p>这款模型读了六层。每一层会参考其他位置，按训练好的参数重新计算这一行。到第六层，选中位置的第一个数变成了 <b id="end"></b>。它只是 14 行中的一行。</p>
@@ -179,7 +151,7 @@ details[open]>summary{margin-bottom:10px}
 <table><thead><tr><th>位置</th><th>权重</th><th>提供的数</th><th>乘积</th></tr></thead><tbody id="attRows"></tbody></table>
 <div class="math">14 个乘积相加 ≈ <b id="mix"></b></div>
 <p>权重怎么来？可以把它想成当前位置向其他位置提问。程序给每个位置算一个匹配分，再用上一节的 Softmax 把分数换成份额。14 个位置合计占 100%。</p>
-<p>这只是其中一组的一项结果。模型还要合并 12 组结果，结合原来的输入继续计算，才得到上面第 1 层的输出。</p></details>
+<p>这只是一个头的一项结果。还要合并 12 个头、做线性变换、加回输入、做层归一化，再经过前馈网络等运算，才得到上面第 1 层那一行。单个权重不能直接说明模型如何理解了整句话。</p></details>
 </div>
 <h2>14 行数字，怎样变成 1 行？</h2>
 <p>想象一张表格，每一行对应上面一个位置，每一列是一个维度。你把第一列从上到下求平均，再对每一列做同样的事。句子有长有短，列数始终是 384，因为这款模型每个位置就输出 384 个数。</p>
@@ -221,11 +193,11 @@ details[open]>summary{margin-bottom:10px}
 <small>三条横条共用 0 到 1 的刻度，本次三个结果均为正。余弦相似度的完整范围是 −1 到 1。这些数值不能当成支持概率。</small>
 </div>
 <p>“现在使用”得了 <b>0.9421</b>，比忠实改写的 <b>0.9325</b> 还高。两句都在谈那批人和智能手表，确实很像。可“曾经用过”无法告诉我们他们现在还用不用。</p>
-<div class="call"><b>回到买机票的选题。</b> 先用向量找相近的材料，再看报告讨论的是“下单日”还是“出发日”。写成草稿后，用 NLI 和人工复核检查有没有改掉原意。上一节的 0.85 是支持分门槛，不能直接用来筛相似度。</div>
-<details><summary>实测方法与复算说明</summary><p>机票示例的七条摘句由编辑编写。它们描述研究范围，不包含研究结论。两篇用同一组材料，分别演示按问题检索和按话题比较。机票部分预先保存实测相似度。手表部分可以下载逐行数字复算。</p>
+<div class="call"><b>回到礼物清单。</b> 写网购提醒，先用向量找配送和退货的资料。要确认改写有没有依据，仍要把原文和候选句交给 NLI 或编辑核对。上一节的 0.85 门槛不能直接搬到这里。</div>
+<details><summary>手表示例的实测方法与复算说明</summary>
 <p>调查为教学虚构。英文示例用 sentence-transformers/all-MiniLM-L6-v2 的 FP32 ONNX 模型实跑，版本 1110a243，ONNX Runtime 1.32.0，CPU 单句推理。按配套分词器处理，去掉末尾的填充位置，保留 [CLS] 和 [SEP]。取最后一层各位置的向量，逐列平均，再做 L2 归一化。</p>
 <p>本站也读取了编码器中间层，核对过导出前后的最终输出。页面用保存的数据计算均值、长度和相似度。切换按钮时无需重新运行模型。换模型或改写英文，数字可能变化。演示中的对照句和概念短语由编辑选取。</p></details>
-<div class="call"><a href="../#yg-vector" target="_top">接着看 YG 第四步 · 这条选题能交给作者了吗？</a></div>
+<div class="call"><a href="../#yg-vector" target="_top">接着看 YG 第四步 · 排名第一的资料够写这一节吗？</a></div>
 <a href="../#nli-anchoring" target="_top">← 上一步 · NLI 原意锚定</a>
 </main>
 <footer><b>资料与方法</b><a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener noreferrer">YG 专利 · 实施例 1 ↗</a>
@@ -233,45 +205,13 @@ details[open]>summary{margin-bottom:10px}
 <a href="https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/blob/main/modules.json" target="_blank" rel="noopener noreferrer">归一化配置 ↗</a>
 <a href="https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/blob/main/config.json" target="_blank" rel="noopener noreferrer">模型结构 ↗</a>
 <a href="https://aclanthology.org/D19-1410/" target="_blank" rel="noopener noreferrer">Sentence-BERT 论文 ↗</a>
-<a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener noreferrer">注意力计算 ↗</a></footer>
+<a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener noreferrer">注意力计算 ↗</a><a href="https://huggingface.co/BAAI/bge-base-en-v1.5" target="_blank" rel="noopener noreferrer">BGE 英文检索说明 ↗</a>
+</footer>
 <script>
 (()=>{const s=document.getElementById('choose'),notes=["可以。把整句英文交给句子编码器，让它从头读一遍。", "这个数只告诉我们上一关模型有多倾向于支持。单看它，连句子说的是手表还是汽车都不知道。", "模型能给这句算向量，但它已经被退回。下面只拿它做对照。"];s.oninput=()=>document.getElementById('hint').textContent=notes[s.selectedIndex]})();
 </script>
-<script>
-;(()=>{
-const d={"questions":["Is Friday the cheapest day to book flights?","Is Friday the cheapest day to fly?","If I book an international flight 30 days in advance, does it matter whether I buy the ticket on Friday?","Is Friday a good day to fly?"],"claims":["The study compared flight prices by the day travelers booked their tickets.","The report compared fares for Friday bookings with fares for Monday bookings.","The study grouped airfares by the day of departure.","The report compared the cost of flying on Friday with flying on Monday.","The study compared international fares booked 30 and 60 days before departure.","The report grouped ticket prices by how far in advance people booked.","The survey measured how long passengers waited at airport security on Fridays."],"sims":[[0.5622186,0.5989183,0.5532366,0.6370764,0.4492927,0.282322,0.3329506],[0.484522,0.5027795,0.5220789,0.6840748,0.3568164,0.1923634,0.3111878],[0.4357322,0.4402253,0.4148102,0.4176724,0.6389837,0.3287533,0.2795119],[0.3930996,0.4134079,0.4898338,0.6344642,0.2798083,0.126687,0.3879835]]};
-const $=id=>document.getElementById('air-'+id);
-const notes=['按下单日比较价格','周五下单和周一下单','按出发日比较价格','周五出发和周一出发','国际航班提前 30 天和 60 天买','按提前购买的天数分组','周五在机场安检排多久'];
-const desc=[
- ['我行程定了。今天周四，要等到明天再付款吗？','周五买票','行程已定','先找按下单日比较的资料。出发日在周五的票有多贵，回答不了今天该不该付款。','同一航线、相同舱位，尽量控制提前天数和季节，再看一周各天下单的价格。','Does waiting until Friday to book a flight save money?'],
- ['我今天就买。出发日期选周五，还是换一天？','今天买票','周五出发','找按起飞日比较的资料。下单日是哪天，和旅客哪天去机场是两件事。','固定航线、舱位和提前天数，比较一周不同出发日的价格。','Does flying on Friday cost less than flying on other days?'],
- ['我要订国际机票，离出发大约还有 30 天。还要特意挑周五下单吗？','周五买票','约 30 天后出发','这里要同时满足三个条件。先看国际航班和提前天数，再核对材料有没有单独比较周五下单。','只看国际航班，选出离起飞约 30 天的记录，再按下单日分组。还要留意出发日对价格的影响。','Does booking on Friday matter about 30 days before an international flight?']
-];
-let active=0;
-function choose(k){
- active=k;
- document.querySelectorAll('#air-modes button').forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
- const [text,buy,fly,why,need,title]=desc[k];
- $('q').textContent=d.questions[k];$('text').textContent=text;
- $('dates').innerHTML='<div class="'+(k!==1?'focus':'')+'"><small>按下付款键</small><b>'+buy+'</b></div>→<div class="'+(k===1?'focus':'')+'"><small>去机场</small><b>'+fly+'</b></div>';
- const ids=d.sims[k].map((v,i)=>i).sort((a,b)=>d.sims[k][b]-d.sims[k][a]);
- $('matches').innerHTML=ids.slice(0,3).map((i,n)=>'<button class="row" data-source="'+i+'"><span><small>第 '+(n+1)+' 条</small><strong>'+d.sims[k][i].toFixed(4)+'</strong><span class="scale"><i style="width:'+(100*d.sims[k][i])+'%"></i></span></span><span lang="en">'+d.claims[i]+'</span></button>').join('');
- $('rest').innerHTML=ids.slice(3).map(i=>'<li>'+d.sims[k][i].toFixed(4)+' · '+notes[i]+'<br><span lang="en">'+d.claims[i]+'</span></li>').join('');
- $('scope').textContent=why;$('need').textContent=need;$('title').textContent=title;
- function pick(i){
-  $('matches').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.source===i));
-  const reason=k===0?(i===1?'方向对了。这份报告比较的是下单日。但仅比较周一和周五，无法确定一周哪天最便宜。':i===0?'值得打开原报告。它按下单日比较，下一步得确认有没有周五的数据和实际结果。':'排第一却选错了。flying on Friday 是周五出发，用户要问的是周五付款。'):k===1?(i===3?'方向对了。它比较的是出发日。要判断一周哪天最便宜，还缺另外五天的价格。':i===2?'值得追溯。它按出发日分组，但这句还没说哪一天更便宜。':'看清 bookings。这里比较的是哪天下单，不能直接回答哪天出发。'):(i===4?'只答到一半。它比较提前 30 天和 60 天，没说提前 30 天的人哪天买更省。':'它谈到下单日，但没说明是否单独看过提前 30 天订国际航班的人。');
-  $('check').innerHTML='<b>'+notes[i]+'</b><p>'+reason+'</p>';
- }
- $('matches').querySelectorAll('button').forEach(b=>b.onclick=()=>pick(+b.dataset.source));
- pick(ids[0]);
-}
-document.querySelectorAll('#air-modes button').forEach((b,i)=>b.onclick=()=>choose(i));
-$('next').onclick=()=>choose((active+1)%3);
-choose(0);
-})();
-</script>
 <script src="../assets/embedding.js"></script>
+<script src="../assets/gift-lesson.js"></script>
 </body>
 </html>
 {% endraw %}

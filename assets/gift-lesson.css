@@ -1,0 +1,41 @@
+.gift{margin:18px 0;border:1px solid #2455ff44;line-height:1.55;font-size:15px;font-variant-numeric:tabular-nums}
+.gift section{padding:clamp(12px,2.5vw,20px);border-top:1px solid #2455ff28}
+.gift section:first-child{border:0;background:#2455ff05}
+.gift p{margin:7px 0}
+.gift .mini{display:block;color:var(--blue);font-size:13px;font-weight:650}
+.gift .head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.gift .models{display:flex;gap:3px}
+.gift .models button,.gift .head button{padding:6px 10px;font-size:13px}
+.gift .chapters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:13px 0}
+.gift .chapters button{text-align:left;padding:9px;line-height:1.45;font-size:14px}
+.gift .chapters span{display:block;font-weight:600;font-size:12px;margin-bottom:3px;color:var(--blue)}
+.gift .chapters [aria-pressed=true] span{color:white}
+.gift .ask{font-weight:650;font-size:17px}
+.gift .question{background:white;border-left:3px solid var(--blue);padding:7px 12px}
+.gift .scorehead,.gift .scoreline{display:grid;grid-template-columns:minmax(0,1.35fr) repeat(2,minmax(0,1fr));align-items:center;gap:12px}
+.gift .scorehead{margin:12px 0 4px;font-size:13px}
+.gift .scoreline{text-align:left;padding:10px 0;border:0;border-top:1px solid #1112;width:100%;font-size:14px}
+.gift .scoreline:hover,.gift .scoreline[aria-expanded=true]{background:#2455ff07}
+.gift .scoreline small{display:block;font-size:12px}
+.gift .winner{color:var(--blue);font-weight:700}
+.gift .meters{display:block;position:relative;height:6px;margin:5px 0;background:#2455ff10}
+.gift .meters i{display:block;height:100%;position:absolute;background:#1118;transition:width .25s}
+.gift .meters:after{content:"";position:absolute;height:10px;width:1px;top:-2px;left:5%;background:#1115}
+.gift .winner i{background:var(--blue)}
+.gift .winner small{color:var(--blue)}
+.gift .takeaway{padding:10px 14px;background:#111;color:white;font-size:14px}
+.gift .evidence{margin:10px 0;background:#2455ff06;padding:12px}
+.gift .evidence p[lang=en]{font-size:15px}
+.gift .chapterNote{border-left:3px solid var(--blue);padding-left:12px;margin-top:12px}
+.gift summary{font-size:14px}
+.gift details{padding:9px 0 0;margin:10px 0 0}
+.gift .check{border:1px solid #1112;padding:10px;margin:8px 0;align-items:start}
+.gift .check input{margin-top:4px}
+.gift .check small{display:block}
+.gift .check:has(input:checked){border-color:var(--blue)}
+.gift .status{font-weight:650;color:var(--blue);margin-top:12px}
+.gift td,.gift th{padding:8px 3px;font-size:13px}
+.gift tr.chosen{background:#2455ff09}
+.gift [hidden]{display:none!important}
+@media(max-width:520px){.gift .chapters{grid-template-columns:repeat(2,minmax(0,1fr))}.gift .chapters button{font-size:13px;padding:7px}.gift .scoreline,.gift .scorehead{gap:6px;font-size:12px}.gift .scoreline small{font-size:11px}.gift .ask{font-size:15px}.gift .question{padding:6px 9px}.gift td,.gift th{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.gift .meters i{transition:none}}
