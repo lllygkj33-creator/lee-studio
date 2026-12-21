@@ -14,6 +14,10 @@ layout: none
     * { box-sizing: border-box }
     body { margin: 0 auto; max-width: 760px; color: #111; background: #fff; font: 16px/1.8 system-ui,sans-serif }
     h2 { font-size: 22px; margin: 0 0 12px }
+    .takeaway { border-left: 3px solid #2455ff; padding-left: 14px }
+    .example { border: 1px solid #2455ff40; padding: 16px; margin: 16px 0 }
+    .example p { margin: 8px 0 0 }
+    .example b { color: #2455ff }
     p { margin: 0 0 20px }
     section { margin: 0 0 36px }
     label { display: flex; align-items: center; justify-content: space-between; gap: 12px }
@@ -24,16 +28,22 @@ layout: none
   </style>
 </head>
 <body>
+  <!-- Lee Studio 后续章节沿用这种讲法。先问读者工作中会碰到的问题，
+       用同一组材料演示，允许读者动手改一个条件，说明答案为什么变。
+       术语和公式放在例子后，标清演示假设与来源。 -->
   <section>
+    <p>品牌官网说电池能用 12 小时，三家媒体都转发了这句宣传语。你手里现在有四份独立的测试结果吗？</p>
+    <p class="takeaway">沿着链接翻回去，四篇文章都指向同一份报告。你能确认四个页面都写了这句话，手里却只有一份测试记录。</p>
     <h2>计算覆盖率</h2>
-    <p>假设本次检查了 20 条主张。调整下方数值，查看有多少主张得到至少两个独立来源的支持。</p>
-    <label>符合条件的主张数量 <input type="number" id="count" min="0" max="20" value="12"></label>
+    <p>假设一篇测评里有 20 句话要查，已有 12 句各找到了至少两份独立材料。现在另一家实验室在相同条件下也测出了 12 小时。电池这一条也够了，把 12 改成 13 试试。</p>
+    <label>有两份或更多独立材料支持的句子数 <input type="number" id="count" min="0" max="20" value="12"></label>
     <output for="count" id="rate"></output>
     <div class="meter" aria-hidden="true"><div id="fill"></div></div>
+    <div class="example" aria-live="polite"><b id="work"></b><p id="why"></p></div>
   </section>
   <section>
     <h2>如何解读</h2>
-    <p>覆盖率等于符合条件的主张数除以检查总数。若多篇报道都转述同一份报告，这里只算一个独立来源。</p>
+    <p>这里把能找到至少两份独立材料支持的句子数，除以要查的总句数，叫作“多源证据覆盖率”。两份是本例选的标准。接下来还要看每份测试用了什么条件，能不能支持你准备写的那句话。</p>
   </section>
   <script>
     const input = document.querySelector('#count');
@@ -42,6 +52,8 @@ layout: none
       const percent = input.valueAsNumber / 20 * 100;
       document.querySelector('#rate').textContent = valid ? Math.round(percent) + '%' : '请输入 0 到 20 的整数';
       document.querySelector('#fill').style.width = valid ? percent + '%' : '0%';
+      document.querySelector('#work').textContent = valid ? input.valueAsNumber+' ÷ 20 = '+percent+'%' : '';
+      document.querySelector('#why').textContent = valid ? '还有 '+(20-input.valueAsNumber)+' 句没达到这条标准。每多核实一句，覆盖率就提高 5 个百分点。' : '总共只有 20 句可查。';
     }
     input.addEventListener('input', update);
     update();

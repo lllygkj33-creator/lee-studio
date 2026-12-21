@@ -42,90 +42,161 @@ details{margin:18px 0;border:1px solid var(--line);padding:12px 15px}
 summary{cursor:pointer;color:var(--blue);font-weight:600}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:14px;line-height:1.8}
 @media(max-width:575px){.trace{grid-template-columns:1fr;gap:9px}.choices{gap:5px}button{padding:7px 9px}.trace>div{padding:10px}.choices label{padding:4px 5px 4px 0}}
+[hidden]{display:none!important}
+.path{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center;margin:20px 0;text-align:center;font-size:14px}
+.path div{padding:10px 3px;border-block:1px solid var(--line)}
+.path b{color:var(--blue);display:block;font-size:13px}
+.path div:last-child{background:var(--blue);color:white}
+.path div:last-child b{color:white}
+.source-lines{font-size:16px;background:var(--blue);color:white;padding:12px 16px}
+.source-lines span{display:block;padding:3px 0}
+.source-lines em,.focus-word{font-style:normal;background:#2455ff10;border-bottom:2px solid var(--blue);color:var(--blue)}
+.source-lines em{color:#fff;background:transparent;border-color:white}
+#audit .trace{margin:12px 0;gap:10px}
+#audit .trace>div{padding:12px;border-top:2px solid #111}
+#audit .trace>div+div{border-color:var(--blue)}
+#audit .trace p{margin:6px 0 0}
+#picks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:10px 0}
+#picks button{font-weight:600;padding:7px 2px;font-variant-numeric:tabular-nums}
+#picks button span{font-size:12px;font-weight:400;display:block}
+#audit-result{border-left:3px solid var(--blue);background:white;padding:10px 14px;margin:12px 0}
+#audit-result p{margin:4px 0}
+#audit-result b,#audit-total b{color:var(--blue)}
+#audit-total ol{margin:6px 0}
+#audit-total{border-top:1px solid #2455ff42;margin-top:14px;padding-top:12px}
+#truth .label{display:block;margin-bottom:4px}
+#truth p{margin:6px 0 12px}
+#truth .review{margin-top:12px}
+#test .choices button{padding-inline:4px}
+@media(max-width:440px){.path{gap:4px;font-size:13px}.source-lines{font-size:15px}#test .choices button{font-size:13px}}
 </style>
 </head>
 <body>
 <header><a href="../#consensus">← Lee Studio · 共识语义场</a><h1>观点提取与原子化：如何将一篇文章拆成独立的、可验证的观点？</h1></header>
 <main>
 <span class="kicker">共识语义场　/　01　　KTC · 电子表格与曲面屏</span>
-<p class="lead">“我总要左右滚动，才能对照 Excel 的 B 列和 AF 列，所以我该换一台曲面屏。”如果你是编辑，会给这句话打一个勾，还是一个叉？</p>
-<p>先把它从“所以”处断开。录下屏幕，就能看见用户有没有左右滚动。至于要不要买曲面屏，即使把录像看上一百遍，你也看不出换成同样宽的平面屏会怎样。</p>
-<p>这句话是根据 <a href="https://us.ktcplay.com/blogs/buying-guides/curved-monitor-spreadsheet-work" target="_blank" rel="noopener noreferrer">KTC 的选购指南</a>编写的练习。原文把 B 列与 AF 列当作假设场景，特意留下了选择屏幕形状的余地。假如把练习里的购买建议录进观点库，后面的系统就可能把一个编辑加上的推论当成 KTC 的结论。</p>
-<div class="call"><b>判断要不要再拆，问两个问题。</b><br>前半句成立时，后半句有没有可能不成立？如果有，就分开核查。拆开后，读者还能不能说清在什么条件下、谁对什么作了什么判断？如果不能，就把缺失的条件补回去。</div>
+<p class="lead">假如你让 AI 从一篇文章里提取观点，它交回来 5 条。你会把这 5 条全存起来吗？</p>
+<p>先别急。作者写的是“我没找到证据证明曲面屏更好用”，AI 却可能写成“曲面屏和平面屏一样好用”。听起来差不多，仔细一想，作者什么时候说过两者一样好用？</p>
+<p>这就是我们要做第三步的原因。<b>把 AI 写的每一句放回原文旁边，看看它有没有把作者的意思改了。</b></p>
+<div class="path" aria-label="本节三个步骤"><div><b>01</b>留下正文</div><span>→</span><div><b>02</b>拆成一句句</div><span>→</span><div><b>03</b>对照原文</div></div>
 
-<h2>一、哪些条件不能拆开？</h2>
-<p>一条原子观点只承担一个可以单独核查的判断。它可以很长，尤其当结论只在特定条件下成立时。看 KTC 正文里这句比较。</p>
+<h2>一、先把要读的内容找出来</h2>
+<p>假设你要写一篇文章，回答“做 Excel 表格，买曲面屏好不好？”你找来了厂商的指南、专业测评和竞争对手的文章。</p>
+<p>打开其中一页，订阅弹窗、优惠券、导航菜单都可以先拿掉。正文里的小标题、表格单位、脚注和问答要留下。比如一个回答只有“不一定”，删了上面的问题，谁还知道作者在回答什么？</p>
+<p>现在假设清理完网页，你读到了下面这段话。</p>
+<div class="source-lines">
+<span>同样的尺寸和分辨率下，曲面屏和平面屏能显示相同的单元格。</span>
+<span>宽屏可以提供更多横向空间。</span>
+<span>我们还没找到可靠证据，能证明用曲面屏做表格会让人干活更快。</span>
+</div>
+<p class="note">这段练习根据 <a href="https://us.ktcplay.com/blogs/buying-guides/curved-monitor-spreadsheet-work" target="_blank" rel="noopener noreferrer">KTC 的选购指南</a>改编。为了方便对照，这里把几处意思放在一起，用“干活更快”举例。后面的 5 条也是专门编写的练习。</p>
+
+<h2>二、让 AI 一次只说一件事</h2>
+<p>比如 AI 写了一句“宽屏能让你看到更多列，还能让你更快做完表格”。这句话里藏了两个问题。</p>
+<div class="trace">
+<div><span class="label">能看到更多列吗？</span><p>打开同一张表，数一数屏幕上能完整显示几列。</p></div>
+<div><span class="label">做完表格更快吗？</span><p>让人做同一项核对任务，记下花了多久、错了几处。</p></div>
+</div>
+<p>你完全可能多看见了 5 列，干活却一分钟也没快。所以这两件事要分开记。<b>把一句话拆到每一条都能单独拿去查，这就叫“原子化”。</b></p>
+<p>接着，假设 AI 根据上面那段材料交来了 5 条。我们还没检查过它们，先叫它们<b>候选句</b>。说白了，就是 5 条等你过目的草稿。</p>
+
+<h2>三、AI 说的这句话，原文真的说过吗？</h2>
+<p>“让候选句回到原文”听起来挺绕。其实你把两句话摆在一起，问自己一句就行。</p>
+<div class="call"><b>只看原文，能得出 AI 写的这个结论吗？</b></div>
+<div class="lab" id="audit">
+<div class="actions"><b>你来当编辑</b><small id="audit-progress">已核对 0 / 5 条</small></div>
+<div id="picks" role="group" aria-label="选择一条 AI 草稿">
+<button data-pick="0">01<span>待核对</span></button>
+<button data-pick="1">02<span>待核对</span></button>
+<button data-pick="2">03<span>待核对</span></button>
+<button data-pick="3">04<span>待核对</span></button>
+<button data-pick="4">05<span>待核对</span></button>
+</div>
+<div class="trace" aria-live="polite">
+<div><span class="label">原文怎么说</span><p id="original"></p></div>
+<div><span class="label">AI 怎么写</span><p id="draft"></p></div>
+</div>
+<div class="choices" id="judge"><button class="primary" data-vote="keep">保留这句</button><button data-vote="reject">这句先不收</button></div>
+<div role="status" id="audit-result" hidden></div>
+<div class="actions"><button id="reveal">直接看答案</button><button class="primary" id="more" hidden>核对下一条 →</button><button id="restart" hidden>重新试一次</button></div>
+<div id="audit-total" hidden></div>
+</div>
+<p>5 条里能原样留下的是第 1 条和第 2 条。剩下 3 条，问题各不相同。</p>
+<ul>
+<li><b>第 3 条，AI 替作者下了结论。</b>作者还在说“没找到证据”，AI 已经说“能提高效率”了。</li>
+<li><b>第 4 条，AI 把“不知道”改成了“一样”。</b>我没给两个人计过时，当然说不出谁跑得快。你能据此判他们跑了个平手吗？</li>
+<li><b>第 5 条，AI 漏掉了条件。</b>作者只比较了同尺寸、同分辨率的两块屏幕，AI 一转述，变成了随便哪两块屏幕都一样。</li>
+</ul>
+<p>还有一句值得补回来。原文最后说的是“作者没找到可靠证据证明曲面屏能让人做表格更快”。5 条草稿里，没有一条把这层意思说准。<b>先留下两条，再补写这一条，原文的三层意思才算齐了。</b></p>
 <div class="lab" id="bounds">
-<b>练习 01　删掉一个条件，判断还成立吗？</b>
+<b>试试看　把“分辨率相同”取消勾选</b>
 <small lang="en">A curved and a flat screen with the same size and resolution show the same cells.</small>
-<p>勾选要在中文观点里保留的条件。</p>
+<p>KTC 原文把两个条件放在一起。你想保留哪几个？</p>
 <div class="choices">
 <label><input type="checkbox" id="size" checked>尺寸相同</label>
 <label><input type="checkbox" id="resolution" checked>分辨率相同</label>
 </div>
 <output aria-live="polite" for="size resolution"></output>
 </div>
-<p>这里的“同尺寸”和“同分辨率”共同限定一次比较。拆成“曲面屏和平面屏尺寸相同”“两者分辨率相同”会产生两条原文没有说过的产品规格。<b>比较条件要跟着结论走。</b></p>
-<p>再往前一步，怎样实测这条观点？可以打开同一份表格，固定窗口大小、系统缩放、工作表缩放、列宽及起始位置，分别记录两块屏幕最后一列完整可见的列号。只数列就只能检验横向范围，要验证可见单元格集合，还得记录行范围。这里补充的是实验设计，不能反过来写成 KTC 已经做过的测试。</p>
 
-<h2>二、从一段正文拆出四条观点</h2>
-<p>回到 B 列和 AF 列。KTC 在 <i>Typical and wide worksheet layouts</i> 一节里，先描述一个工作场景，再给出两种可能的解决办法。读到“都可以”时，试着给两种办法分别找证据。</p>
+<p>现在你知道为什么不能见到逗号就拆了。“尺寸相同”和“分辨率相同”得跟着后面的结论一起走。少了任何一个，读者都会以为作者比较过更多情况。</p>
+
+<h2>四、作者说过，就一定是真的吗？</h2>
+<p>假设某个品牌在官网写了一句“我们的显示器能让办公效率提高 50%”。AI 把它记成“该品牌声称，使用这款显示器能让办公效率提高 50%”。</p>
+<div class="lab" id="truth">
+<b>同一句话，换个问题试试</b>
+<div class="choices" role="group" aria-label="选择要检查的问题">
+<button data-check="0" aria-pressed="true">品牌说过吗？</button>
+<button data-check="1" aria-pressed="false">效率真提高了 50% 吗？</button>
+</div>
+<div class="review" aria-live="polite"><b id="truth-answer"></b><p id="truth-why"></p></div>
+<small>虚构的广告示例，与 KTC 无关。</small>
+</div>
+<p>所以你看到“通过”两个字，先看它通过的是哪一关。核对原文这一关，只能确认 <b>AI 把话转述对了</b>。真要把 50% 当作购买理由，还得找测试记录，看看谁测的、跟什么比、怎么算出来的。</p>
+<details><summary>想知道 YG 专利里怎么做这一步？</summary>
+<p><a href="https://patents.google.com/patent/CN121764975B/zh#claims" target="_blank" rel="noopener noreferrer">翼果专利的权利要求 2</a> 和实施例 1 的 S1 把工作分成三步。</p>
+<ol><li><b>请 AI 拆句。</b>让模型逐段找出作者做了哪些判断。</li>
+<li><b>检查这句话单独读得懂吗。</b>比如“它也可以”，谁可以？可以做什么？专利用依存句法检查句子有没有缺少关键成分。</li>
+<li><b>检查作者有没有这么说。</b>把原文和草稿一起交给模型，判断只凭原文能不能推出草稿。这一步用到自然语言推理，英文缩写是 NLI。</li></ol>
+<p>说明书举过一个筛选分数 0.85。它用来决定哪些转述可以留下。就算超过这个分数，也不能说广告里的“效率提高 50%”有 85% 的概率是真的。</p>
+<p>想看研究者如何拿可靠资料逐条查证，可以读 <a href="https://aclanthology.org/2023.emnlp-main.741/" target="_blank" rel="noopener noreferrer">FActScore 论文</a>。本页练习的答案和解释由人工编写，没有运行模型。</p>
+</details>
+
+<h2>五、换成一篇真文章，怎么动手？</h2>
+<p>现在回到 KTC 那篇文章。假设 B 列是产品名，AF 列是销量。你往右一拉，销量看见了，产品名却跑到屏幕外面去了。来回拉了十几次，你心想，该换曲面屏了吧？</p>
+<p>先看看作者到底说了什么。点下面的编号，带蓝色下划线的字就是这条观点的出处。</p>
 <div class="lab" id="split">
-<b>练习 02　点选观点，回看它来自哪一段</b>
+<b>动手拆一段　点一下 A2，再点 A3</b>
 <div class="choices" role="group" aria-label="追踪四条观点">
 <button data-index="0" aria-pressed="true">A1 空间需求</button>
 <button data-index="1" aria-pressed="false">A2 平面屏</button>
 <button data-index="2" aria-pressed="false">A3 曲面屏</button>
-<button data-index="3" aria-pressed="false">A4 选择边界</button>
+<button data-index="3" aria-pressed="false">A4 能选哪种屏？</button>
 </div>
 <div class="trace" aria-live="polite">
-<div><span class="label">材料　/　段落节选 · 中文转述</span>
+<div><span class="label">KTC 说了什么 · 中文转述</span>
 <p><span data-fragment="0">假如你反复向右滚动来对照 B 列和 AF 列，说明需要更多横向空间。</span><span data-fragment="1">宽幅平面屏</span>或<span data-fragment="2">宽幅曲面屏</span><span data-fragment="1 2">都可能提供这样的空间。</span><span data-fragment="3">仅凭工作表布局，还无法决定屏幕形状。</span></p></div>
-<div><span class="label" id="type">A1　/　条件判断</span><p id="claim">在 KTC 的假设中，为对照 B 列和 AF 列反复向右滚动，提示用户需要更多横向显示空间。</p></div>
+<div><span class="label" id="type">A1　/　条件判断</span><p id="claim">KTC 举例说，如果你为了核对 B 列和 AF 列总得向右滚动，那你可能需要更宽的显示区域。</p></div>
 </div>
-<div class="review" aria-live="polite"><b>怎样核查　</b><span id="verify"></span></div>
+<div class="review" aria-live="polite"><b>可以怎么查　</b><span id="verify"></span></div>
 </div>
-<p>A2 与 A3 共用一个谓语，拆开后都要补回“可能提供更多横向显示空间”。一台平面屏的测试结果只能直接说明这台平面屏的表现。要核查曲面屏，还得单独看曲面屏的记录。</p>
-<p>A1 与 A4 之间还有一个容易漏掉的区别。前者提出一种需求，后者限制我们能从需求推出什么。如果删掉 A4，下一位作者很容易把“需要更多横向空间”写成“需要曲面屏”。</p>
 
-<h2>三、让每条候选句回到原文</h2>
-<p><a href="https://patents.google.com/patent/CN121764975B/zh#claims" target="_blank" rel="noopener noreferrer">翼果专利 CN121764975B 的权利要求 2</a> 和说明书实施例 1 的 S1 给出三道检查。下面把它们换成编辑可以直接做的动作。</p>
-<table>
-<thead><tr><th>环节</th><th>拿 KTC 这段话怎么做</th></tr></thead>
-<tbody>
-<tr><td>生成候选句</td><td>模型逐段提取判断。给并列对象分别写句子，保留“假如”“可能”“仅凭”等限定。问题、标题和例子保留为上下文。</td></tr>
-<tr><td>检查结构</td><td>专利用依存句法检查句子是否完整。人工复核时，把“它也可以”单独拿出来读。补成“宽幅曲面屏也可能提供更多横向显示空间”，才知道谁能做什么。</td></tr>
-<tr><td>核对原意</td><td>以原段落为前提，以拆出的句子为假设，检查前提能否推出假设。这是自然语言推理（NLI）里的蕴含判断。把两者位置倒过来，过强的改写就可能漏过检查。</td></tr>
-</tbody>
-</table>
-<p>比如“这两台屏幕都能显示到 AF 列”可以推出“其中至少一台能显示到 AF 列”。反过来，知道至少一台能显示到 AF 列，仍然不知道另一台的表现。两句话用词很接近，结论却有强弱之分。</p>
+<p>你看，A2 和 A3 只换了一个词。试过平面屏，能替曲面屏打包票吗？不能。所以这两句要分开。再点 A4，作者还专门提醒你，只知道表格有多宽，选不出该买哪种屏。</p>
 <div class="lab" id="test">
-<b>练习 03　只依据材料判断</b>
+<b>再练 4 题　看看 AI 有没有把话说过头</b>
 <small id="progress"></small>
 <p id="premise"></p>
 <blockquote id="hypothesis"></blockquote>
 <div class="choices" role="group" aria-label="材料与候选句之间的关系">
-<button data-answer="0">能推出</button><button data-answer="1">相矛盾</button><button data-answer="2">证据不足</button>
+<button data-answer="0">原文支持</button><button data-answer="1">意思相反</button><button data-answer="2">看不出来</button>
 </div>
 <output aria-live="polite" id="feedback"></output>
 <div class="actions"><small id="score"></small><button class="primary" id="next" type="button">下一题 →</button></div>
 </div>
-<p class="note">练习采用人工编写的判断和解释。专利实施例用模型的蕴含分数筛选候选句，并举了 0.85 作为阈值示例。这里没有运行模型，也没有把这个数字当成事实成立的概率。</p>
-<p>原文能推出某个判断，只说明提取时保住了作者的意思。要判断现实中是否成立，还需要外部材料或实测。<a href="https://aclanthology.org/2023.emnlp-main.741/" target="_blank" rel="noopener noreferrer">Min 等人的 FActScore</a> 就将长文本拆成原子事实，再逐条核对可靠知识来源。这里把它作为补充阅读，帮助区分“忠于原文”和“有外部支持”。</p>
 
-<h2>四、把整篇文章整理成观点表</h2>
-<p>从标题到页尾，给每个正文段落、表格和问答编号。逐段提取后再回头检查空白行，标明哪些只是导航、哪些是例子、哪些仍需要人来判断。表格里的数字要连着行名、列名和单位读，FAQ 里的简短回答要带上问题。</p>
-<p>例如 KTC 在回答“曲面屏会显示更多列吗”时，开头只有 <i>Not by itself.</i> 补全之后才能得到一条可核查的判断，“仅凭屏幕有曲率，无法判断能否多显示几列”。</p>
-<p>下面从这篇文章选四处材料走一遍。P 是这次练习的位置编号。表中只列本次选取的判断，未统计全文的所有观点。</p>
-<table>
-<thead><tr><th>原文位置</th><th>提取和合并结果</th></tr></thead>
-<tbody>
-<tr><td>P1 · 开头</td><td>C1、C2。作者说没找到可靠证据证明曲面屏在常规或宽表格任务中占优，也没找到可靠证据证明它处于劣势。两个方向分开记，并保留“作者没找到”。</td></tr>
-<tr><td>P2 · 首节正文</td><td>B1。保留尺寸与分辨率两个条件，记录可见单元格的比较。</td></tr>
-<tr><td>P3 · 宽表格场景</td><td>A1 至 A4。分别记录需求、两种可能的方案，以及从布局推断屏幕形状的限制。</td></tr>
-<tr><td>P4 · FAQ 首问</td><td>其中一句再次说明同尺寸、同分辨率下的可见单元格。把 P4 追加到 B1 的出处，保留两个位置，仍计一个来源。</td></tr>
-</tbody>
-</table>
+<p>整篇文章就照这样一段一段过。最后记得回头看一遍，<b>有没有漏掉一句？有没有把同一句算了两遍？</b></p>
+<p>KTC 在正文和 FAQ 里各说了一次“同尺寸、同分辨率下，两种屏幕显示相同的单元格”。做表时，把两处位置都记在 B1 下面。这叫一篇文章说了两次，不能算成两家都这么说。</p>
+<p>下面从原文选四处来做示范。P1 是开头，P2 是首节正文，P3 是刚才的宽表格例子，P4 是 FAQ 第一问。点开下拉框，可以看到每条观点的出处和核查办法。</p>
 <div class="lab" id="register">
 <b>观点表　/　4 处材料 · 8 次出现 · 7 条独立记录</b>
 <label for="entry">查阅一条记录</label>
@@ -141,10 +212,10 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:14
 <output id="record" aria-live="polite"></output>
 <div class="actions"><small>包含网址、段落定位和核查方法</small><button id="download" class="primary">下载 7 条记录 · JSON ↓</button></div>
 </div>
-<p>判断两条记录能否合并，可以把句子互换位置读一遍。对象、条件、比较基准、结论和语气都对得上，才合并出处。C1 和 C2 用词几乎相同，但一个关心是否更好，另一个关心是否更差。只检索到其中一句时，另一个问题仍然悬着。</p>
-<p>翼果专利的引文表里还有一项审查员引用的<a href="https://patents.google.com/patent/CN121166892A/zh" target="_blank" rel="noopener noreferrer">中文语义增强型模糊检索专利</a>。它关心如何找到相关文档并排序。这里可以用检索找回 C1 和 C2，再逐条核对方向。仅凭两句同时被搜到，无法认定它们在说同一件事。</p>
+
+<p>还有两个看起来很像的句子。选 C1，作者没找到证据证明曲面屏<b>更好</b>。再选 C2，作者也没找到证据证明它<b>更差</b>。这两个问题要分开记。下次有人拿来一份测试，你才能看出它到底回答了哪一个。</p>
 <details>
-<summary>展开可复用的观点提取提示词</summary>
+<summary>想拿自己的文章试试？复制这段提示词给 AI</summary>
 <pre id="prompt">请从下列文章中提取能单独核查的观点。只依据输入材料，不补充外部常识。
 
 输入
@@ -155,16 +226,19 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:14
 2. 如果两个结论能分别成立或被否定，就分别写出。把共同的主语、前提和比较对象补回每一句。
 3. 保留时间、适用范围、数值、单位、否定词和可能性。无法确定的指代标记为“待复核”。
 4. 回查原文。为每条观点附一段能定位的原文短句。原文无法推出的候选句另列，并写明缺了哪一步证据。
-5. 仅在语义双向一致时合并，保留所有段落编号。相同来源重复出现不增加独立来源数。
+5. 只有两句话互换后意思完全不变，才合并，保留所有段落编号。相同来源重复出现不增加独立来源数。
 6. 输出表格。每行包含编号、独立观点、类型、限定条件、出处、原文短句、原文支持状态、外部核查方法。未实际核查的事实标明“待验证”。
 7. 最后列出未收录段落和理由，检查是否遗漏表格、脚注、例外条件及 FAQ。</pre>
 <div class="actions"><button id="copy">复制提示词</button><small id="copied" aria-live="polite"></small></div>
 </details>
 
-<h2>五、哪些观点进入共识语义场？</h2>
-<p>回到开头的购买建议。你现在能标出它多走的那一步了。KTC 给出了横向空间的需求，也保留了平面屏这个选项。要写出“该换曲面屏”，还得补一份比较，解释为什么平面屏或冻结参照列无法满足同一个任务。</p>
-<p>实际做 GEO 时，先决定文章在本轮扮演什么角色。若 KTC 是搜索样本，就把通过原文核对的相关观点和出处放进参照库。若 KTC 是待评估文章，就把这七条留在候选侧。让同一篇文章同时参与两边的比较，会让它很容易命中自己的原句。</p>
-<div class="call">在本站的 <a href="../#process/4" target="_top">GEO 内容生产过程 · 第 4 步</a> 里，KTC 放在候选侧。试着找出 RTINGS 的 R2 里哪几个词不能删，再到<a href="../#process/7" target="_top">第 7 步</a>看这句话如何进入微观观点句库。</div>
+
+<details><summary>为什么搜到两句相似的话，还要再读一遍？</summary>
+<p>翼果专利的审查员引用过一项<a href="https://patents.google.com/patent/CN121166892A/zh" target="_blank" rel="noopener noreferrer">中文模糊检索专利</a>，讨论怎样找到相关文档、给文档排序。你搜“曲面屏做表格”，C1 和 C2 都可能被找出来。它们都谈这个话题，可一个问更好，一个问更差。合并前，得把这几个字看清楚。</p>
+</details>
+<div class="call"><b>下次拿到一篇竞品文章，就照这三步做。</b><br>先留下有用的正文，再把能分开查的事分开写，最后逐条回去找作者的原话。找不到依据的，先别替作者说。</div>
+<p>这些核对过的观点放在一起，就能帮你看清其他文章已经说过什么。轮到你检查自己的稿子时，记得把它单独放，免得拿自己的话证明自己。</p>
+<p>可以去 <a href="../#process/4" target="_top">第 4 步看看其他文章拆出了哪些观点</a>，再去<a href="../#process/7" target="_top">第 7 步看看这些观点怎么组成共识语义场</a>。那边用 KTC 当待检查的稿子，所以你会在参照库里看到 RTINGS 和 LG。</p>
 </main>
 <footer><b>原文与资料</b>
 <a href="https://us.ktcplay.com/blogs/buying-guides/curved-monitor-spreadsheet-work" target="_blank" rel="noopener noreferrer">KTC 选购指南 ↗</a>
@@ -176,6 +250,73 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:14
 'use strict';
 const $=s=>document.querySelector(s);
 const url=document.querySelector('footer a').href;
+
+const excerpts=[
+ '<span class="focus-word">同样的尺寸和分辨率下</span>，曲面屏和平面屏能显示相同的单元格。',
+ '宽屏可以提供<span class="focus-word">更多横向空间</span>。',
+ '我们还<span class="focus-word">没找到可靠证据</span>，能证明用曲面屏做表格会让人干活更快。'
+];
+const drafts=[
+ [0,'<span class="focus-word">尺寸和分辨率相同</span>时，曲面屏和平面屏能显示相同的单元格。',true,'比较的是哪两种屏幕？曲面屏和平面屏。两个条件和结论都保住了。'],
+ [1,'宽屏能给你<span class="focus-word">更多横向空间</span>。',true,'“提供”和“给你”只是换了个说法，作者的意思没变。'],
+ [2,'用曲面屏做表格<span class="focus-word">能提高效率</span>。',false,'原文说“还没找到证据”。AI 却已经替作者说“有效”了。'],
+ [2,'曲面屏和平面屏的办公效率<span class="focus-word">完全一样</span>。',false,'不知道谁更快，就能判成平手吗？原文没有给出两者速度相同的证据。'],
+ [0,'曲面屏和平面屏<span class="focus-word">永远</span>能显示相同的单元格。',false,'原文只谈尺寸和分辨率都相同的情况。“永远”把其他情况也算进去了。']
+];
+const picks=Array.from(document.querySelectorAll('[data-pick]'));
+let selected=0;
+const votes=new Map();
+function inspectDraft(i){
+ selected=i;
+ const [pos,text,keep,reason]=drafts[i];
+ $('#original').innerHTML=excerpts[pos];
+ $('#draft').innerHTML=text;
+ picks.forEach((button,j)=>{
+  button.setAttribute('aria-pressed',i===j);
+  button.querySelector('span').textContent=votes.has(j)?(drafts[j][2]?'保留':'不收'):'待核对';
+ });
+ const done=votes.size===drafts.length;
+ const checked=votes.has(i);
+ $('#audit-progress').textContent='已核对 '+votes.size+' / '+drafts.length+' 条';
+ $('#judge').hidden=checked;
+ $('#audit-result').hidden=!checked;
+ if(checked){
+   const message=votes.get(i)===null?'参考答案':votes.get(i)===keep?'判断正确':'再看蓝色的字';
+   $('#audit-result').innerHTML='<b>'+message+' · '+(keep?'保留':'这句先不收')+'</b><p>'+reason+'</p>';
+ }
+ $('#more').hidden=!checked||done;
+ $('#reveal').hidden=done;
+ $('#restart').hidden=!done;
+ $('#audit-total').hidden=!done;
+ if(done){
+  const retained=drafts.filter(x=>x[2]);
+  $('#audit-total').innerHTML='<b>5 条草稿 → 留下 '+retained.length+' 条，另外 3 条先不收</b><ol>'+retained.map(x=>'<li>'+x[1]+'</li>').join('')+'</ol><p>再看原文最后一句。“还没找到证据”这层意思被漏掉了，得重新提取。</p>';
+ }
+}
+picks.forEach((b,i)=>b.onclick=()=>inspectDraft(i));
+document.querySelectorAll('[data-vote]').forEach(b=>b.onclick=()=>{
+ votes.set(selected,b.dataset.vote==='keep');inspectDraft(selected);
+ (votes.size===drafts.length?$('#restart'):$('#more')).focus({preventScroll:true});
+});
+$('#more').onclick=()=>{
+ for(let n=1;n<=drafts.length;n++){
+   const i=(selected+n)%drafts.length;
+   if(!votes.has(i)){inspectDraft(i);picks[i].focus({preventScroll:true});break}
+ }
+};
+$('#reveal').onclick=()=>{
+ drafts.forEach((_,i)=>{if(!votes.has(i))votes.set(i,null)});
+ inspectDraft(selected);picks[selected].focus({preventScroll:true});
+};
+$('#restart').onclick=()=>{votes.clear();inspectDraft(0);picks[0].focus({preventScroll:true})};
+inspectDraft(0);
+function switchCheck(index){
+ document.querySelectorAll('[data-check]').forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
+ $('#truth-answer').textContent=index?'还不知道。':'说过。AI 这次转述对了。';
+ $('#truth-why').textContent=index?'50% 是怎么测出来的？跟哪台显示器比？测试的是核对表格，还是回复邮件？这句广告答不上来。':'去官网就能找到这句广告。AI 保留了“该品牌声称”，读者知道这个数字是谁给的。';
+}
+document.querySelectorAll('[data-check]').forEach((b,i)=>b.onclick=()=>switchCheck(i));
+switchCheck(0);
 const positions={
  P1:'引言，第一段',
  P2:'Is a curved monitor a good fit for spreadsheet work? / 第一段',
@@ -183,10 +324,10 @@ const positions={
  P4:'FAQs / Does a curved monitor show more spreadsheet columns than a flat one?'
 };
 const records=[
- ['A1','条件判断','在 KTC 的假设中，为对照 B 列和 AF 列反复向右滚动，提示用户需要更多横向显示空间。','假设场景，需对照远隔的两列',['P3'],'先记录原布局的滚动次数，再增加可用显示宽度，保持缩放和表格内容一致。也可以测试冻结参照列，区分空间不足和参照列滑出视野。'],
+ ['A1','条件判断','KTC 举例说，如果你为了核对 B 列和 AF 列总得向右滚动，那你可能需要更宽的显示区域。','假设场景，需对照远隔的两列',['P3'],'先记录原布局的滚动次数，再增加可用显示宽度，保持缩放和表格内容一致。也可以测试冻结参照列，区分空间不足和参照列滑出视野。'],
  ['A2','可能的方案','宽幅平面屏可能为宽表格提供更多横向显示空间。','与原有工作区比较，保留“可能”',['P3'],'在宽幅平面屏与原设备上打开同一张表，保持系统缩放、表格缩放和列宽一致，比较完整可见的列数。'],
- ['A3','可能的方案','宽幅曲面屏可能为宽表格提供更多横向显示空间。','与原有工作区比较，保留“可能”',['P3'],'在宽幅曲面屏上重复相同的列数测试。若分辨率也改变了，不能把增加的列数全部归因于曲率。'],
- ['A4','推断边界','仅凭工作表布局，无法确定应该选平面屏还是曲面屏。','只知道工作表布局',['P3'],'检查同一张宽表格是否能在两种屏幕上完成同一项核对任务。若都可以，布局就不能唯一指定形状。'],
+ ['A3','可能的方案','宽幅曲面屏可能为宽表格提供更多横向显示空间。','与原有工作区比较，保留“可能”',['P3'],'在宽幅曲面屏和原设备上打开同一张表，保持相同的缩放和列宽，比较能看见几列。如果分辨率也变了，就说不清多出来的几列是不是因为屏幕弯了。'],
+ ['A4','选购提醒','仅凭工作表布局，无法确定应该选平面屏还是曲面屏。','只知道工作表布局',['P3'],'检查同一张宽表格是否能在两种屏幕上完成同一项核对任务。若都可以，布局就不能唯一指定形状。'],
  ['B1','条件比较','KTC 认为，尺寸和分辨率相同时，曲面屏和平面屏显示相同的单元格。','尺寸相同，分辨率相同',['P2','P4'],'保持同一工作区和缩放设置，记录两块屏幕上完整可见的首末行与首末列。'],
  ['C1','作者的证据说明','KTC 表示，未找到可靠证据证明曲面屏在常规或宽表格任务中优于平面屏。','仅限作者报告的证据情况',['P1'],'回看作者的措辞。若要另行判断优劣，需先确定任务、指标和比较条件，再查找支持曲面屏占优的对照研究。'],
  ['C2','作者的证据说明','KTC 表示，未找到可靠证据证明曲面屏在常规或宽表格任务中逊于平面屏。','仅限作者报告的证据情况',['P1'],'核对作者是否也谈到劣势。要判断实际表现，另查同任务下曲面屏表现更差的对照证据。']
@@ -196,7 +337,7 @@ function bounds(){
  const kept=conditions.filter(x=>x.checked).map(x=>x.parentElement.textContent);
  const missing=conditions.filter(x=>!x.checked).map(x=>x.parentElement.textContent);
  const line=(kept.length?'在'+kept.join('、')+'的情况下，':'')+'曲面屏和平面屏显示相同的单元格。';
- $('#bounds output').innerHTML='<b>'+(missing.length?'范围扩大了':'原文支持这条转述')+'</b><p>'+line+'</p><small>'+(missing.length?'删掉“'+missing.join('、')+'”后，改写覆盖了原文没有比较的设备组合。原文不足以支持这句话。':'两项条件都留在同一个判断里。试着取消其中一项。')+'</small>';
+ $('#bounds output').innerHTML='<b>'+(missing.length?'范围扩大了':'原文支持这条转述')+'</b><p>'+line+'</p><small>'+(missing.length?'删掉“'+missing.join('、')+'”后，你就把作者没比较过的屏幕也算进来了。作者没说过其他组合也行。':'两项条件都留在同一个判断里。试着取消其中一项。')+'</small>';
 }
 $('#bounds').addEventListener('input',bounds);
 bounds();
@@ -217,10 +358,10 @@ function trace(i){
 document.querySelectorAll('[data-index]').forEach((b,i)=>b.onclick=()=>trace(i));
 trace(0);
 const questions=[
- ['KTC 用反复滚动核对 B 列和 AF 列作假设。','KTC 测试人员在真实实验中反复滚动了表格。',2,'假设只提供情境，没有提供测试记录。也不能仅凭这一段断言测试从未发生。'],
- ['宽幅平面屏和宽幅曲面屏都可能提供更多横向空间。','宽幅平面屏也可能提供更多横向空间。',0,'从并列对象中取出一个，保留了“可能”和比较方向。'],
- ['仅凭工作表布局，无法决定屏幕形状。','只看工作表布局就足以决定屏幕形状。',1,'同一个前提下，“足以”和“不足以”直接冲突。'],
- ['KTC 表示，未找到可靠证据表明曲面屏在表格工作中优于或逊于平面屏。','两种屏幕已经被证明能让人以同样速度完成表格任务。',2,'作者报告的是证据情况。改写额外引入了完成速度和已经证明相等这两个判断。']
+ ['KTC 用反复滚动核对 B 列和 AF 列作假设。','KTC 测试人员在真实实验中反复滚动了表格。',2,'作者说的是“假如你……”。这段话看不出他们有没有亲手测过。'],
+ ['宽幅平面屏和宽幅曲面屏都可能提供更多横向空间。','宽幅平面屏也可能提供更多横向空间。',0,'原文说两种屏幕都可能办到，单独拿出平面屏说也没问题。'],
+ ['仅凭工作表布局，无法决定屏幕形状。','只看工作表布局就足以决定屏幕形状。',1,'作者说光看布局选不出来，AI 却说看一眼就够了。'],
+ ['KTC 表示，未找到可靠证据表明曲面屏在表格工作中优于或逊于平面屏。','两种屏幕已经被证明能让人以同样速度完成表格任务。',2,'作者没找到谁更好的证据。AI 却说已经测过速度，还打成了平手。']
 ];
 let current=0,correct=0,answered=false;
 const buttons=Array.from(document.querySelectorAll('[data-answer]'));
@@ -228,9 +369,9 @@ function quiz(){
  const [premise,claim]=questions[current];
  $('#progress').textContent='第 '+(current+1)+' / '+questions.length+' 题 · 原文意译';
  $('#premise').textContent=premise;
- $('#hypothesis').textContent='候选句　'+claim;
+ $('#hypothesis').textContent='AI 写的　'+claim;
  buttons.forEach(b=>{b.setAttribute('aria-pressed','false');b.disabled=false});
- $('#feedback').textContent='选择原文与候选句之间的关系。';
+ $('#feedback').textContent='光看这段话，AI 说得对吗？';
  $('#score').textContent='已答对 '+correct+' 题';
  $('#next').textContent=current===questions.length-1?'再练一次 ↺':'下一题 →';
  $('#next').disabled=true;answered=false;
