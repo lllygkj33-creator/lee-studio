@@ -12,7 +12,7 @@ function icon(name,fill=false){
   return '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="'+(fill?'currentColor':'none')+'"><path d="'+paths[name]+'"/></svg>';
 }
 document.querySelectorAll('[data-icon]').forEach(el=>el.insertAdjacentHTML('afterbegin',icon(el.dataset.icon)));
-const labels={consensus:'共识语义场',holes:'结构洞',evidence:'多源证据交叉',cases:'案例',papers:'论文解读',yg:'YG 门控方法解读'};
+const labels={consensus:'共识语义场',alignment:'语义对齐与筛选',holes:'结构洞',cases:'案例',papers:'论文解读',yg:'YG 门控方法解读'};
 const key='lee-studio.stars', tree=$('#tree'), main=$('main'), search=$('#search');
 const escapeText=value=>value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 let docs=[],route,doc,section,grid=false,failed=false;

@@ -270,8 +270,9 @@ const showProduction=(()=>{
     case 8:{
       const j=state.candidate,m=matches[j][0],sim=m.sim;
       return ['候选稿的这句话，最像哪条已有观点？',
-        '下面三句是为了对比而写的候选稿，包含故意设置的错误句，均非 KTC 原文。先用向量找相近句，再人工核对适用范围、否定词与证据。',
+        '这三句均为教学改写，含故意设置的错误。假设已检查过与 Query 的相关性，再找最接近的旧句，核对适用条件和否定词。',
         '<div class="action-row">'+choices('candidate',[[0,'A　屏幕宽度'],[1,'B　侧面观看'],[2,'C　冻结窗格']])+countSwitch()+'</div>'+
+        note('<a href="#candidate-alignment">第八节 · 用 Momcozy 新稿逐句查库 →</a>　<a href="#yg-alignment">YG 解读 · S2</a>')+
         field('候选句 '+ 'ABC'[j]+'　['+candidates[j][1].join(', ')+']',candidates[j][0])+
         field('最接近的参照 · '+m.id+'　余弦 '+sim.toFixed(3),m.claim)+
         bars(matches[j].slice(0,3).map(x=>x.id),matches[j].slice(0,3).map(x=>x.sim))+

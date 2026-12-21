@@ -1,0 +1,271 @@
+---
+title: "第八节：候选文章语义对齐，新稿的每一句该和谁比？"
+section: alignment
+order: 8
+layout: none
+---
+{% raw %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第八节：候选文章语义对齐，新稿的每一句该和谁比？ · Lee Studio</title>
+<script>if(self!==top)document.documentElement.classList.add('embedded')</script>
+<link rel="stylesheet" href="../assets/reading.css">
+<style>*{font-variant-numeric:tabular-nums}
+button{font:inherit;font-size:14px;line-height:1.45;cursor:pointer;padding:8px 10px;color:#111;background:white;border:1px solid #1113;border-radius:0}
+button[aria-pressed=true]{color:white;background:var(--blue);border-color:var(--blue)}
+button:hover{border-color:var(--blue)}
+[hidden]{display:none!important}
+summary{cursor:pointer;font-weight:600;color:var(--blue)}
+details{margin:16px 0;border-block:1px solid var(--line);padding:10px 0}
+[lang=en]{font:16px/1.5 Arial,sans-serif}
+.lab{font-size:15px;line-height:1.6}
+.lab p{margin:6px 0 12px}
+.lab output{white-space:normal;margin:8px 0}
+.lab small,.lab [lang=en],.lab .cap{display:block}
+.lab .cap,.cap{font-size:14px;color:var(--blue);font-weight:650}
+.lab label{display:block;padding:0}
+.lab select{background:#fff;margin:6px 0;font-size:15px}
+.head,.choices{display:flex;gap:6px;align-items:center;justify-content:space-between}
+.head{margin-bottom:8px}
+.choices{margin:6px 0;align-items:stretch}
+.choices button{flex:1}
+.lab .head button{font-size:13px;padding:5px 9px}
+.lab .parallel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.parallel>div{background:white;border-top:2px solid var(--blue);padding:12px;min-width:0}
+.parallel>div+div{border-color:#111}
+.parallel>div+div b{color:#111}
+.parallel [lang=en]{margin:8px 0}
+.lab mark{background:#2455ff15;color:var(--blue);font-weight:bold}
+.take{padding:12px 16px;background:#2455ff08;border-left:3px solid var(--blue)}
+.lab .result{background:#111;color:white;padding:12px 14px;margin:10px 0}
+.lab .result small{color:white}
+.lab .result b{font-size:17px}
+.rankrow{display:grid;width:100%;align-items:center;text-align:left;grid-template-columns:24px 28px minmax(110px,1.1fr) minmax(46px,1fr) 46px;gap:6px;margin-top:4px;padding:7px 9px}
+.rankrow span:last-child{text-align:right}
+.rankrow i{display:block;height:7px;background:#2455ff18}
+.rankrow em{display:block;height:100%;background:var(--blue)}
+.rankrow[aria-pressed=true] i{background:#ffffff50}
+.rankrow[aria-pressed=true] em{background:white}
+.rankrow[aria-pressed=true] small{color:#fff}
+#math{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+#math .num{background:white;padding:10px 12px;line-height:1.8;overflow-wrap:anywhere}
+#math p[lang=en]{margin:6px 0}
+.calcstep{counter-reset:steps;list-style:none;padding:0}
+.calcstep li{padding-left:32px;position:relative}
+.calcstep li:before{counter-increment:steps;content:counter(steps);position:absolute;left:0;top:2px;font-size:12px;width:21px;background:#2455ff12;color:var(--blue);text-align:center}
+#ledger td,#ledger th{padding:9px 5px}
+#ledger td:first-child{width:18%}
+#ledger .hot td{background:#2455ff0a}
+#ledger button{padding:4px 9px}
+#ledger tr:last-child td{border:0}
+#align .source{font-size:13px}
+#align .source a{display:inline-block}
+#align .frame{padding-top:12px;margin-top:12px;border-top:1px solid var(--line)}
+#align .signal{background:white;border-left:3px solid var(--blue);padding:9px 12px}
+#align .signal b{color:var(--blue)}
+@media(max-width:600px){
+ .lab .parallel{grid-template-columns:1fr;gap:6px}
+ .rankrow{font-size:13px;grid-template-columns:15px 21px minmax(92px,1.3fr) minmax(24px,1fr) 36px;gap:4px;padding:7px 4px}
+ .lab select,.choices button,#ledger td,#ledger th{font-size:13px}
+ #ledger td,#ledger th{padding:8px 2px}
+ .lab .head{flex-wrap:wrap}
+}
+</style></head><body><header><a target="_top" href="../#alignment">← Lee Studio · 语义对齐与筛选</a><h1>第八节：候选文章语义对齐，新稿的每一句该和谁比？</h1></header>
+<main><span class="kicker">语义对齐与筛选　/　08　　S2 · Momcozy 婴儿监视器</span>
+<p class="lead">你刚拿到一篇 Momcozy 新稿。写手说，他补充了“隔着墙，监视器能传多远”。上次看的文章好像也说过这件事。要把九条旧观点从头再读一遍吗？</p>
+<p>先让程序帮你找。假设稿子里有一句“隔着墙，传输距离可能缩短”，它会把旧库里那句“墙体可能缩短有效距离”放在旁边。你一眼就能看出，写手换了个说法，读者还没得到具体的距离。</p>
+<div class="take"><b>这就是语义对齐。</b> 给新稿里的每条相关观点，找出旧库里意思最接近的那句，带回编号、原文和相似度。接下来编辑才好决定，哪里可以精简，哪里值得查证。</div><h2>从我们自己写的一段话开始</h2>
+<p>沿用第七节的婴儿监视器例子。假设我们在写一篇两层住宅选购指南，草稿中有这样一段英文。</p>
+<div class="call" lang="en">A baby monitor may have a shorter range when walls are in the way. In a simulated test of model X, the usable range fell from 20 m to 12 m across two concrete walls. Room-by-room signal checks can reveal areas with poor reception. The retailer offers two-day shipping.</div>
+<p>沿用前面的拆句方法，得到 N1 到 N4。前三句依次讲隔墙、模拟距离和逐个房间测试，最后一句讲配送。把新句单独放一边，旧库还是第七节那九句。如果先把新句塞进旧库，它搜到的第一名很可能就是自己。</p>
+<p class="note">这是一段虚构的新稿。20 米、12 米、型号和配送承诺都不能用作产品事实。旧观点取自第七节的教学改写。只对英文演示，用手工设定的五维向量现场计算，未调用模型。</p>
+<h2>选一条新句，看程序把哪句旧话放到旁边</h2>
+<p>先看 N1，再点“改写 · 绝不会缩短”。留意两次的第一名和那个否定词。然后换 N3 和 N4，看什么时候要换参照，什么时候可以直接停下。</p><div class="lab" id="align">
+<div class="head"><b class="cap">01　新稿拆出了 4 句</b><button id="reset" type="button">恢复默认</button></div>
+<label for="candidate">选择一条英文观点</label>
+<select id="candidate">
+<option value="0">N1 · 隔墙后的传输距离</option>
+<option value="1">N2 · 具体距离和墙体条件</option>
+<option value="2">N3 · 逐个房间测试</option>
+<option value="3">N4 · 物流时效</option>
+</select>
+<div class="choices" id="flip" role="group" aria-label="改变 N1 的说法"><button>原句 · 可能缩短</button><button>改写 · 绝不会缩短</button></div>
+<output id="current" for="candidate" aria-live="polite"></output>
+<div class="frame">
+<b class="cap">02　先问，这句话回答了目标问题吗？</b>
+<p lang="en">How do I check the range of a baby monitor in a two-story home?</p>
+<p>两层住宅里，怎么检查婴儿监视器的信号覆盖？</p>
+<div class="signal" id="intent" aria-live="polite"></div>
+<small>本例把查询相似度 0.60 作为演示分界。分数来自模拟向量。实际阈值需要拿自己的英文样本验证。</small>
+</div>
+<div class="frame" id="match">
+<b class="cap">03　从旧库里找到最接近的一句</b>
+<div class="parallel"><div><b class="cap" id="newId"></b><div id="newText"></div></div><div><b class="cap" id="oldId"></b><div id="oldText"></div></div></div>
+<div class="result" id="winner" aria-live="polite"></div>
+<p id="review"></p>
+<div class="source" id="source"></div>
+<div class="frame">
+<div class="head"><b class="cap">04　看它和每条旧观点的分数</b><button id="without" aria-pressed="false">暂时移走 C1</button></div>
+<p id="pool"></p>
+<small>从高到低排列。点一行可查看那句英文和具体算法，蓝色代表你正在查看的行。</small>
+<div id="ranking" role="group" aria-label="选择要复算的句子"></div>
+<div id="math">
+<div class="head"><b id="pair"></b><button id="topPick">回到第 1 名</button></div>
+<p lang="en" id="compare"></p>
+<small id="meaning"></small>
+<div class="choices" role="group" id="mathMode" aria-label="选择计算对象"><button>新句 ↔ 旧句</button><button>新句 ↔ Query</button></div>
+<div class="num" id="work"></div>
+<details id="expand"><summary>展开乘法，跟着算一次余弦相似度</summary>
+<ol class="calcstep"><li id="dot"></li><li id="norms"></li><li id="cos"></li></ol>
+<small>页面使用完整精度排序，结果显示到小数点后三位。这里只用五个数来演示，数值由人工设定，每一格都没有预设的话题名称。</small></details>
+</div></div>
+</div>
+<div id="stop" hidden class="frame">
+<b>到这里停下，旧库比较次数为 0。</b>
+<p>物流承诺可能是真的，但没回答怎么检查信号。把它移出这一段，不因为九条旧观点都没提到物流就算作信息增益。</p>
+<p id="offMath" class="signal"></p>
+<button id="retry">换回 N1 继续</button></div>
+<div class="frame"><b class="cap">整篇新稿 · 对齐清单</b><small>点编号切换。N1 的改写或移走 C1 都会更新这张表。</small>
+<table id="ledger"><thead><tr><th>新句</th><th>对 Query</th><th>最接近</th><th>对旧句</th></tr></thead><tbody id="ledgerRows"></tbody></table>
+<small id="count"></small></div>
+</div>
+<h2>为什么 N1 找到的是 C1？</h2>
+<p>恢复默认。第四节里我们学过，把句子变成一串数，方向越接近，余弦相似度通常越高。现在有两次比较，对照的对象不同。</p>
+<table><thead><tr><th>拿 N1 和谁比</th><th>模拟结果</th><th>这个数用来做什么</th></tr></thead><tbody>
+<tr><td>目标 Query</td><td>0.924</td><td>判断隔墙距离与检查住宅信号是否相关。相关才继续。</td></tr>
+<tr><td>旧库九句</td><td>C1 最高，0.984</td><td>找出最值得对照的原句。第二名 C2 是 0.802，讲的是空旷与室内的区别。</td></tr>
+</tbody></table>
+<p>这两个数不用相乘。先用第一个数判断要不要查库，再在第二轮的九个分数里挑最大值。九个分数也不用加起来等于 100%，因为它们各自描述一对句子有多像。</p>
+<div class="call"><b>手算一遍 N1 和 C1</b>
+<p>N1 是 [4, 3, 0, 0, 0]，C1 是 [4, 2, 0, 0, 0]。后面三格都是 0，先看前两格。</p>
+<ol><li>把上下对应的数相乘再相加，4 × 4 ＋ 3 × 2 ＝ 22。</li>
+<li>分别算长度。N1 的长度为 √(4² ＋ 3²) ＝ 5。C1 的长度为 √(4² ＋ 2²) ≈ 4.472。</li>
+<li>拿 22 除以两个长度的乘积，22 ÷ (5 × √20) ≈ <b>0.984</b>。</li></ol></div>
+<p>换成 C2，就用 C2 的向量再算一次。所有句子都用同一套向量表示来比较。上面可以点任意一行，展开它的乘法。<b>0.984 是余弦相似度，不能读成“98.4% 的概率说得对”。</b></p><h2>拿到对照表，编辑怎么改稿？</h2>
+<p><b>N1 和 N2 都找到了 C1。</b> 一条旧句可以被多条新句选中。N1 换了个说法，N2 却多了型号、两堵混凝土墙和距离。这些细节都要分别核实。C1 只能支持一般性的方向，没给出那些数字。</p>
+<p><b>换到 N3。</b> 最相关的参照变成了 C3。旧文章已经提过分房间测试。可以接着问，读者知道摄像头应该固定在哪、每个房间该记录什么吗？先确认需求和测试方法，再补写操作步骤。</p>
+<p><b>换到 N4。</b> 两日送达和信号测试没关系。哪怕旧库里没有一句提过物流，也不值得在这个段落增加它。</p>
+<div class="take"><b>再试一次，暂时移走 C1。</b> N1 现在配到 C2，最高分从 0.984 降到 0.802。新稿一个字都没动。遇到这样的变化，先查你的资料是不是收全了。</div>
+<p>拿自己的稿子练习时，把每个 H2 下的候选句、匹配到的原句和出处一起交给编辑。接下来再逐条判断哪些内容重复、哪些有冲突、哪些值得找新证据。</p><p><a target="_top" href="../#yg-alignment">同步阅读 YG 第八步 · S2 如何寻找最相近的旧观点</a></p><p><a target="_top" href="../#macro-micro">← 第七节 · 宏观与微观</a></p></main><footer><a target="_blank" rel="noopener noreferrer" href="https://patents.google.com/patent/CN121764975B/zh#description">YG 专利 CN121764975B · 实施例 1，S2 ↗</a><a target="_top" href="../#process/8">GEO 内容生产过程 · 第 8 步</a></footer>
+<script>
+(()=>{
+'use strict';
+const $=s=>document.getElementById(s);
+const examples=[
+ ['A baby monitor allows parents to check on their baby from another room using a dedicated screen.','家长在另一个房间用专用屏查看画面。',[80,5,15]],
+ ['A parent unit at home can be used alongside a phone app.','在家用专用屏，也能搭配手机应用。',[65,25,10]],
+ ['A dual-mode monitor lets parents switch from the home screen to remote app viewing.','双模式可以从家里的屏幕切到远程 App 查看。',[35,45,20]],
+ ['Parents can check the camera on their phone while away from home.','人不在家时可以通过手机查看。',[10,85,5]],
+ ['A phone app lets parents check in even when the parent unit is at home.','专用屏留在家里，家长也能用 App 查看。',[30,60,10]],
+ ['A remote video stream depends on the network connection.','远程视频依赖网络连接。',[20,50,30]],
+ ['Walls can reduce the range of a baby monitor.','墙体会影响信号覆盖。',[5,5,90]],
+ ['An open-field range figure may not reflect performance indoors.','空旷场地的标称距离不一定适用于室内。',[10,15,75]],
+ ['Testing the signal in different rooms helps identify weak spots.','在不同房间测试信号可以发现覆盖薄弱的位置。',[15,10,75]]
+];
+const links=["https://momcozy.com/blogs/babycare/wifi-vs-non-wifi-baby-monitor", "https://momcozy.com/blogs/babycare/best-wifi-baby-monitor", "https://momcozy.com/blogs/news/baby-monitor-range-explained"];
+const short=['另一间房看专用屏','屏幕和 App 搭配','切换到远程查看','出门用手机查看','专用屏留在家里','远程视频的网络要求','墙体和距离','空旷距离与室内表现','逐个房间测试'];
+const vectors={
+"query":[3,4,1,0,1],
+"library":[[0,2,5,0,0],[0,1,5,2,0],[0,0,3,5,0],[0,0,1,5,0],[0,1,2,4,0],[2,0,0,4,0],[4,2,0,0,0],[3,1,0,-2,0],[1,4,0,0,1]],
+"draft":[[4,3,0,0,0],[4,2,0,1,0],[4,2,0,0,3],[1,5,1,0,1],[0,0,1,0,-1]]
+};
+const old=examples.map(([en,zh],j)=>({en,zh,key:'ABC'[Math.floor(j/3)]+(j%3+1),vec:vectors.library[j],name:short[j],url:links[Math.floor(j/3)]}));
+old[6].zh='墙体可能缩短婴儿监视器的有效传输距离。';
+const news=[
+ ['A baby monitor may have a shorter range when walls are in the way.','隔着墙，婴儿监视器的传输距离可能缩短。','may have a shorter range'],
+ ['Walls never reduce the range of a baby monitor.','墙体绝不会缩短婴儿监视器的传输距离。','never'],
+ ['In a simulated test of model X, the usable range fell from 20 m to 12 m across two concrete walls.','虚构实验中，X 型号隔两堵混凝土墙的有效距离从 20 米降到 12 米。','from 20 m to 12 m'],
+ ['Room-by-room signal checks can reveal areas with poor reception.','逐个房间检查信号，找出接收效果差的地方。','Room-by-room'],
+ ['The retailer offers two-day shipping.','零售商提供两日送达服务。','two-day shipping']
+];
+const reason=['虽然用词不同，两句都说隔墙可能缩短距离。可以当作必要背景，先别标成新发现。','仔细看 never 和 can。一个说绝不会，一个说有可能。分数很高也要停下来核对条件和证据。','库里有“墙体可能影响距离”，却没有这组具体数字。把型号、墙体和距离列进待核验清单。这是虚构例子，不能当作产品实测。','都建议逐个房间测试。想让这一段更有用，可以补上如何测试、记录哪些条件，然后找资料验证。'];
+const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+const norm=a=>Math.sqrt(dot(a,a));
+const cos=(a,b)=>dot(a,b)/(norm(a)*norm(b));
+const fmt=x=>x.toFixed(3);
+const arr=x=>'['+x.join(', ')+']';
+const mark=(id,i)=>$(id).querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+const bind=(id,f)=>$(id).querySelectorAll('button').forEach((b,i)=>b.onclick=()=>f(i));
+const rowKey=i=>'N'+(i+1);
+const question='How do I check the range of a baby monitor in a two-story home?';
+const floor=.60;
+let current=0,neg=0,omit=false,view=0,mathMode=0;
+function getRows(){
+ return [neg,2,3,4].map((ix,i)=>{
+  const [en,zh,word]=news[ix],vec=vectors.draft[ix],intent=cos(vec,vectors.query);
+  const hits=intent<floor?[]:old.filter(r=>!omit||r.key!=='C1').map(r=>({...r,score:cos(vec,r.vec)})).sort((a,b)=>b.score-a.score);
+  return {ix,en,zh,word,vec,intent,hits,id:rowKey(i)};
+ });
+}
+const rowsBody=$('ledgerRows');
+rowsBody.innerHTML=[0,1,2,3].map(j=>'<tr><td><button>'+rowKey(j)+'</button></td><td></td><td></td><td></td></tr>').join('');
+const annotate=(en,word)=>'<div lang="en">'+en.replace(word,'<mark>'+word+'</mark>')+'</div>';
+function math(r){
+ const h=r.hits[view],a=r.vec,b=mathMode?vectors.query:h.vec,title=mathMode?'Query':h.key;
+ $('pair').textContent='复算 '+r.id+' ↔ '+title;
+ $('compare').textContent=mathMode?question:h.en;
+ $('meaning').textContent=mathMode?'检查新句有没有回答信号覆盖问题。':h.zh;
+ mark('mathMode',mathMode);
+ $('work').innerHTML=r.id+'　'+arr(a)+'<br>'+title+'　'+arr(b)+'<br><b>相似度 ≈ '+fmt(cos(a,b))+'</b>　'+(mathMode?'用于筛掉离题句。':'第 '+(view+1)+' 名，共 '+r.hits.length+' 条。');
+ const show=x=>x<0?'('+x+')':x;
+ $('dot').textContent='每一格上下相乘，再加起来。'+a.map((x,k)=>show(x)+' × '+show(b[k])).join(' ＋ ')+' = '+dot(a,b)+'。';
+ $('norms').textContent='各自把五个数平方后相加，再开平方，算出两串数的长度。'+r.id+' 为 √'+dot(a,a)+' ≈ '+fmt(norm(a))+'，'+title+' 为 √'+dot(b,b)+' ≈ '+fmt(norm(b))+'。';
+ $('cos').textContent='第一步的和除以两个长度的乘积。'+dot(a,b)+' ÷ (√'+dot(a,a)+' × √'+dot(b,b)+') ≈ '+fmt(cos(a,b))+'。';
+}
+function render(){
+ const rows=getRows(),r=rows[current],best=r.hits[0];
+ $('candidate').value=current;
+ $('flip').hidden=current!==0;mark('flip',neg);
+ $('current').innerHTML=annotate(r.en,r.word)+'<small>'+r.zh+'</small>';
+ $('intent').innerHTML=r.id+' 与 Query 的相似度为 <b>'+fmt(r.intent)+(best?' ≥ ':' < ')+fmt(floor)+'</b>。'+(best?'问题相关，继续查库。':'这句只讲配送，先跳过。');
+ $('stop').hidden=!!best;$('match').hidden=!best;
+ $('without').textContent=omit?'放回 C1':'暂时移走 C1';
+ $('without').setAttribute('aria-pressed',omit);
+ mark('ledgerRows',current);
+ rows.forEach((x,j)=>{
+  const row=rowsBody.rows[j],hit=x.hits[0];
+  row.classList.toggle('hot',j===current);
+  row.cells[1].textContent=fmt(x.intent);row.cells[2].textContent=hit?hit.key:'离题';row.cells[3].textContent=hit?fmt(hit.score):'跳过';
+ });
+ const passed=rows.filter(x=>x.hits.length);
+ $('count').textContent='4 句先分别对照 Query。'+passed.length+' 句留下，每句和 '+passed[0].hits.length+' 条旧观点比，合计 '+passed.reduce((s,x)=>s+x.hits.length,0)+' 次句对句比较。'+(omit?'当前已移走 C1。':'');
+ if(!best){
+  $('offMath').textContent='N4 '+arr(r.vec)+' 与 Query '+arr(vectors.query)+' 的点积是 0，所以余弦相似度也是 0。';
+  $('ranking').replaceChildren();return;
+ }
+ $('newId').textContent='新稿 · '+r.id;
+ $('newText').innerHTML=annotate(r.en,r.word)+'<small>'+r.zh+'</small>';
+ $('oldId').textContent='旧库 · '+best.key;
+ $('oldText').innerHTML=annotate(best.en,({C1:'can reduce',C2:'may not reflect',C3:'different rooms'})[best.key]||best.en)+'<small>'+best.zh+'</small>';
+ $('winner').innerHTML='<b>'+r.id+' ↔ '+best.key+'　'+fmt(best.score)+'</b><small>与 '+r.hits.length+' 条旧句比较后，最高分来自 '+best.key+'。还需要核对两边的具体说法。</small>';
+ $('review').textContent=omit&&current!==2?'C1 暂时不在库里。C2 讨论的是空旷场地和室内的差别，没直接说墙体会怎样。第一名只能告诉你当前库里哪句最接近。不能因此断定没人提过墙体。':reason[r.ix];
+ $('source').innerHTML='<a href="'+best.url+'" target="_blank" rel="noopener noreferrer">文章 '+best.key[0]+' · 来源背景 ↗</a>　旧句为教学改写。';
+ $('pool').textContent=omit?'旧库现在只有 8 句。放回 C1，观察第一名和分数怎么变。':'可以暂时移走 C1，试试缺一条参照会怎样。';
+ const list=$('ranking');
+ if(list.children.length!==r.hits.length){
+  list.innerHTML=r.hits.map(()=>'<button class="rankrow"></button>').join('');
+  bind('ranking',j=>{view=j;mathMode=0;mark('ranking',view);math(getRows()[current])});
+ }
+ [...list.children].forEach((button,j)=>{
+  const h=r.hits[j];
+  button.innerHTML='<small>'+(j+1)+'</small><b>'+h.key+'</b><span>'+h.name+'</span><i aria-hidden="true"><em style="width:'+Math.max(0,100*h.score)+'%"></em></i><span>'+fmt(h.score)+'</span>';
+ });
+ mark('ranking',view);math(r);
+}
+function choose(i){current=i;view=0;mathMode=0;render()}
+$('candidate').oninput=()=>choose(+$('candidate').value);
+bind('flip',j=>{neg=j;choose(0)});
+bind('ledgerRows',choose);
+bind('mathMode',j=>{mathMode=j;math(getRows()[current])});
+$('topPick').onclick=()=>choose(current);
+$('without').onclick=()=>{omit=!omit;choose(current)};
+$('retry').onclick=()=>choose(0);
+$('reset').onclick=()=>{neg=0;omit=false;$('expand').open=false;choose(0)};
+render();
+})();
+</script>
+</body></html>
+{% endraw %}
