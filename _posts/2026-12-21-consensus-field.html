@@ -84,23 +84,36 @@ summary{cursor:pointer;font-size:14px}
  #field .stack i{font-size:12px}#field .head .navtext{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){.stack i{transition:none}}
+#questionEn{font-size:15px;color:var(--blue)}
+#voteList button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;text-align:left;margin:5px 0;padding:8px 10px}
+#voteList button[aria-pressed=true]{color:#111;background:var(--wash);border-color:var(--blue)}
+#voteList small{color:var(--blue);font-size:12px}
+#voteList b{font-size:14px;color:var(--blue);text-align:right}
+#voteList i{display:block;background:#2455ff15;width:100%;height:4px;margin:5px 0 0}
+#voteList em{height:100%;display:block;background:var(--blue)}
+#field #roleEditor,#field #fixedNote{margin-bottom:16px}
+#field #voteReason{border-left:2px solid var(--blue)}
+#paper .sheet{margin:15px 0 20px;font-size:14px}
+#paper .sheet>div{border-left:3px solid #1112;padding:10px 12px;background:white;margin:5px 0}
+#paper .sheet .evidence{border-color:var(--blue)}
+#paper .evidence strong,#paperResult b{color:var(--blue)}
+#paperResult{font-size:15px}
+#paperResult [lang=en]{margin:6px 0}
+@media(max-width:500px){#paperChoices button{font-size:13px}#voteList button{font-size:13px}}
 </style>
 </head>
 <body>
 <header><a href="../#consensus" target="_top">← Lee Studio · 共识语义场</a><h1>共识语义场的构建：从一句观点到整个 SERP 的话题占比</h1></header>
 <main>
 <span class="kicker">共识语义场　/　06　　Momcozy · 婴儿监视器选购</span>
-<p class="lead">上一篇说，文章 A 有 60% 在讲“在家使用”。你问得很具体，拆出 10 条观点，其中 6 条在讲这个，是不是就叫 60%？</p>
-<p><b>如果每句只能选一个话题，而且每句一样重要，答案就是对。</b> 可有句话既提到了专用屏，又提到了隔着房间看画面。强行只选一个话题，会丢掉一点信息。</p>
-<div class="call"><b>这一节的目标 Query</b><p lang="en">How do I choose a baby monitor for home and remote viewing?</p>在家和出门都想查看画面，怎么选婴儿监视器？</div>
-<h2>一条观点，能不能分给三个话题？</h2>
-<div class="call" lang="en">A baby monitor allows parents to check on their baby <mark>from another room</mark> using a <mark>dedicated screen</mark>.</div>
-<p>这句话主要讲在家用专用屏，隔着房间也牵涉信号覆盖。假设把这句话分成 100 份，80 份给在家使用，5 份给远程查看，15 份给信号覆盖。这就叫<b>软分配</b>。</p>
-<p>这里把“远程查看”限定为出门后用手机看。它只分到 5 份，说明在这组模拟计算中关联很弱。单凭这句话，不能说这款设备支持外网查看。</p>
-<p>还记得 <a target="_top" href="../#yg-vector/part-6">第四步的手表例子</a> 吗？同一句话分给多个概念的那组百分比，就是我们这里说的软分配。</p>
-<div class="call"><b>这里的“分类”，和第三节是一回事吗？</b><p>第三节的 NLI 读原文和候选句，比较“支持、信息不足、矛盾”三个答案。我们取支持分，决定这句话能不能留下。</p><p>现在这句话已经留下了。我们想知道它在讲什么。<b>硬分类</b>只记分数最高的那个话题，整句算给它。<b>软分配</b>保留各话题的份额。比如 80%、5%、15% 加起来正好是一整句，既没有把一句算成三句，也不表示它有 80% 的概率是真的。</p></div>
-<h2>跟着 80% 走四步，看看它怎么变成 38%</h2>
-<p>先别改设置。连续点三次“下一步”，看底下四格。第一格是一句话，第二格是一篇文章，第三格是它对整体的贡献，第四格才是所有文章加起来的结果。</p>
+<p class="lead">文章 A 有三句。第一句在正文，最后一句在 FAQ。用户刚好问到了 FAQ 里的问题，你还会让这三句各占三分之一吗？</p>
+<div class="call"><b>先看标题找到段落，再读内容决定给几票。</b><p>假设你问“我在厨房，能用专用屏看卧室里的宝宝吗？”正文第一句就答了。换成“我出门后能从专用屏切到手机吗？”文末的 FAQ 反而答得最直接。</p></div>
+<p>清洗网页时，把每条观点所在的标题路径、段落号和原文一起存下来。比如 <b>H2 常见问题 → H3 出门后怎么看 → 第 1 段</b>。这条路径能帮你找回上下文。只看 H3 这两个字符，看不出这段值几票。</p>
+<p>这次试一个简单的办法。<b>直接回答问题的句子给 2 票，提供相关背景的给 1 票。</b> 先去掉无关促销和重复内容。要是三句同样有用，就让它们各拿一票。</p>
+<p>上面是 Lee Studio 的教学分法。<a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener noreferrer">YG 专利实施例 1 的 S1 ↗</a> 提到可以用段落位置加权。每级标题给几票、怎样根据 Query 调整，留给具体应用决定。</p><p>这里每段只选一句。实际一段可能拆出好几句。如果打算给这一段总共 2 票，就让几条不同的观点分这 2 票，别让同一段因为拆得细就多拿几倍。</p>
+<h2>试一试，什么时候 FAQ 值两票？</h2>
+<p>从「02 算一篇」开始。先把问题换成“出门切到手机”，看蓝条和票数怎么变。再点“三句平均”作对照。第 01 步能看每句的话题份额，第 03、04 步能看它们怎样影响整个样本。</p>
+<p class="note">两道问题共用同一批文章、话题和排名，方便比较。段落位置、票数和问题都是教学设计。按问题调整篇内权重，得到的是这批文章针对该问题的侧重点。</p>
 <p class="note">沿用第五节的三篇 Momcozy 文章，<a id="ref0" target="_blank" rel="noopener noreferrer" href="https://momcozy.com/blogs/babycare/wifi-vs-non-wifi-baby-monitor">A · 专用屏与手机 ↗</a>、<a id="ref1" target="_blank" rel="noopener noreferrer" href="https://momcozy.com/blogs/babycare/best-wifi-baby-monitor">B · 手机远程查看 ↗</a>、<a id="ref2" target="_blank" rel="noopener noreferrer" href="https://momcozy.com/blogs/news/baby-monitor-range-explained">C · 室内信号范围 ↗</a>。英文观点是为教学改写的例句。排名、相似度和比例都是模拟数据，没有运行模型或采集真实 SERP。三篇来自同一品牌，只用来练习计算。</p><div class="lab" id="field" data-view="main">
 <div class="inner">
 <div class="head"><b>三篇文章 · 每篇三句</b><button id="reset">恢复默认</button></div>
@@ -110,7 +123,7 @@ summary{cursor:pointer;font-size:14px}
 </div>
 <div id="steps" class="opts" role="group" aria-label="查看计算步骤"><button type="button"><b>01</b>分一句</button><button type="button"><b>02</b>算一篇</button><button type="button"><b>03</b>乘权重</button><button type="button"><b>04</b>看全局</button></div>
 <div class="inner white">
-<div id="panel0">
+<div id="panel0" hidden>
 <b class="big">同一句话，能同时和几个话题有关</b>
 <div id="method" class="opts" role="group" aria-label="切换句子分类方式"><button type="button">软分配 · 分给三类</button><button type="button">硬分类 · 只选一类</button></div><div class="legend"><span><i class="c0"></i>在家使用</span><span><i class="c1"></i>远程查看</span><span><i class="c2"></i>信号覆盖</span></div>
 <div class="stack" id="sentenceBar" aria-hidden="true"></div><div id="sentenceRatio"></div>
@@ -121,9 +134,19 @@ summary{cursor:pointer;font-size:14px}
 <small>选“改写”会定位到 A1 并切回软分配。其他八句不变。切换硬分类时，则九句一起改用“只选一类”。</small>
 
 </div>
-<div id="panel1" hidden>
+<div id="panel1">
 <b id="docName" class="big"></b>
-<p>现在让每句话占一行。沿着蓝色那一列往下看。</p>
+<div id="roleEditor">
+<div id="queries" class="opts" role="group" aria-label="选择目标问题"><button type="button">在家用专用屏</button><button type="button">出门切到手机</button></div>
+<div id="questionEn" lang="en"></div>
+<b id="questionZh"></b>
+<div id="paragraph" class="opts" role="group" aria-label="文章 A 如何分票"><button type="button">按回答内容分票</button><button type="button">三句平均 · 对照</button></div>
+<div id="voteList"></div>
+<div class="math" id="voteReason" aria-live="polite"></div>
+<small>点击上方任一句可看英文。为了看清分票的影响，只调整 A 篇，B、C 各自的三句保持等权。实际换 Query 时，搜索结果和排名也可能变化。</small>
+</div>
+<div id="fixedNote" hidden><p>这篇的三句在实验中各占三分之一。只改 A 的票数，方便看清一个变化怎样影响整体。</p><button id="toA" type="button">回到 A 篇调整分票</button></div>
+<b>每句话都在讲什么？</b><small>表里的百分比来自软分配或硬分类。换问题只改票数。看最后一行，就知道整篇的占比变了多少。</small>
 <table><thead><tr><th>观点</th><th>在家</th><th>远程</th><th>信号</th></tr></thead><tbody id="docRows"></tbody><tfoot id="docAvg"></tfoot></table>
 <div class="math" id="docCalc"></div>
 <p id="docText"></p>
@@ -159,26 +182,48 @@ summary{cursor:pointer;font-size:14px}
 <details><summary>另一份结果 · 这条观点在微观观点句库里怎么保留？</summary>
 <p>大纲只需要看话题汇总。真要写一句具体的话，还得能回到原文。选上面任意一句，就能查到它的来源和份额。</p>
 <p id="micro"></p><a id="origin" target="_blank" rel="noopener noreferrer"></a>
-<p>这里只演示来源权重乘篇内份额。实际入库还要保存原句、网址、段落号、采集时间和审核记录。这个数用来描述它在库里的份额，无法证明原句一定正确。</p></details>
+<p>这里只演示来源权重乘篇内份额。实际入库还要保存原句、网址、标题路径、段落号、采集时间、分票理由和审核记录。这个数用来描述它在库里的份额，无法证明原句一定正确。</p></details>
 <small>按完整精度计算，显示值四舍五入，合计可能相差 0.01 个百分点。</small>
 </div></div>
-<h2>为什么 80% 到了最后只剩 38%？</h2>
-<p>其实这四个百分比，分别在回答四个问题。用默认的“在家使用”这一列复算一遍。</p>
-<ol><li><b>这句话讲了多少？</b> A1 拿出 80% 给“在家使用”。</li>
-<li><b>整篇 A 讲了多少？</b> A2 给了 65%，A3 给了 35%。三句平均，（80% ＋ 65% ＋ 35%）÷ 3 ＝ <b>60%</b>。</li>
-<li><b>A 给整体贡献多少？</b> 假设 A 的排名权重是 50%，它就贡献了 50% × 60% ＝ <b>30 个百分点</b>。</li>
-<li><b>加上 B 和 C 呢？</b> B 贡献 30% × 20% ＝ 6 个百分点，C 贡献 20% × 10% ＝ 2 个百分点。合起来是 <b>38%</b>。</li></ol>
-<div class="take"><b>试着只改一句。</b> 恢复默认后，点“改写 · 加上手机”。A1 分给在家的份额从 80% 降到 60%。三句取平均，再乘 A 的一半权重，整个样本只下降了 3.33 个百分点，变成 34.67%。</div>
-<p>再试一次，恢复默认后选“硬分类”。A1 和 A2 都归到在家使用，A3 归到远程查看。现在 A 篇的“在家使用”是 2 ÷ 3 ≈ 66.67%。这就解释了为什么数句子和算语义份额会有差别。</p>
+<h2>还是这三句话，60% 怎么变成了 65%？</h2>
+<p>点“恢复默认”，看文章 A 的“在家使用”这一列。<b>80%、65%、35%</b> 是三句话各自分给这个话题的份额。它们各有几票，决定了它们对整篇文章的影响。</p>
+<table><thead><tr><th>怎么分票</th><th>在家使用怎么算</th><th>篇内占比</th></tr></thead><tbody>
+<tr><td>三句一样重要</td><td>（80% ＋ 65% ＋ 35%）÷ 3</td><td>60%</td></tr>
+<tr><td>正文 A1 多一票</td><td>（80% × 2 ＋ 65% ＋ 35%）÷ 4</td><td>65%</td></tr>
+<tr><td>FAQ A3 多一票</td><td>（80% ＋ 65% ＋ 35% × 2）÷ 4</td><td>53.75%</td></tr>
+</tbody></table>
+<p>想象三个人在投票。A1 更偏向在家使用，给它多一票，整篇就往“在家”靠。A3 更偏向远程查看，换它多一票，整篇就往“远程”靠。<b>分母是总票数</b>，给了一张额外的票，就要除以 4。</p>
+<div class="take"><b>接上第五节。</b> 按默认问题，A 在整个样本中占 50%，它给“在家使用”贡献 50% × 65% = 32.5 个百分点。再加 B 的 6 个和 C 的 2 个，一共 <b>40.5%</b>。如果三句等权，A 只贡献 30 个百分点，总数就回到 38%。</div>
+<h2>一条观点，能不能分给三个话题？</h2>
+<div class="call" lang="en">A baby monitor allows parents to check on their baby <mark>from another room</mark> using a <mark>dedicated screen</mark>.</div>
+<p>这句话主要讲在家用专用屏，隔着房间也牵涉信号覆盖。假设把这句话分成 100 份，80 份给在家使用，5 份给远程查看，15 份给信号覆盖。这就叫<b>软分配</b>。</p>
+<p>这里把“远程查看”限定为出门后用手机看。它只分到 5 份，说明在这组模拟计算中关联很弱。单凭这句话，不能说这款设备支持外网查看。</p>
+<p>还记得 <a target="_top" href="../#yg-vector/part-6">第四步的手表例子</a> 吗？同一句话分给多个概念的那组百分比，就是我们这里说的软分配。</p>
+<div class="call"><b>这里的“分类”，和第三节是一回事吗？</b><p>第三节的 NLI 读原文和候选句，比较“支持、信息不足、矛盾”三个答案。我们取支持分，决定这句话能不能留下。</p><p>现在这句话已经留下了。我们想知道它在讲什么。<b>硬分类</b>只记分数最高的那个话题，整句算给它。<b>软分配</b>保留各话题的份额。比如 80%、5%、15% 加起来正好是一整句，既没有把一句算成三句，也不表示它有 80% 的概率是真的。</p></div>
+<p>回到「01 分一句」切换硬分类，再回到「02 算一篇」切换分票方式。只有当每句只选一类、每句又都一样重要时，才能直接数“10 句里有 6 句”。</p><h2>换成论文，为什么要把 Results 和 Limitations 放在一起？</h2>
+<p>假设你想写“两层楼也能稳定看画面”。你找到一篇研究，里面确实有一句“20 次测试都没掉线”。这句话能直接拿来用吗？</p>
+<div class="lab" id="paper">
+<b>模拟论文 · 同一台婴儿监视器</b>
+<small>虚构实验，用来练习读论文。这里单独核对证据，不计入上面的三篇搜索结果。</small>
+<div class="sheet"><div><strong>Methods · 怎么测的</strong><div lang="en">The receiver was placed 10 meters from the camera on the same floor.</div>接收器和摄像头在同一层，相距 10 米。</div>
+<div class="evidence"><strong>Results · 测到了什么</strong><div lang="en">The connection remained stable in all 20 trials.</div>20 次测试中，连接都保持稳定。</div>
+<div class="evidence"><strong>Limitations · 哪些情况没测</strong><div lang="en">The study did not test transmission between floors.</div>研究没有测试跨楼层传输。</div></div>
+<b>你准备在新文章里写哪一句？</b>
+<div id="paperChoices" class="opts" role="group" aria-label="核对英文候选句"><button type="button">同层实测</button><button type="button">跨楼层也稳定</button><button type="button">跨楼层会掉线</button></div>
+<output id="paperResult" aria-live="polite"></output>
+</div>
+<p><b>结果和限制要一起带走。</b> 我会把这三段关联到同一组实验记录。用 Results 说明观察到了什么，用 Methods 写清测试条件，再用 Limitations 检查有没有把结论说过头。限制条件即使只写在讨论部分的最后一句，也要保留。</p>
+<p>如果问的是“怎么复测”，Methods 就是直接答案。摘要再说一次相同结果，也只算一次。没有单列 Limitations 的论文，可以去讨论和方法里找适用范围。找不到的信息就标为未知。</p>
+<div class="take"><b>回到内容生产。</b> 竞品的 FAQ 告诉我们它回答了什么，售后和评论帮助发现用户还在问什么。要写“跨楼层表现”，还得找真正测过跨楼层的资料，或者安排实测。</div>
 <h2>交给写手的应该是什么？</h2>
-<p>默认结果是<b>在家使用 38%、远程查看 34%、信号覆盖 28%</b>。前两项只差 4 个百分点。比起纠结哪节排在前面，更有用的做法是先帮读者分清两个场景。</p>
+<p>默认问题下，三篇合计是<b>在家使用 40.5%、远程查看 31.5%、信号覆盖 28%</b>。读者在家和出门时各需要什么？可以按这两个场景安排大纲。</p>
 <div class="call"><b>给这篇选购指南的大纲</b><ol>
 <li>在家做饭时，只看专用屏行不行？</li>
 <li>出门之后，想在手机上看要满足哪些条件？</li>
 <li>厨房和卧室隔了两堵墙，怎么判断连接稳不稳？</li></ol></div>
 <p>如果售后反复有人问第三个问题，就值得单独补一组不同房间的测试。28% 描述的是这批文章谈了多少，不能当成用户需求比例，也不规定正文要写多少字。</p>
 <p>下一步审核新稿时，可以拿这张表找出可能漏掉的话题，再到微观观点句库逐句找依据。现有文章谈得少的地方，还要查真实需求和可靠证据，才能判断有没有值得补的新信息。</p>
-<p><a target="_top" href="../#yg-consensus-field">接着看 YG 第六步 · 从相似度算出软分配</a></p>
+<p><a target="_top" href="../#yg-consensus-field">接着看 YG 第六步 · 软分配、段落权重和排名权重</a></p>
 <p><a target="_top" href="../#rank-decay">← 第五节 · 排名衰减权重</a></p>
 </main>
 <footer><b>原文与演示</b><a target="_blank" rel="noopener noreferrer" href="https://patents.google.com/patent/CN121764975B/zh#description">YG 专利 · S1 ↗</a>
@@ -202,7 +247,7 @@ const examples=[
  ['An open-field range figure may not reflect performance indoors.','空旷场地的标称距离不一定适用于室内。',[10,15,75]],
  ['Testing the signal in different rooms helps identify weak spots.','在不同房间测试信号可以发现覆盖薄弱的位置。',[15,10,75]]
 ];
-const changed=['A parent can check the dedicated screen at home and switch to the phone app while away.','家长在家看专用屏，出门改用手机。',[60,25,15]];
+const changed=['A parent can check the dedicated screen from the kitchen and also use the phone app at home.','家长在厨房看专用屏，在家也能用手机。',[60,25,15]];
 const id=i=>'ABC'[Math.floor(i/3)]+(i%3+1);
 const sum=arr=>arr.reduce((a,b)=>a+b,0);
 const maxI=a=>a.indexOf(Math.max(...a));
@@ -210,13 +255,13 @@ const pct=x=>Number((x*100).toFixed(2))+'%';
 const num=x=>Number(x.toFixed(4)).toString();
 const keys=[0,1,2];
 const weights=[[.5,.3,.2],[4/7,2/7,1/7],[1/3,1/3,1/3]];
-const bweights=[[1/3,1/3,1/3],[.5,.25,.25]];
+
 const lab=['50 / 30 / 20','4 / 2 / 1 票','各占三分之一'];
 const mark=(key,sel)=>{if($(key))$(key).querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===sel))};
 const stack=a=>a.map((v,k)=>'<i class="c'+k+'" title="'+topics[k]+' '+pct(v)+'" style="width:'+v*100+'%">'+(v>=.14?pct(v):'')+'</i>').join('');
 const selectCell=(x,j,t)=>'<td class="'+(j===t?'selected':'')+'">'+pct(x)+'</td>';
 const dot=(a,b)=>sum(a.map((v,j)=>v*b[j]));
-const start=()=>({i:0,step:0,t:0,mode:0,wi:0,edit:0,ti:0,bi:0,smooth:0});
+const start=()=>({i:0,step:1,ask:0,t:0,mode:0,wi:0,edit:0,ti:0,bi:0,smooth:0});
 let state=start();
 const round=x=>Math.round(x*1e12)/1e12;
 const soft=(row,temp)=>{
@@ -227,10 +272,13 @@ const soft=(row,temp)=>{
 function draw(){
  const {i,step,t,mode,wi,edit,ti,bi,smooth}=state,d=Math.floor(i/3);
  const data=examples.slice();if(edit)data[0]=changed;
- const temp=[.2,.1,.4][ti], w=weights[wi], inside=bweights[bi],eps=smooth?.01:0;
+ const temp=[.2,.1,.4][ti], w=weights[wi],eps=smooth?.01:0;
+ const votes=[bi?[1,1,1]:state.ask?[1,1,2]:[2,1,1],[1,1,1],[1,1,1]];
+ const shares=votes.map(row=>row.map(n=>n/sum(row)));
+ const inside=shares[d];
  const results=data.map(a=>soft(a[2],temp));
  const dist=results.map(({q})=>mode?keys.map(k=>+(k===maxI(q))):q);
- const avg=keys.map(j=>keys.map(k=>dot(inside,keys.map(m=>dist[3*j+m][k]))));
+ const avg=keys.map(j=>keys.map(k=>dot(shares[j],keys.map(m=>dist[3*j+m][k]))));
  const doc=avg.map(row=>row.map(v=>(v+eps)/(sum(row)+3*eps)));
  const total=keys.map(k=>dot(w,doc.map(v=>v[k])));
  const topic=topics[t],best=maxI(total);
@@ -253,13 +301,28 @@ function draw(){
   $('den').textContent='以“'+topic+'”为例，'+num(result.raw[t])+' ÷ '+num(sum(result.raw))+' ≈ '+pct(result.q[t])+'。';
   $('tau').textContent=mode?'上表保留软分配计算，当前硬分类只取第一名。':'相似度先除以 '+temp+'，再取指数。温度越小，第一名通常分得越多。';
  }
+ const ask=state.ask,hero=ask?2:0;
+ $('roleEditor').hidden=d!==0;
+ $('fixedNote').hidden=d===0;
+ mark('queries',ask);
+ $('questionEn').textContent=ask?'Can I switch from the home screen to the phone app when I go out?':'Can I use a dedicated screen to check on my baby from another room at home?';
+ $('questionZh').textContent=ask?'出门后能从专用屏切到手机上看吗？':'在家隔着房间能用专用屏看吗？';
+ const paths=['H2 · 在家看画面','H3 · 两种设备搭配','FAQ / H3 · 离家后怎么切换'];
+ keys.forEach(k=>{
+  const el=$('pick'+k);
+  el.setAttribute('aria-pressed',i===k);
+  el.innerHTML='<span><small>'+id(k)+'　'+paths[k]+'</small>'+data[k][1]+'<i><em style="width:'+pct(shares[0][k])+'"></em></i></span><b>'+votes[0][k]+' 票<small>'+pct(shares[0][k])+'</small></b>';
+ });
+ const rationale=ask?'A3 在 FAQ 里明确讲了从屏幕切到远程 App。':'A1 直接提到在另一个房间用专用屏看。';
+ const comparison=keys.map(k=>dist[k][t]);
+ const plain=sum(comparison)/3;
+ $('voteReason').textContent=(bi?'对照组给三句各 1 票。':rationale+'所以给 '+id(hero)+' 两票，占整篇的一半。')+'“'+topic+'”按三句平均是 '+pct(plain)+'，当前是 '+pct(avg[0][t])+'。';
  const order=keys.map(k=>3*d+k);
  $('docName').textContent='文章 '+'ABC'[d]+' · 3 条观点';
- $('docRows').innerHTML=order.map((ix,k)=>'<tr class="'+(ix===i?'hot':'')+'"><td>'+id(ix)+'</td>'+dist[ix].map((v,j)=>selectCell(v,j,t)).join('')+'</tr>').join('');
+ $('docRows').innerHTML=order.map((ix,k)=>'<tr class="'+(ix===i?'hot':'')+'"><td>'+id(ix)+' · '+votes[d][k]+'票</td>'+dist[ix].map((v,j)=>selectCell(v,j,t)).join('')+'</tr>').join('');
  $('docAvg').innerHTML='<tr><td>篇内汇总</td>'+avg[d].map((v,j)=>selectCell(v,j,t)).join('')+'</tr>';
- $('docCalc').textContent=topic+'　'+(bi?order.map((ix,k)=>pct(dist[ix][t])+' × '+pct(inside[k])).join(' ＋ '):'('+order.map(ix=>pct(dist[ix][t])).join(' ＋ ')+') ÷ 3')+' ≈ '+pct(avg[d][t]);
- $('docBar').innerHTML=stack(doc[d]);
- $('docText').textContent='把同一列的数字'+(bi?'分别乘以 50%、25%、25% 再相加。':'相加，再除以这篇的 3 条观点。')+(smooth?'再给每类加 0.01、除以 1.03，得到下方用于汇总的比例。':'每篇都做一次，长文章就不会仅因句子多而多占份额。');
+ $('docCalc').textContent=topic+'　('+order.map((ix,k)=>pct(dist[ix][t])+(votes[d][k]>1?' × '+votes[d][k]:'')).join(' ＋ ')+') ÷ '+sum(votes[d])+' ≈ '+pct(avg[d][t]);
+ $('docText').textContent='先乘每句的票数，加起来后除以总票数 '+sum(votes[d])+'。'+(smooth?'每类再加 0.01、除以 1.03，得到用于下一步的比例。':'每篇都先分完自己的 100%，再乘排名权重。');
  if(yg)$('smoothMath').textContent=smooth?'以“'+topic+'”为例，('+num(avg[d][t])+' + 0.01) ÷ 1.03 ≈ '+pct(doc[d][t]):'当前直接采用篇内汇总值。';
  $('weightRows').innerHTML=keys.map(k=>'<tr class="'+(k===d?'hot':'')+'"><td>'+'ABC'[k]+'</td><td>'+pct(w[k])+'</td><td>'+pct(doc[k][t])+'</td><td class="selected">'+pct(w[k]*doc[k][t])+'</td></tr>').join('');
  $('whatTopic').textContent='看“'+topic+'”这一列';
@@ -268,11 +331,11 @@ function draw(){
  $('finalRows').innerHTML=keys.map(k=>'<tr><td>'+'ABC'[k]+' × '+pct(w[k])+'</td>'+doc[k].map((v,j)=>selectCell(v*w[k],j,t)).join('')+'</tr>').join('');
  $('last').innerHTML='<tr><td>整个样本</td>'+total.map((v,j)=>selectCell(v,j,t)).join('')+'</tr>';
  $('finalBar').innerHTML=stack(total);
- $('advice').textContent=['可以先解释在家能否直接看专用屏，再说什么时候需要用手机。','可以先讲出门后能否用手机看，再核对具体型号的网络条件。','可以先讲户型、墙体和距离，再告诉读者应该怎样看实测记录。'][best];
+ $('advice').textContent=(state.ask?'先回答手机切换需要哪些条件。':'先回答隔着房间能否用专用屏看。')+'样本里占比最高的是“'+topics[best]+'”。'+['大纲可以补上专用屏的使用范围。','记得核对具体型号的网络要求。','可以先讲户型、墙体和距离，再告诉读者应该怎样看实测记录。'][best];
  $('traceLabel').textContent='一路追踪「'+topic+'」　·　'+modeLabel;
  $('trail').innerHTML=[id(i)+' 这句','ABC'[d]+' 整篇','ABC'[d]+' 的贡献','整个 SERP'].map((name,k)=>'<div><small>'+name+'</small><strong>'+pct([dist[i][t],doc[d][t],w[d]*doc[d][t],total[t]][k])+'</strong></div>').join('');
  $('endResult').textContent='当前样本　'+topics.map((s,k)=>s+' '+pct(total[k])).join('　');
- $('settings').textContent='文章权重 '+lab[wi]+' · '+(bi?'首句占一半':'篇内等权')+(smooth?' · 已平滑':'')+(edit?' · 已改写 A1':'')+(yg?' · 温度 '+temp:'');
+ $('settings').textContent='文章权重 '+lab[wi]+' · '+(bi?'三句平均':state.ask?'A3 · FAQ 两票':'A1 · 正文两票')+' · '+(state.ask?'出门切换':'在家看屏')+(smooth?' · 已平滑':'')+(edit?' · 已改写 A1':'')+(yg?' · 温度 '+temp:'');
  $('lines').innerHTML=data.map(([s,c],ix)=>'<div class="line"><b>'+id(ix)+'</b><div><div lang="en">'+s+'</div><small>'+c+'</small><small>'+dist[ix].map((x,k)=>topics[k]+' '+pct(x)).join(' ／ ')+'</small></div></div>').join('');
  $('micro').textContent=id(i)+' 的来源是文章 '+'ABC'[d]+'。文章占 '+pct(w[d])+'，这句在篇内占 '+pct(inside[i%3])+'，相乘约为 '+pct(w[d]*inside[i%3])+'。';
  $('origin').href=$('ref'+d).href;
@@ -288,6 +351,22 @@ $('item').oninput=()=>{state.i=+$('item').value;draw()};
 $('prev').onclick=()=>{state.step=Math.max(state.step-1,0);draw()};
 $('next').onclick=()=>{state.step=(state.step+1)%4;draw()};
 $('reset').onclick=()=>{state=start();draw()};
+const verdicts=[
+ ['The connection was stable in all 20 tests at 10 meters on the same floor.','可以这样写','测试条件和次数都保留了。要引用时，把“同层、10 米、20 次”跟结果一起写。'],
+ ['The monitor also works reliably between floors.','证据不足','20 次都在同一层。研究没测过楼上和楼下，无法保证跨楼层也稳定。'],
+ ['The connection drops between floors.','证据不足','没测过，也推不出一定会掉线。把跨楼层表现列为待验证的问题。']
+];
+function showPaper(j){
+ mark('paperChoices',j);
+ const [claim,verdict,why]=verdicts[j];
+ $('paperResult').innerHTML='<div lang="en">'+claim+'</div><b>'+verdict+'</b>　'+why;
+}
+bind('paperChoices',showPaper);
+showPaper(1);
+$('voteList').innerHTML=keys.map(k=>'<button id="pick'+k+'" type="button"></button>').join('');
+bind('voteList',j=>state.i=j);
+bind('queries',j=>{state.ask=j;state.i=j?2:0});
+$('toA').onclick=()=>{state.i=state.ask?2:0;draw()};
 draw();
 })();
 
