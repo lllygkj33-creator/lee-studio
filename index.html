@@ -6,10 +6,10 @@
 <meta name="description" content="Lee Studio · GEO 研究与实战记录">
 <meta name="referrer" content="no-referrer">
 <title>Lee Studio · GEO 研究与实战</title>
-<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="studio.css?v=2">
 <link rel="icon" href="mark.svg">
 <script defer src="landscape.js"></script>
-<script defer src="studio.js"></script>
+<script defer src="studio.js?v=2"></script>
 </head>
 <body>
 <header>
@@ -18,11 +18,12 @@
     <a class="brand" href="#home"><img src="mark.svg" alt="" width="34" height="34">Lee Studio</a>
     <button id="find" data-icon="search" aria-label="搜索文档"><span>搜索文档…</span><kbd>⌘ K</kbd></button>
     <div class="utilities">
+      <a href="#favorites" data-icon="star" title="我的收藏" aria-label="我的收藏"></a>
       <a href="https://github.com/lllygkj33-creator/lee-studio" target="_blank" rel="noopener noreferrer" aria-label="查看 GitHub 仓库" title="GitHub 仓库"><svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.69-1.29-1.69-1.06-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.39.97.1-.75.41-1.27.74-1.56-2.58-.3-5.29-1.29-5.29-5.74 0-1.27.45-2.31 1.2-3.13-.12-.29-.52-1.47.11-3.08 0 0 .98-.31 3.2 1.2a11 11 0 0 1 5.82 0c2.21-1.51 3.19-1.2 3.19-1.2.64 1.61.24 2.79.12 3.08.75.82 1.19 1.86 1.19 3.13 0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.16v3.16c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7"/></svg></a>
     </div>
   </div>
   <nav class="wrap" aria-label="栏目">
-    <a href="#home">首页</a><a href="#research">GEO 研究</a><a href="#practice">实战记录</a><a href="#favorites">我的收藏</a>
+    <a href="#consensus">共识语义场</a><a href="#holes">结构洞</a><a href="#evidence">多源证据交叉</a><a href="#cases">案例</a>
   </nav>
 </header>
 <div class="wrap layout">
@@ -33,7 +34,7 @@
 <dialog id="editor">
   <form>
     <div class="line"><h2>新建文档</h2><button type="button" data-close data-icon="close" aria-label="关闭"></button></div>
-    <select name="section" aria-label="栏目"><option value="research">GEO 研究</option><option value="practice">实战记录</option></select>
+    <select name="section" aria-label="栏目"><option value="consensus">共识语义场</option><option value="holes">结构洞</option><option value="evidence">多源证据交叉</option><option value="cases">案例</option></select>
     <input name="headline" maxlength="120" required placeholder="文档标题" aria-label="文档标题">
     <div class="line"><small>提交至 GitHub 后公开</small><button class="primary" type="submit">前往 GitHub 撰写 ↗</button></div>
   </form>

@@ -10,12 +10,19 @@
 2. 保留文件顶部的两条分隔线及中间的标题、栏目。用 Markdown 写正文，二、三级标题会自动生成目录。
 3. 将更改提交到 main，或通过拉取请求合并到 main。GitHub Pages 构建成功后刷新网站。
 
-手动添加文章时，文件路径使用 `_posts/YYYY-MM-DD-英文短名.md`。短名须全站唯一。文件开头使用以下格式，实战记录把 research 改为 practice。
+手动添加文章时，文件路径使用 `_posts/YYYY-MM-DD-英文短名.md`。短名须全站唯一。文件开头使用以下格式，section 按栏目填写。
+
+| 栏目 | section |
+| --- | --- |
+| 共识语义场 | consensus |
+| 结构洞 | holes |
+| 多源证据交叉 | evidence |
+| 案例 | cases |
 
 ```yaml
 ---
 title: "文章标题"
-section: research
+section: consensus
 ---
 ```
 

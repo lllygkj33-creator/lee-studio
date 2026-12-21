@@ -129,3 +129,9 @@ article .tools button{width:auto;padding:0 7px;font-size:14px}
 .reader article{min-width:0}
 .reader:not(:has(.toc)){grid-template-columns:minmax(0,820px)}
 @media(max-width:480px){form .line:last-child{flex-wrap:wrap}}
+.utilities [aria-current]{color:var(--blue)}
+@media(max-width:500px){
+  nav{gap:0;justify-content:space-between;font-size:clamp(12px,3.5vw,14px)}
+  .utilities{gap:13px}
+  .bar{gap:6px}
+}

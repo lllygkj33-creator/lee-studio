@@ -14,7 +14,7 @@ function icon(name,fill=false){
   return '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="'+(fill?'currentColor':'none')+'"><path d="'+paths[name]+'"/></svg>';
 }
 document.querySelectorAll('[data-icon]').forEach(el=>el.insertAdjacentHTML('afterbegin',icon(el.dataset.icon)));
-const labels={research:'GEO 研究',practice:'实战记录'};
+const labels={consensus:'共识语义场',holes:'结构洞',evidence:'多源证据交叉',cases:'案例'};
 const repo='https://github.com/lllygkj33-creator/lee-studio';
 const key='lee-studio.stars', tree=$('#tree'), main=$('main'), editor=$('#editor'), search=$('#search'), form=$('form');
 const escapeText=value=>value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -84,10 +84,10 @@ function render(scroll=true){
   const [target,anchor]=location.hash.slice(1).split('/');
   route=target||'home';
   doc=docs.find(d=>d.id===route);
-  if(!doc&&!['home','research','practice','favorites'].includes(route))route='home';
+  if(!doc&&!['home',...Object.keys(labels),'favorites'].includes(route))route='home';
   section=doc?.section||route;
   document.title=(doc?.title||labels[route]||(route==='favorites'?'我的收藏':'GEO 研究与实战'))+' · Lee Studio';
-  document.querySelectorAll('nav a').forEach(a=>{
+  document.querySelectorAll('nav a,.utilities a[href="#favorites"]').forEach(a=>{
     if(a.hash==='#'+section)a.setAttribute('aria-current','page');
     else a.removeAttribute('aria-current');
   });
@@ -107,7 +107,7 @@ function render(scroll=true){
 }
 function edit(category){
   form.reset();
-  form.elements.section.value=category||(labels[section]?section:'research');
+  form.elements.section.value=category||(labels[section]?section:'consensus');
   editor.showModal();
   form.elements.headline.focus();
 }
@@ -160,7 +160,7 @@ async function load(){
     docs=rows.map(item=>{
       const content=new DOMParser().parseFromString(item.html,'text/html');
       return {...item,id:encodeURIComponent(item.id),body:content.body.textContent,
-        star:saved.has(encodeURIComponent(item.id)),section:item.section==='practice'?'practice':'research'};
+        star:saved.has(encodeURIComponent(item.id)),section:Object.hasOwn(labels,item.section)?item.section:'consensus'};
     });
   }catch{failed=true;}
   render();
