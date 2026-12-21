@@ -272,7 +272,7 @@ const showProduction=(()=>{
       return ['候选稿的这句话，最像哪条已有观点？',
         '这三句均为教学改写，含故意设置的错误。假设已检查过与 Query 的相关性，再找最接近的旧句，核对适用条件和否定词。',
         '<div class="action-row">'+choices('candidate',[[0,'A　屏幕宽度'],[1,'B　侧面观看'],[2,'C　冻结窗格']])+countSwitch()+'</div>'+
-        note('<a href="#candidate-alignment">第八节 · 用 Momcozy 新稿逐句查库 →</a>　<a href="#yg-alignment">YG 解读 · S2</a>')+
+        note('<a href="#candidate-alignment">第八节 · 用 Momcozy 新稿逐句查库 →</a>　<a href="#yg-alignment">YG 解读 · S2</a><br><a href="#intent-filter">第九节 · 查库前，先过滤离题句 →</a>')+
         field('候选句 '+ 'ABC'[j]+'　['+candidates[j][1].join(', ')+']',candidates[j][0])+
         field('最接近的参照 · '+m.id+'　余弦 '+sim.toFixed(3),m.claim)+
         bars(matches[j].slice(0,3).map(x=>x.id),matches[j].slice(0,3).map(x=>x.sim))+

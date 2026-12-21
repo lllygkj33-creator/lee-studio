@@ -1,0 +1,187 @@
+---
+title: "第九步：意图一致性过滤，先看 Query 再查观点库"
+section: yg
+order: 9
+layout: none
+---
+{% raw %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第九步：意图一致性过滤，先看 Query 再查观点库 · Lee Studio</title>
+<script>if(self!==top)document.documentElement.classList.add('embedded')</script>
+<link rel="stylesheet" href="../assets/reading.css">
+<style>*{font-variant-numeric:tabular-nums}
+[lang=en]{font:16px/1.5 Arial,sans-serif}
+button{font:inherit;font-size:14px;line-height:1.45;padding:8px 10px;color:#111;background:white;border:1px solid #1113;border-radius:0;cursor:pointer}
+button:hover{border-color:var(--blue)}
+button[aria-pressed=true]{color:white;background:var(--blue);border-color:var(--blue)}
+.lab{font-size:15px;line-height:1.6}
+.lab small,.cap{display:block}
+.lab .cap,.cap{font-size:14px;color:var(--blue);font-weight:650}
+.lab p{margin:7px 0 10px}
+.head,.tabs{display:flex;gap:6px;align-items:center;justify-content:space-between}
+.head{margin:0 0 8px;flex-wrap:wrap}
+.head button{font-size:13px;padding:5px 10px}
+.tabs{align-items:stretch;margin:8px 0}
+.tabs button{flex:1;min-width:0;padding:9px 3px}
+#queryText{border-left:3px solid var(--blue);background:white;padding:10px 12px;margin-bottom:16px}
+#queryText small{margin-top:3px}
+#lab label{padding:0;display:block}
+#lab select{font-size:15px;background:white;margin:6px 0}
+#lab output{margin:0 0 12px;background:white;white-space:normal;border-left-color:#111}
+#lab output small{margin-top:4px}
+#decision{display:block;color:var(--blue);margin:8px 0 2px}
+#cut{width:100%;margin:0;height:20px;cursor:pointer;appearance:none;border-radius:0;background:transparent}
+#cut::-webkit-slider-runnable-track{background:#2455ff30;height:5px}
+#cut::-webkit-slider-thumb{appearance:none;background:#2455ff;width:15px;height:19px;margin-top:-7px;border-radius:0}
+#cut::-moz-range-track{background:#2455ff30;height:5px}
+#cut::-moz-range-thumb{background:#2455ff;width:15px;height:19px;border:0;border-radius:0}
+#cutValue{font-size:20px;color:var(--blue)}
+#scores{margin:10px 0}
+.score{display:grid;width:100%;text-align:left;align-items:center;grid-template-columns:26px minmax(90px,1fr) minmax(72px,1.6fr) 48px 42px;gap:7px;padding:9px 8px;margin-top:4px}
+#scores .score[aria-pressed=true]{background:#2455ff0b;color:#111;border-color:var(--blue)}
+.score i{position:relative;display:block;background:#1111;height:7px}
+.score i:after{content:"";position:absolute;top:-5px;bottom:-5px;width:2px;background:#111;left:var(--cut)}
+.score em{display:block;background:#1115;height:100%}
+.score.pass em{background:var(--blue)}
+.score.pass b{color:var(--blue)}
+.score .num{text-align:right}
+.score b:last-child{text-align:center;font-size:13px}
+.summary{background:#111;color:white;padding:12px 14px;margin:10px 0}
+.summary small{color:#fff}
+#review,.take{background:#2455ff08;border-left:3px solid var(--blue);padding:12px 14px;margin:12px 0}
+#review b{display:block;color:var(--blue)}
+#lab details,details{border-block:1px solid var(--line);padding:12px 0;margin-top:16px}
+summary{color:var(--blue);cursor:pointer;font-weight:600}
+#work{background:white;padding:12px;margin-top:10px}
+#work ol{padding-left:22px;margin:7px 0}
+#work li{margin:6px 0}
+#work .vectors{font-family:ui-monospace,monospace;font-size:14px}
+#work .vectors b{color:var(--blue)}
+#scoreNote{margin:8px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:16px 0}
+.two>div{border-top:2px solid var(--blue);padding-top:8px}
+.two>div+div{border-color:#111}
+.two b{display:block}
+@media(max-width:540px){.score{font-size:12px;grid-template-columns:18px minmax(68px,1fr) minmax(38px,1fr) 34px 28px;padding:9px 3px;gap:4px}.score b:last-child,.tabs button{font-size:12px}#lab select{font-size:14px}.two{grid-template-columns:1fr}.lab .cap{font-size:13px}}
+</style></head><body><header><a target="_top" href="../#yg">← Lee Studio · YG 门控方法解读</a><h1>第九步：意图一致性过滤，先看 Query 再查观点库</h1></header>
+<main><span class="kicker">YG 门控方法解读　/　09　　S2 · Momcozy 婴儿监视器</span>
+<p class="lead">上一节，新稿拆出了 4 条观点，旧库里有 9 条。为什么最后只做了 27 次新旧句比较，少掉的 9 次去了哪里？</p>
+<p>如果读者正在找“怎么测两层楼的监视器信号”，配送时效即使很少有人写，也帮不了他。把配送句拿去查库，反而容易把离题当成新发现。</p>
+<div class="take"><b>YG 在 S2 先检查新句和用户问题的关系。</b> 默认例子里，4 句先各自和 Query 比一次，3 句通过，再做 3 × 9 = 27 次新旧句比较。前面的 4 次意图比较单独算。</div>
+<p>这是第八节“候选文章语义对齐”里最先执行的筛选。教学顺序上，我们先看完整过程，再把这一步拆开讲。</p><h2>把问题换成配送，原来被跳过的 N4 会怎样？</h2>
+<p>先保持选中 N4，点“能否两日送达”。看英文原句有没有变，再看分数和去留。然后点“恢复默认”，把门槛收紧到 0.92，看看哪条实用建议消失了。</p>
+<p class="note">沿用第八节的四条英文候选句。配送承诺和测量数据都是虚构示例。页面用人工设定的五维向量计算余弦相似度，不运行模型。中文只帮助理解，示例编辑的选择供对照。</p><div id="lab" class="lab">
+<div class="head"><b class="cap">01　用户在问什么？</b><button id="reset" type="button">恢复默认</button></div>
+<div id="queries" class="tabs" role="group" aria-label="切换目标查询"><button>两层楼怎么测</button><button>混凝土墙影响</button><button>能否两日送达</button></div>
+<div id="queryText"></div>
+<label class="cap" for="focus">02　选一句跟着看</label>
+<select id="focus">
+<option value="0">N1 · 隔墙可能缩短距离</option>
+<option value="1">N2 · 两堵墙的模拟数据</option>
+<option value="2">N3 · 分房间检查信号</option>
+<option value="3" selected>N4 · 商家提供两日送达</option>
+</select>
+<output for="focus cut" id="pair" aria-live="polite"></output>
+<div class="head"><label for="cut" class="cap">03　拖动筛选门槛</label><b id="cutValue">0.60</b></div>
+<input type="range" id="cut" min="0" max="100" step="1" value="60" aria-describedby="legend">
+<div id="presets" class="tabs" role="group" aria-label="门槛示例"><button>放宽到 0.15</button><button>默认 0.60</button><button>收紧到 0.92</button></div>
+<small id="legend">黑线是门槛。横条越长，模拟相关度越高。蓝色继续查库，灰色先跳过。点任意一行可看原句。</small>
+<div id="scores" role="group" aria-label="查看四句观点的相关度"></div>
+<div id="result" class="summary" aria-live="polite"></div>
+<div id="review"></div>
+<small>“跳过”只影响这次查询的后续计算。原句仍保留在稿件记录里。切换问题会重算分数，拖动门槛只改变放行结果。</small>
+<details id="more"><summary id="calcTitle">展开计算过程</summary><div id="work"></div><small id="scoreNote">这里手工设定了五维向量，使用完整精度判断，显示三位小数。余弦相似度可以为负，本例的 12 组分数都在 0 到 1 之间。</small></details>
+</div>
+<h2>同样是 N1，为什么有两个相似度？</h2>
+<p>恢复默认，选 N1。程序先问这句话和用户问题有多近，通过后才问它最像哪条旧观点。</p>
+<table><thead><tr><th>对象</th><th>模拟得分</th><th>这个分数用在哪里</th></tr></thead><tbody>
+<tr><td>N1 ↔ Query</td><td>0.924</td><td>意图检查。达到本例门槛 0.60，继续查库。</td></tr>
+<tr><td>N1 ↔ C1</td><td>0.984</td><td>旧库检索。C1 是九条旧观点里分数最高的一条，留给下一步筛选。</td></tr>
+</tbody></table>
+<p>把门槛调到 0.93，N1 就会在第一轮停下。即使我们从第八节已经知道它和 C1 很像，本轮也不会靠那个 0.984 把它捞回来。</p>
+<h2>对照专利，q 和 v 分别指什么？</h2>
+<p>在 <a target="_blank" rel="noopener noreferrer" href="https://patents.google.com/patent/CN121764975B/zh#description">YG 专利 CN121764975B · 实施例 1，S2 ↗</a> 中，q 是用户的问题，v 是从待发文章提取出来的一条候选观点。用同一套句子编码模型把二者表示成向量，分别写作 h(q) 和 h(v)。</p>
+<div class="call"><b>用两层住宅的问题和 N1 代入</b>
+<p>h(q) = [3, 4, 1, 0, 1]<br>h(v) = [4, 3, 0, 0, 0]</p>
+<ol><li>对应相乘再相加，3 × 4 ＋ 4 × 3 ＝ 24。</li>
+<li>两个向量的长度分别为 √27 和 √25。</li>
+<li>24 ÷ (√27 × √25) ≈ <b>0.924</b>。与本例 0.60 比较，这句留下。</li></ol></div>
+<details><summary>把演示写成程序，最少要做哪些判断？</summary>
+<p>设相关度 r = cos(h(q), h(v))，筛选门槛为 τ。本页用下面的判断方式。</p>
+<ol><li>若 r &lt; τ，记录“离题”，本轮到此为止。</li>
+<li>若 r ≥ τ，保留 v，拿它与共识观点句库逐条比较，找出最高相似度和相应的旧句。</li>
+<li>把查询、观点句编号、原始段落、分数、门槛及去留一起记下来，方便复核。</li></ol>
+<p>专利说明了离题观点不参与后续有效增益计算。本页的符号、等号处理、记录字段和 0.60 都是演示设置。分数处在门槛附近时，用未四舍五入的数做判断。</p></details>
+<h2>为什么不能照搬第三节的 0.85？</h2>
+<p>第三节用 NLI 看原段落是否支持候选句，这里用余弦相似度看它跟问题是否相关。举个例子，商家可能确实承诺两日送达。原文完全支持这句话，它仍然解决不了测试信号的问题。</p>
+<p>再看 N2。默认相关度是 0.822，排在 0.60 以上，可它的距离数据是虚构的。<b>相关、忠实、新颖、可信</b>各有自己的判断依据。</p>
+<h2>实际落地，门槛怎么定？</h2>
+<ol><li>先请编辑给一批真实英文 Query 和候选句标注“值得查库”或“暂时跳过”。记得放进一些很像主题却没回答问题的句子，也放入条件和例外。</li>
+<li>用准备部署的模型打分，尝试不同门槛。分别看多少有用句子被漏掉、多少无关句子被放行。</li>
+<li>在另一批没参与选门槛的文章上复查。换模型或换业务场景后再验证。若漏掉测试条件的代价很高，可安排人工复核。</li></ol>
+<div class="take"><b>本节的产出</b><br>一份有查询、原句、分数和去留的记录。通过者可以继续做新旧句对照，跳过者不进本轮增益计算。稿件怎么改，仍要结合上下文判断。</div><p>接下来，拿留下的句子和旧库对照，区分重复表达、冲突候选与新增候选。</p><p><a target="_top" href="../#intent-filter">回到第九节 · 编辑怎么处理被跳过的句子</a></p><p><a target="_top" href="../#yg-alignment">← 第八节 · 候选文章语义对齐</a></p></main><footer><a target="_blank" rel="noopener noreferrer" href="https://patents.google.com/patent/CN121764975B/zh#description">YG 专利 CN121764975B · 实施例 1，S2 ↗</a><a target="_top" href="../#process/8">GEO 内容生产过程 · 第 8 步</a></footer>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const queries=[
+ ['How do I check the range of a baby monitor in a two-story home?','两层住宅里，怎么检查婴儿监视器的信号覆盖？',[3,4,1,0,1],[0,1,2]],
+ ['How do two concrete walls affect a baby monitor’s range?','隔着两堵混凝土墙，监视器的传输距离会受什么影响？',[4,1,2,0,2],[0,1]],
+ ['Does the retailer offer two-day shipping for this baby monitor?','这家商店给这款婴儿监视器提供两日送达吗？',[1,0,4,0,-1],[3]]
+];
+const claims=[["A baby monitor may have a shorter range when walls are in the way.", "隔着墙，婴儿监视器的传输距离可能缩短。", [4, 3, 0, 0, 0]], ["In a simulated test of model X, the usable range fell from 20 m to 12 m across two concrete walls.", "虚构实验中，X 型号隔两堵混凝土墙的有效距离从 20 米降到 12 米。", [4, 2, 0, 0, 3]], ["Room-by-room signal checks can reveal areas with poor reception.", "逐个房间检查信号，找出接收效果差的地方。", [1, 5, 1, 0, 1]], ["The retailer offers two-day shipping.", "零售商提供两日送达服务。", [0, 0, 1, 0, -1]]];
+const labels=['墙体与距离','模拟距离','逐个房间测','两日送达'];
+const reasons=[
+ ['隔墙会影响测试结果，这是解释测试条件的背景。','这组数字涉及墙体和传输距离。它虽然切题，仍是虚构数据，不能当作实测引用。','这句给出了可以直接执行的动作，去不同房间检查信号。','即使两天就能送到，也没有告诉读者怎么测信号。'],
+ ['这句交代了墙体可能缩短距离，能给后面的具体例子作铺垫。','条件最接近，正好说到两堵混凝土墙。数字是虚构的，过了相关度门槛仍然不能发布。','逐个房间测试对整篇指南有用，却没讲清两堵混凝土墙的影响。可以留到实测步骤那一节。','送货速度和墙体对信号的影响无关。'],
+ ['读者关心包裹什么时候能到，墙体对信号的影响帮不上忙。','传输距离和配送时间是两回事。','这句适合放到安装后的使用指南里。','有直接关系。不过要确认具体商品和地区是否适用，还得核对商家的配送条款。']
+];
+const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+const cos=(a,b)=>dot(a,b)/Math.sqrt(dot(a,a)*dot(b,b));
+const fmt=x=>x.toFixed(3),id=i=>'N'+(i+1),names=ids=>ids.map(id).join('、')||'无';
+const preset=[15,60,92];
+let q=0,n=3;
+function bind(group,fn){$(group).querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{fn(i);render()})}
+function highlight(group,i){$(group).querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))}
+$('scores').innerHTML=labels.map((l,i)=>'<button class="score"><b>'+id(i)+'</b><span>'+l+'</span><i aria-hidden="true"><em></em></i><span class="num"></span><b></b></button>').join('');
+function render(){
+ const [en,zh,a,good]=queries[q],cut=Number($('cut').value)/100;
+ const scores=claims.map(c=>cos(a,c[2])),all=claims.map((_,i)=>i);
+ const pass=all.filter(i=>scores[i]>=cut),skip=all.filter(i=>scores[i]<cut);
+ const missed=good.filter(i=>skip.includes(i)),extra=pass.filter(i=>!good.includes(i));
+ const [sen,desc,b]=claims[n],ok=pass.includes(n);
+ $('focus').value=n;
+ highlight('queries',q);highlight('presets',preset.indexOf(+$('cut').value));highlight('scores',n);
+ $('queryText').innerHTML='<div lang="en">'+en+'</div><small>'+zh+'</small>';
+ $('cutValue').textContent=cut.toFixed(2);
+ $('cut').setAttribute('aria-valuetext',cut.toFixed(2));
+ $('pair').innerHTML='<div lang="en">'+sen+'</div><small>'+desc+'</small><b id="decision">'+id(n)+'　'+fmt(scores[n])+(ok?' ≥ ':' < ')+cut.toFixed(2)+'　'+(ok?'继续查库':'本轮跳过')+'</b>'+reasons[q][n];
+ $('scores').style.setProperty('--cut',cut*100+'%');
+ [...$('scores').children].forEach((row,i)=>{
+  row.classList.toggle('pass',pass.includes(i));
+  row.querySelector('em').style.width=(scores[i]*100)+'%';
+  row.querySelector('.num').textContent=fmt(scores[i]);
+  row.lastElementChild.textContent=pass.includes(i)?'查库':'跳过';
+ });
+ $('result').innerHTML='<b>留下 '+pass.length+' / 4 句　'+names(pass)+'</b><small>本轮跳过　'+names(skip)+'</small><small>'+(q===0?'沿用第八节的 9 条旧观点，接下来要做 '+pass.length+' × 9 = '+pass.length*9+' 次新旧句比较。':'换了目标查询，实际查库时也要用对应查询的搜索样本。这里仅演示第一轮筛选。')+'</small>';
+ const mismatches=[];
+ if(missed.length)mismatches.push('可能漏了 '+names(missed)+'。'+(missed.includes(2)&&q===0?'N3 恰好告诉读者怎么测。':'可以回看这些句子能否直接回答问题或交代必要条件。'));
+ if(extra.length)mismatches.push('多放进了 '+names(extra)+'。'+(q===2?'同样讲婴儿监视器，也未必回答配送问题。':'先确认它们是否真能帮助回答当前问题。'));
+ $('review').innerHTML='<b>和示例编辑的选择比一比</b>编辑会先留 '+names(good)+'。'+(mismatches.join('')||'这次两边选的一样。换个问题或拖动门槛，再看结果。');
+ $('calcTitle').textContent='复算 '+id(n)+' 与 Query 的 '+fmt(scores[n]);
+ const p=x=>x<0?'('+x+')':x;
+ $('work').innerHTML='<div class="vectors"><b>Query</b>　['+a.join(', ')+']<br><b>'+id(n)+'</b>　['+b.join(', ')+']</div><ol><li>相同位置的数相乘，再相加。<br>'+a.map((x,k)=>p(x)+' × '+p(b[k])).join(' ＋ ')+' = '+dot(a,b)+'</li><li>每组数各自平方、求和、开根号，长度分别是 √'+dot(a,a)+' 和 √'+dot(b,b)+'。</li><li>用第一步的和除以两个长度的乘积。<br>'+dot(a,b)+' ÷ (√'+dot(a,a)+' × √'+dot(b,b)+') ≈ <b>'+fmt(scores[n])+'</b></li></ol><b>'+fmt(scores[n])+(ok?' ≥ ':' < ')+cut.toFixed(2)+'</b>，所以'+(ok?'继续和旧观点比较。':'不参与本轮后续的增益计算。');
+}
+bind('queries',i=>q=i);bind('scores',i=>n=i);bind('presets',i=>$('cut').value=preset[i]);
+$('focus').oninput=()=>{n=+$('focus').value;render()};
+$('cut').oninput=render;
+$('reset').onclick=()=>{q=0;n=3;$('cut').value=60;$('more').open=false;render()};
+render();
+})();
+</script>
+</body></html>
+{% endraw %}
