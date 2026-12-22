@@ -304,6 +304,7 @@ const showProduction=(()=>{
       '哪些句子要删，哪些要改，哪些值得补？',
       '向量帮助找候选句，实际分类仍要看原意。切换 Top 2 和 Top 3，观察 C 句随参照范围变化。',
       '<div class="action-row"><b>'+branch+'</b>'+countSwitch()+'</div>'+
+      note('<a href="#claim-screening">第十节 · 小明买车与 Momcozy 左右对照 →</a>　<a href="#yg-claim-screening">YG 第十步</a>')+
       table(['候选句','判断','编辑动作'],[
         ['A · 宽屏','冗余','与 R1 重复。保留必要前提，缩成一句。'],
         ['B · 侧视','冲突','R2 给出反例。删去“任何”，提醒读者从同事的位置试看。'],

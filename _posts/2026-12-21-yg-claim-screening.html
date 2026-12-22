@@ -1,0 +1,254 @@
+---
+title: "第十步：相似度阈值怎么分三类？加上 NLI 会怎样？"
+section: yg
+order: 10
+layout: none
+---
+{% raw %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第十步：相似度阈值怎么分三类？加上 NLI 会怎样？ · Lee Studio</title>
+<script>if(self!==top)document.documentElement.classList.add('embedded')</script>
+<link rel="stylesheet" href="../assets/reading.css">
+<style>*{font-variant-numeric:tabular-nums}
+button{appearance:none;background:white;color:#111;font:inherit;font-size:14px;line-height:1.4;padding:9px;border:1px solid #1113;border-radius:0;cursor:pointer}
+button:hover{border-color:var(--blue)}
+button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:white}
+[lang=en]{font:16px/1.5 Arial,sans-serif}
+.lab{padding:clamp(10px,2.5vw,20px);font-size:15px;line-height:1.6}
+.lab p{margin:7px 0 11px}
+.lab small,.lab .cap,.sentence span,.lab strong{display:block}
+.lab .cap,summary,.blue{color:var(--blue);font-weight:650}
+.lab .cap,summary{font-size:14px}
+.lab output{margin:6px 0;white-space:normal;padding:11px 13px}
+.head,.switches{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.head{flex-wrap:wrap}
+.head button{padding:5px 9px;font-size:13px}
+.switches{align-items:stretch;margin:10px 0}
+.switches button{flex:1;min-width:0;padding:9px 3px}
+.lab label{padding:0;font-size:14px}
+#sample{font-size:15px;background:white;margin:5px 0}
+.sentence{padding:10px 13px;background:white;border-left:3px solid #111}
+.sentence b{font-size:13px;display:block;margin-bottom:3px}
+mark{background:#2455ff12;color:var(--blue);font-weight:650}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:13px 0}
+.side{background:white;border:1px solid #1112;border-top:3px solid #111;padding:12px}
+.side+ .side{border-top-color:var(--blue)}
+.side strong{font-size:clamp(18px,2.6vw,22px);letter-spacing:-.02em;margin:6px 0}
+.side+ .side strong{color:var(--blue)}
+.side .k{font-size:13px;font-weight:650}
+.side .metric{font-size:15px}
+.side .explain{font-size:14px;line-height:1.6;margin:8px 0 0}
+.scale{background:#1111;height:9px;position:relative;margin:12px 0}
+.scale i,.scorebar i{height:100%;display:block;background:#111}
+.scale::before,.scale::after{content:"";position:absolute;top:-5px;height:19px;width:2px;background:var(--blue);left:var(--low)}
+.scale::after{left:var(--high)}
+.prob{display:grid;align-items:center;grid-template-columns:55px 1fr 32px;gap:4px;font-size:13px;line-height:1.7}
+.scorebar{height:6px;background:#2455ff0f}
+.scorebar i{background:var(--blue)}
+.prob span:last-child{text-align:right}
+#verdict{padding:11px 13px;background:#111;color:white}
+#verdict b{display:block;margin-bottom:4px}
+#editNote,.take{padding:12px 14px;border-left:3px solid var(--blue);background:#2455ff0a;margin:12px 0}
+#editNote{background:white}
+.control{margin:14px 0 8px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:6px 0}
+.pair label{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap}
+.pair b{color:var(--blue)}
+.pair input{display:block;appearance:none;width:100%;height:20px;background:transparent;cursor:pointer}
+.pair input::-webkit-slider-runnable-track{height:4px;background:#2455ff30}
+.pair input::-webkit-slider-thumb{appearance:none;border-radius:0;background:var(--blue);height:18px;width:14px;margin-top:-7px}
+.pair input::-moz-range-track{height:4px;background:#2455ff30}
+.pair input::-moz-range-thumb{border-radius:0;background:var(--blue);height:18px;width:14px;border:none}
+details{margin:14px 0 0;border-top:1px solid var(--line);padding:12px 0 0}
+summary{cursor:pointer}
+#matrix td,#matrix th{font-size:13px;padding:8px 3px}
+#matrix td:first-child{width:26%}
+#matrix button{padding:4px;font-size:13px;width:100%}
+#matrix .active{background:#2455ff08}
+#evidenceDemo [lang=en]{margin:8px 0}
+#evidenceResult{border-left:3px solid var(--blue);padding:12px;background:white}
+@media(max-width:530px){
+ .lab{font-size:14px;padding:10px}.duo{gap:6px}.side{padding:9px 7px}.side .k,.lab small{font-size:12px}
+ .side .metric,.side .explain,.pair label,.switches button{font-size:13px}
+ .prob{grid-template-columns:49px 1fr 28px;font-size:12px;gap:3px}
+ #sample{font-size:14px}#matrix button,#matrix td,#matrix th{font-size:12px}
+ .sentence,#compare output{padding:9px}
+ .switches{gap:4px}.sentence span[lang=en]{font-size:15px}
+}
+@media(max-width:340px){.side strong{font-size:16px}.side .k{font-size:11px}.side{padding:7px 5px}.duo{gap:4px}}
+</style></head><body><header><a target="_top" href="../#yg">← Lee Studio · YG 门控方法解读</a><h1>第十步：相似度阈值怎么分三类？加上 NLI 会怎样？</h1></header>
+<main><span class="kicker">YG 门控方法解读　/　10　　S2 · 冗余、冲突与新增观点识别</span>
+<p class="lead">第九步找到了旧句 C1，“墙体可能缩短传输距离”。把新稿的“可能”换成“绝不会”，相似度还有 0.976。只看这个高分，程序会怎么分？</p>
+<p>先记住两个问题。<b>相似度问“两句话有多像？”NLI 问“只凭旧句，我能推出新句吗？”</b> 这里用同一批英文句子对照，看看两个答案分别能帮编辑做什么。</p>
+<h2>先看 N1，再把冗余线从 0.90 调到 0.98</h2>
+<p>默认是 N1 的否定改写。拖动冗余线，看看左边什么时候从“冗余”变成“冲突候选”。再按“只重置门槛”，换到 N2，旧句能证明那两个距离数字吗？</p><p class="note">左边按专利的双阈值思路演示，0.70、0.90 和分界处的等号都是本站教学设定。右边是我们建议在初筛时加做的 NLI 复核。两边使用相同的旧句和新句。中文帮助理解，分数均为模拟。</p><div class="lab" id="compare">
+<div class="head"><b>拿同一对句子，试两种判断</b><button id="reset">恢复默认</button></div>
+<div class="switches" id="sets" role="group" aria-label="切换示例"><button>小明买红色汽车</button><button>Momcozy · 监视器</button></div>
+<label for="sample">换一句新稿，看看哪边的判断会变</label>
+<select id="sample"></select>
+<div id="premise" class="sentence"></div>
+<output id="draft" class="sentence" for="sample"></output>
+<div class="duo">
+<div class="side">
+<div class="k">左 · YG 阈值初筛</div>
+<small>最接近的旧句有多像？</small>
+<strong id="left"></strong>
+<div class="metric" id="metric"></div>
+<div class="scale" id="scale" aria-hidden="true"><i></i></div>
+<small id="range"></small>
+<p class="explain" id="leftWhy"></p>
+</div>
+<div class="side">
+<div class="k">右 · 加一次 NLI 复核</div>
+<small>旧句能支持新句吗？</small>
+<strong id="right"></strong>
+<div id="probabilities"></div>
+<p class="explain" id="rightWhy"></p>
+</div>
+</div>
+<div id="verdict" aria-live="polite"></div>
+<div id="editNote"></div>
+<div class="control">
+<div class="head"><b class="cap">试着改左边的两条线</b><button id="resetCuts">只重置门槛</button></div>
+<div class="pair">
+<div><label for="low">冲突候选线 <b id="lo"></b></label><input type="range" min="1" max="99" step="1" id="low" value="70"></div>
+<div><label for="high">冗余线 <b id="hi"></b></label><input type="range" min="2" max="100" step="1" id="high" value="90"></div>
+</div>
+<small id="cutText"></small>
+<small>黑条是相似度，蓝线是两个阈值。调门槛只改变左边的分类规则，右边读到的句子没变。</small>
+</div>
+<details><summary>展开这一组所有例子的对照表</summary>
+<table id="matrix"><thead><tr><th>点选新句</th><th>余弦</th><th>阈值初筛</th><th>NLI 关系</th></tr></thead><tbody id="rows"></tbody></table></details>
+<small>两组都假设句子已通过意图检查。分数均为教学模拟，未运行模型。NLI 的三个百分比只描述两句的逻辑关系。</small>
+</div>
+<h2>左边的两条线，程序怎么用？</h2>
+<p>第八步已经把离题句排除了。第九步拿每条留下的新句去查旧库。左边只拿其中<b>最高的相似度</b>来分组。回到默认门槛，照着三个例子读。</p>
+<table><thead><tr><th>模拟分数</th><th>初筛</th><th>接下来做什么</th></tr></thead><tbody>
+<tr><td>0.984 ≥ 0.90</td><td>冗余</td><td>N1 原句和 C1 都讲隔墙可能缩短距离。这条已有内容的增益记零。</td></tr>
+<tr><td>0.70 ≤ 0.830 &lt; 0.90</td><td>冲突候选</td><td>N2 和 C1 可比较。查条件和数字，看有没有真正矛盾。</td></tr>
+<tr><td>0.640 &lt; 0.70</td><td>新增候选</td><td>扩展例子多了观察时长和记录指标。还要查库和核实依据。</td></tr>
+</tbody></table>
+<p>假如把冗余线调到 0.98，0.976 就落到了中间区间。句子没变，变化来自分界线。换成别的模型或行业，要用标注过的句对测试，不能把这组教学数字直接当作生产参数。</p>
+<h2>右边为什么要在初筛时就读一次原句？</h2>
+<p>如果把所有高分句都当重复内容直接略过，就可能看漏“绝不会”，也可能看漏“红色特斯拉”多出的品牌。我们建议让值得核对的句对在这一步就读一次，尤其留意否定词、数字、型号和适用范围。</p>
+<ul><li><b>支持（蕴涵）</b>　旧句能推出新句。新稿也可能只是省去了细节，例如把红色汽车写成汽车。</li><li><b>矛盾</b>　同一件事、相同条件下，两种说法不能同时成立。继续查证哪边说对了。</li><li><b>信息不足（中立）</b>　单凭旧句推不出来，也排除不了。它可能有新细节，可能没有依据，也可能在另一条旧句里早就出现了。</li></ul>
+<p>演示为了方便对照，每次只看一对句子。实际可以对前几条相关旧句分别复核，再合起来看。要确认是否值得增加这一步，可以让编辑在同一批英文样本上对比漏掉的矛盾、新细节和额外审核时间。</p><h2>“信息不足”之后，补一份证据会怎样？</h2>
+<p>现在固定新稿里的价格，换掉左手拿着的材料。假设下面的凭证都对应小明同一笔购车，金额都指相同口径的成交总价。</p>
+<div class="lab" id="evidenceDemo">
+<b class="cap">待核对的说法</b>
+<p lang="en">Xiaoming paid 200,000 yuan for the red car.</p>
+<p>小明花 20 万元买了这辆红车。</p>
+<div class="switches" id="evidenceChoices" role="group" aria-label="改变前提"><button>只有旧句</button><button>凭证写 20 万</button><button>凭证写 18 万</button></div>
+<div id="evidenceResult" aria-live="polite"></div>
+<small>虚构凭证。这里演示单份材料对一句话的支持关系。实际还要核实来源、时间、适用范围和其他证据。</small>
+</div>
+<h2>YG 原文和本站的建议，分别在哪一步？</h2>
+<p>在 <a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener noreferrer">YG 专利 CN121764975B · 实施例 1，S2 ↗</a> 里，先用相似度阈值初筛。冗余观点的增益记零，冲突候选需要再验证，新增候选还要核对证据。专利在后续多源证据验证中明确使用 NLI，输入的是<b>证据片段和待验证的新主张</b>。</p>
+<p>右边做的是本站的补充实验。我们在初筛时就把<b>最相近的旧句和新句</b>提前交给 NLI，看是否有值得人工复核的细节。这样做会增加计算量，也可能误判。旧句可能本身就有错，读懂逻辑关系不能替代证据验证。</p>
+<div class="take"><b>这一步要留下的记录</b><br>新句 N2 → 旧句 C1 → 相似度 0.830 → 初筛为冲突候选 → 对照发现旧句缺具体数字 → 请编辑核对型号、两堵墙、距离和测试记录。先记下待办，暂不认定有效增益。</div><p>下一节再讨论，面对一条新增候选，怎么估计它和已有内容的差异。余弦 0.830 不能直接解释为“有 17% 的新知识”。</p><p><a target="_top" href="../#claim-screening">回到第十节 · 看编辑怎样给新稿反馈</a></p><p><a target="_top" href="../#yg-alignment">← 第九节 · 候选文章语义对齐</a></p></main>
+<footer><a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener noreferrer">YG 专利 CN121764975B · 实施例 1，S2 ↗</a><a target="_top" href="../#process/10">GEO 内容生产过程 · 第 10 步</a></footer>
+<script>
+(()=>{
+'use strict';
+const $=x=>document.getElementById(x);
+const sources={
+ car:['小明购车','Xiaoming bought a red car.','小明买了一辆红色汽车。'],
+ C1:['C1','Walls can reduce the range of a baby monitor.','墙体可能缩短婴儿监视器的有效传输距离。'],
+ C3:['C3','Testing the signal in different rooms helps identify weak spots.','在不同房间测试信号，有助于找到信号薄弱的位置。']
+};
+// Scores are illustrative. All similarity comparisons use thousandths.
+const data=[
+ [
+ ['换个说法','car','Xiaoming <mark>purchased</mark> a red car.','小明购入了一辆红色汽车。',990,[98,1,1],'bought 和 purchased 在这里都表示买了。','原句已覆盖。篇章需要时可以留一句作背景，别把改写当新发现。'],
+ ['加一个“没”','car','Xiaoming <mark>did not buy</mark> a red car.','小明没有买红色汽车。',960,[1,98,1],'同一次购车，一句说买了，一句说没买。','先停下，调购车记录核实。不能仅凭哪句话写在前面就认定哪句正确。'],
+ ['补充价格','car','Xiaoming paid <mark>200,000 yuan</mark> for the red car.','小明花了 20 万元买这辆红色汽车。',820,[2,1,97],'知道买了红车，推不出花了多少钱。旧句也没说价格不对。','把“20 万元”单独列为待核实的细节。先查库里其他句子有没有写过，再找同一笔交易的凭证。'],
+ ['补充品牌','car','Xiaoming bought a red <mark>Tesla</mark>.','小明买了一辆红色特斯拉。',910,[3,1,96],'旧句讲了颜色，没讲品牌。这个细节容易被很高的相似度掩盖。','先查其他记录有没有提过品牌，再核对购车凭证。没有依据就不要写品牌。'],
+ ['省略颜色','car','Xiaoming bought <mark>a car</mark>.','小明买了一辆汽车。',940,[97,1,2],'红色汽车也是汽车。虽然省略了颜色，旧句依然能支持新句。','没有增加新细节。若颜色对读者很重要，编辑还应该把它补回去。']
+ ],
+ [
+ ['N1 · 同义改写','C1','A baby monitor <mark>may have a shorter range</mark> when walls are in the way.','隔着墙，婴儿监视器的传输距离可能缩短。',984,[98,1,1],'两句都保留了“可能”这个条件。','保留一句解释为什么需要实测即可。换词不增加信息。'],
+ ['N1 · 改成绝不会','C1','Walls <mark>never</mark> reduce the range of a baby monitor.','墙体绝不会缩短婴儿监视器的传输距离。',976,[1,98,1],'can 表示可能，never 表示绝不会。这两个说法不能同时成立。','查设备、墙体和测试条件，找能支持或反驳的资料。未经验证，先撤下“绝不会”。'],
+ ['N2 · 补充实测数字','C1','In a simulated test of model X, the usable range fell <mark>from 20 m to 12 m</mark> across two concrete walls.','在虚构的 X 型号实验中，隔两堵混凝土墙后，有效距离从 20 米降到 12 米。',830,[3,1,96],'C1 只说可能缩短，没有说明型号、墙体数量或缩短了多少。','把新增的条件和数字拆出来查。这里没有真实测试记录，正式发稿必须去掉虚构数字。'],
+ ['N3 · 分房间测试','C3','<mark>Room-by-room signal checks</mark> can reveal areas with poor reception.','逐个房间检查信号，可以找出接收效果差的地方。',980,[97,1,2],'两句都在讲逐房间测试，目的都是找信号弱的位置。','旧句已有方法。可以试着补上固定摄像头位置、如何记录掉线等细节，再单独查证。'],
+ ['扩展 · 新的记录方法','C3','The test log records <mark>the number of disconnections per room over ten minutes</mark>.','测试表记录每个房间十分钟内的断连次数。',640,[2,1,97],'C3 提到分房间测试，却没有给出观察时长和记录指标。','把它当作拟议的测试方案，先找已有方法和依据。十分钟是模拟设定，不能称为行业标准。']
+ ]];
+const initial=1;
+let set=initial,idx=1;
+const labels=['冗余','冲突候选','新增候选'],rel=['支持','矛盾','信息不足'];
+const low=$('low'),high=$('high');
+const fmt=x=>(x/1000).toFixed(3),limit=x=>(x/100).toFixed(2);
+const group=s=>s>=+high.value*10?0:s>=+low.value*10?1:2;
+const best=p=>p.indexOf(Math.max(...p));
+const rowButtons=Array.from({length:5},(_,j)=>{
+ const row=$('rows').insertRow();
+ for(let c=0;c<4;c++)row.insertCell();
+ const btn=document.createElement('button');
+ btn.type='button';btn.onclick=()=>{idx=j;draw()};row.cells[0].append(btn);return btn;
+});
+function draw(){
+ const bank=data[set],a=bank[idx],source=sources[a[1]];
+ const l=limit(+low.value),h=limit(+high.value),g=group(a[4]),n=best(a[5]);
+ $('sample').value=idx;
+ $('sets').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===set));
+ $('premise').innerHTML='<b>旧观点 · '+source[0]+'（已知前提）</b><span lang="en">'+source[1]+'</span>'+source[2];
+ $('draft').innerHTML='<b class="blue">新稿 · 待核对句</b><span lang="en">'+a[2]+'</span>'+a[3];
+ $('left').textContent=labels[g];$('metric').textContent='余弦 '+fmt(a[4]);
+ $('scale').firstElementChild.style.width=a[4]/10+'%';
+ $('scale').style.setProperty('--low',low.value+'%');$('scale').style.setProperty('--high',high.value+'%');
+ $('range').textContent=[fmt(a[4])+' ≥ '+h,l+' ≤ '+fmt(a[4])+' < '+h,fmt(a[4])+' < '+l][g];
+ $('leftWhy').textContent=['分数达到冗余线，按已有内容处理，增益记零。','分数在中间，先排队核查。还没有确认两句互相矛盾。','和旧句的相似度较低，进入新增候选，还要找证据。'][g];
+ $('right').textContent=rel[n];
+ $('probabilities').innerHTML=a[5].map((x,i)=>'<div class="prob"><span>'+rel[i]+'</span><span class="scorebar"><i style="width:'+x+'%"></i></span><span>'+x+'%</span></div>').join('');
+ $('rightWhy').textContent=a[6];
+ const differences=[
+ ['两个判断指向同一个动作，保留必要背景即可。','按分数可能漏掉反话。先把它标为冲突候选。','按分数可能漏掉新细节。把旧句没说的部分单独拿出来。'],
+ ['分数落在中间，读过两句才发现旧句已经覆盖。','值得查冲突。再找证据判断哪种说法站得住。','中间分数触发了核查。两句可以同时成立，先查缺少的依据。'],
+ ['相似度低也可能只是换了说法。先核对旧句已覆盖的内容。','低分掩盖了可能的矛盾。先核查，不当作新增事实。','旧句还不能支持它。它可能是新细节，也可能缺乏依据。']
+ ];
+ $('verdict').innerHTML='<b>两边合起来怎么看？</b>'+differences[g][n];
+ $('editNote').innerHTML='<b>编辑下一步　</b>'+a[7];
+ $('lo').textContent=l;$('hi').textContent=h;
+ low.setAttribute('aria-valuetext',l);high.setAttribute('aria-valuetext',h);
+ $('cutText').textContent='低于 '+l+' → 新增候选　｜　从 '+l+' 到小于 '+h+' → 冲突候选　｜　达到 '+h+' → 冗余';
+ bank.forEach((x,j)=>{
+  const btn=rowButtons[j],row=btn.parentNode.parentNode;
+  btn.textContent=x[0];btn.setAttribute('aria-pressed',j===idx);row.classList.toggle('active',j===idx);
+  [fmt(x[4]),labels[group(x[4])],rel[best(x[5])]].forEach((v,k)=>row.cells[k+1].textContent=v);
+ });
+}
+function loadSet(k){
+ set=k;
+ $('sample').innerHTML=data[k].map((a,i)=>'<option value="'+i+'">'+a[0]+'</option>').join('');
+ draw();
+}
+function resetCuts(){low.value=70;high.value=90}
+$('sets').querySelectorAll('button').forEach((b,k)=>b.onclick=()=>loadSet(k));
+$('sample').oninput=()=>{idx=+$('sample').value;draw()};
+low.oninput=()=>{low.value=Math.min(+low.value,+high.value-1);draw()};
+high.oninput=()=>{high.value=Math.max(+high.value,+low.value+1);draw()};
+$('resetCuts').onclick=()=>{resetCuts();draw()};
+$('reset').onclick=()=>{resetCuts();idx=1;loadSet(initial)};
+loadSet(initial);
+})();
+
+(()=>{
+ const options=[
+  ['Xiaoming bought a red car.','小明买了一辆红色汽车。','信息不足','原句没有价格。先把“20 万元”标为待查，不能当成已经证实的新增事实。'],
+  ['The receipt shows that Xiaoming paid 200,000 yuan in total for the red car.','收据显示小明购买这辆红车共支付了 20 万元。','支持','这份材料能支持金额。仍要查其他旧观点是否已经讲过这笔价格。'],
+  ['The receipt shows that Xiaoming paid 180,000 yuan in total for the red car.','收据显示小明购买这辆红车共支付了 18 万元。','矛盾','同一笔交易、同一种金额口径下，两个数对不上。先核实凭证与原稿。']
+ ];
+ const btns=document.querySelectorAll('#evidenceChoices button');
+ function render(i){
+  btns.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+  const [en,zh,verdict,why]=options[i];
+  document.getElementById('evidenceResult').innerHTML='<small>当前材料 · 前提</small><div lang="en">'+en+'</div>'+zh+'<p><b class="blue">'+verdict+'</b>　'+why+'</p>';
+ }
+ btns.forEach((b,i)=>b.onclick=()=>render(i));render(0);
+})();
+</script>
+</body></html>
+{% endraw %}
