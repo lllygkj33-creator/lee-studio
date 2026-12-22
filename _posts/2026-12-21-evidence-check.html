@@ -1,0 +1,94 @@
+---
+title: "第十二节：多源证据检索与验证，能写“每个房间测 10 分钟”吗？"
+section: alignment
+order: 12
+layout: none
+---
+{% raw %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第十二节：多源证据检索与验证，能写“每个房间测 10 分钟”吗？ · Lee Studio</title>
+<script>if(self!==top)document.documentElement.classList.add('embedded')</script>
+<link rel="stylesheet" href="../assets/reading.css">
+<link rel="stylesheet" href="../assets/evidence-lab.css?v=1">
+<script defer src="../assets/evidence-lab.js?v=1"></script>
+</head>
+<body><header><a target="_top" href="../#alignment">← Lee Studio · 语义对齐与筛选</a><h1>第十二节：多源证据检索与验证，能写“每个房间测 10 分钟”吗？</h1></header>
+<main>
+<p class="lead">假设你在审一篇 Momcozy 婴儿监视器的稿子。写手递来一张测试表，说“我们给每个房间都测了 10 分钟，还记了断连次数。”你会先问他要什么？</p>
+<p>我会说，“把那张表拿来，给我看看开始和结束时间。”</p>
+<p>上节我们翻过搜索结果。别人只提到换个房间试试。现在稿子多了时长和次数，读者终于知道怎么记录了。可要是写手把表上的 5 分钟看成了 10 分钟，我们就得在发布前发现它。</p>
+<div class="call"><b>先分清编辑手里的两个问题</b><br>这次到底测了多久？去找这次的记录。<br>读者都应该测多久？还得找能解释测试时长的依据。<br>一份真实的记录，也只能先回答第一个问题。</div>
+<h2>如果是你，会去哪个库里找？</h2>
+<p>内部测试库里能找到原表，质检库里可能有复核记录。第三方报告能借鉴测试方法。用户说“卧室里老断连”，让我们知道为什么值得写这一段。每个库能回答的问题不同。</p>
+<p>程序照这个思路，把一句话拆出几条线索，同时去几个地方查。找到内容后，每次拿一段原文，和我们写的英文句子放在一起，交给第三节学过的 NLI 模型。</p>
+<h2>亲手查一次，看看哪份材料能证明 10 分钟</h2>
+<p>先用默认设置看完三份记录。再试着只留“用户反馈”，看编辑还能不能保留这句话。</p>
+<p class="note">Momcozy 场景教学模拟。A17、B06、报告、评论、时间和分数均为虚构，未查询真实资料库或运行模型，也不代表品牌测试结果或行业要求。</p>
+<div class="call"><b>沿用第十一节的原句</b>　最高相似度 0.64　→　差异分 0.36。先把这个分数记在原句旁边，下面拿去检索的是句子的内容。</div>
+<section id="evidence" aria-label="Momcozy 模拟检索和英文 NLI 实验">
+<div class="lab">
+<b>01　从原句里拿出检索线索</b>
+<div class="querybox">
+<small>新稿 · 为了认出同一份记录，给上节的表取名 A17</small>
+<p lang="en">The <span>A17 log</span> records <span>the number of disconnections</span> over exactly <span>ten minutes per room</span>.</p>
+<b>找谁</b>　A17 测试表<br><b>查什么</b>　断连次数<br><b>核对条件</b>　每个房间、10 分钟
+</div>
+<p>先把这几个线索变成一句能拿去搜的问题。</p>
+<div class="querybox" lang="en">How long was each room monitored in A17, and how many dropouts were recorded?<span id="extra" hidden> AND ("ten minutes" OR "ten-minute")</span></div>
+<p>也就是“查一下 A17，每个房间测了多久，记录了几次断连？”这里故意不强求结果带有“10 分钟”。万一原表写的是 5 分钟，我们也得找得到。</p>
+<div class="opts"><button data-filter="0">开放查时长</button><button data-filter="1">只搜含 10 分钟的片段</button></div>
+<div class="note" id="hint"></div>
+<b class="kicker">选资料库 · 勾选后同时检索</b>
+<div class="opts"><label><input type="checkbox" data-source="0" checked>内部测试</label><label><input type="checkbox" data-source="1" checked>质检复核</label><label><input type="checkbox" data-source="2" checked>外部资料</label><label><input type="checkbox" data-source="3" checked>用户反馈</label></div>
+<div class="opts"><button data-k="1">各取第 1 条</button><button data-k="2">各取前 2 条</button><button data-reset>恢复默认</button></div>
+<div id="pool" aria-live="polite"></div>
+<details open><summary>看每个库里谁排在前面</summary>
+<p class="note">中间一列是模拟检索相似度。每个库单独排序，先取前 K 条，再过滤超过 365 天的片段。试试各取前 2 条，看 T2 为什么没进下一轮。期限只为演示设定。</p>
+<div id="ranks"></div></details>
+</div>
+<div class="lab">
+<b>02　选一段证据，和稿子放在一起读</b>
+<div id="nohits" hidden>还没有证据。回到上面勾选资料库。没找到材料时，不能凭空给出一个“中立”分数。</div>
+<div id="work">
+<p>默认设置下，先点 T1，再点 Q1 和 E1。后两段都写 5 分钟，盯住测试编号。</p>
+<div class="opts" id="hits" role="group" aria-label="选择一段证据"></div>
+<small id="origin"></small>
+<div class="opts" role="group" aria-label="只改变待核对的英文句子"><button data-mode="0">原句 · 10 分钟</button><button data-mode="1">改成 5 分钟</button><button data-mode="2">改成行业要求</button></div>
+<div class="pair">
+<div><b>前提 · 查到的原文</b><p id="e-en" lang="en"></p><p id="e-zh"></p></div>
+<div><b>假设 · 待核对的新稿</b><p id="v-en" lang="en"></p><p id="v-zh"></p></div>
+</div>
+<div id="scores"></div>
+<div id="answer" aria-live="polite"></div>
+<details><summary>展开计算 · 三个原始分怎么变成概率？</summary><p id="math"></p>
+<p class="note">原始分由教学脚本预设，页面实时算 Softmax。各项单独四舍五入。最高的一项用来标注这对句子，不能读成整句话为真的概率。</p></details>
+<p class="note">切换新稿时锁定刚才的证据，方便只看改词的影响。实际改稿后应重新检索。只有英文句子参与模拟判断，中文用来帮助阅读。</p>
+<b class="kicker">03　看同一句稿子和每一段证据的核对结果</b>
+<div id="tally"></div>
+<div id="action" aria-live="polite"></div>
+<small>这是编辑处理建议。每个编号代表一段材料，程序会保留它的三项概率，下一步再考虑来源、时间和相关性。</small>
+</div></div>
+</section>
+
+<h2>为什么写着同样的 5 分钟，结论却不同？</h2>
+<p>把两张表摊开，先用手遮住时间，只看编号。Q1 写着 A17，E1 写着 B06。再把手移开，就能理解这三种判断。</p>
+<table><thead><tr><th>查到的片段</th><th>假设片段说的都对，原句还能成立吗？</th></tr></thead><tbody>
+<tr><td>T1 · 支持</td><td>A17 写明每间 10 分钟，还数了断连次数。原句说的都能从这段读出来。</td></tr>
+<tr><td>E1 · 中立</td><td>B06 测了 5 分钟。A17 测 5 分钟或 10 分钟都有可能，靠这份报告推不出来。</td></tr>
+<tr><td>Q1 · 冲突</td><td>同一份 A17，每间只有一次观察。它不可能既恰好持续 5 分钟，又恰好持续 10 分钟。</td></tr>
+</tbody></table>
+<p>试试上面的“改成行业要求”。哪怕 T1 逐字写着 10 分钟，也推不出所有监视器都必须这么测。这个小变化，就是编辑最容易漏掉的一步。</p>
+<h2>第三节也用过 NLI，这次换了什么？</h2>
+<p>第三节是拿着你刚读完的文章，检查 AI 有没有把原文抄错意思。现在是拿着我们自己新增的说法，先去找能核实它的材料。<b>找到证据后，问法没变。只读左边，能推出右边吗？</b></p>
+<p>一张表说“10 分钟”，另一张说“5 分钟”，模型能提醒你它们不一致。哪张填错了，仍要看原始时间戳、版本与更正记录。再来十条说卧室会断连的评论，也回答不了 A17 测了多久。</p>
+<h2>到底怎么给写手反馈？</h2>
+<div class="call"><b>可以先写</b>　这次测试按房间统计了断连次数。<br><b>请补材料</b>　核对 A17 各房间的起止时间和复核单版本，确认后补上时长。<br><b>还缺依据</b>　若要建议读者测 10 分钟，请另交选择这个时长的理由。</div>
+<p>第十一节的差异分 0.36 仍跟着原句。现在还多了证据出处和每一对句子的判断。下一步要考虑哪些证据更值得相信，才能进一步评价这条观点的可靠性。写手若改了句子，就用新版本重新查。</p>
+<p><a target="_top" href="../#yg-evidence-check">同步阅读 YG 第十二步 · 对照专利和三个分数</a></p>
+<p><a target="_top" href="../#residual-novelty">← 第十一节 · 残差新颖性</a></p>
+</main><footer><a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener noreferrer">专利 CN121764975B · 实施例 1，步骤 S2</a><a href="https://patents.google.com/patent/CN121764975B/zh#claims" target="_blank" rel="noopener noreferrer">授权权利要求 4</a><a target="_top" href="../#process/12">GEO 内容生产过程 · 12</a></footer></body></html>
+{% endraw %}

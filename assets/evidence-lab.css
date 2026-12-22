@@ -1,0 +1,29 @@
+#evidence{font-variant-numeric:tabular-nums;line-height:1.65}
+#evidence [hidden]{display:none}
+#evidence .lab{margin:16px 0}
+#evidence button{appearance:none;border:1px solid #1113;border-radius:0;padding:8px 11px;background:white;color:#111;font:inherit;font-size:14px;cursor:pointer}
+#evidence button:hover{border-color:var(--blue)}
+#evidence button[aria-pressed=true]{color:white;background:var(--blue);border-color:var(--blue)}
+#evidence .opts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+#evidence .opts label{font-size:14px;padding:5px 8px 5px 0;gap:6px}
+#evidence .kicker{margin:10px 0 6px}
+#evidence .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+#evidence .pair>div,#evidence .querybox{padding:12px;background:white;border-top:2px solid var(--blue)}
+#evidence .pair b{font-size:14px;color:var(--blue)}
+#evidence [lang=en]{font:15px/1.55 Arial,sans-serif;margin:7px 0}
+#evidence .querybox span{color:var(--blue);font-weight:bold}
+#evidence .pair p{margin-bottom:0}
+#evidence summary{cursor:pointer;color:var(--blue);font-size:14px}
+#evidence details{margin:12px 0}
+#ranks>div{display:grid;grid-template-columns:minmax(0,1fr) 45px minmax(0,1fr);gap:6px;border-bottom:1px solid var(--line);padding:9px 0;font-size:13px}
+#pool,#answer,#action{border-left:3px solid var(--blue);background:white;padding:10px 14px;margin:12px 0}
+#scores .meter{font-size:14px;display:grid;grid-template-columns:36px auto 58px;align-items:center;gap:10px;padding:3px 0}
+#scores .meter b{text-align:right}
+#scores .meter i{background:#2455ff12;height:11px}
+#scores .meter em{display:block;height:100%;background:#2455ff66}
+#scores .best{color:var(--blue);font-weight:bold}
+#scores .best em{background:var(--blue)}
+#tally{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-size:14px;margin-top:12px}
+#tally div{border-top:1px solid var(--line);padding:7px 0}
+#tally b{display:block;color:var(--blue)}
+@media(max-width:560px){#evidence .pair{grid-template-columns:1fr}#evidence button{padding:8px}#ranks>div{grid-template-columns:auto 42px}#ranks small{grid-column:1/-1}}

@@ -1,0 +1,93 @@
+---
+title: "第十二步：多源证据检索与验证，NLI 怎么判断支持、中立和冲突？"
+section: yg
+order: 12
+layout: none
+---
+{% raw %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第十二步：多源证据检索与验证，NLI 怎么判断支持、中立和冲突？ · Lee Studio</title>
+<script>if(self!==top)document.documentElement.classList.add('embedded')</script>
+<link rel="stylesheet" href="../assets/reading.css">
+<link rel="stylesheet" href="../assets/evidence-lab.css?v=1">
+<script defer src="../assets/evidence-lab.js?v=1"></script>
+</head>
+<body><header><a target="_top" href="../#yg">← Lee Studio · YG 门控方法解读</a><h1>第十二步：多源证据检索与验证，NLI 怎么判断支持、中立和冲突？</h1></header>
+<main>
+<p class="lead">稿子写“每个房间测了 10 分钟”。搜出一份只测了 5 分钟的报告。能立刻说稿子写错了吗？</p>
+<p>得先看报告编号。隔壁实验室测了 5 分钟，我们测了 10 分钟，两件事完全可以同时发生。只有两边都在讲同一次观察，时长对不上才值得追查。</p>
+<div class="call"><b>YG 专利走到了 S2 的证据验证。</b><br>上一步得到一条新增候选。这里要给编辑留下一组可以回查的原文，并标明每段原文对这句话的态度。</div>
+<h2>把专利里的三个动作换成日常说法</h2>
+<ol><li><b>拿句子去查资料。</b> 主体是 A17，断言是按房间统计断连次数，限定条件是每间 10 分钟。把这些信息写成检索问题，也可以组合成布尔检索式。</li>
+<li><b>每个库各挑几段。</b> 先按相关性高低排序，每个库各取前 K 项，再检查时间。四个库各拿两段，一共八段。演示里有一段过期，剩下七段。</li>
+<li><b>让 NLI 逐对读。</b> 七段材料就配成七对。每对的左边换一段证据，右边始终是那句新稿。分别输出支持、中立和矛盾三项概率。页面把矛盾叫作“冲突”。</li></ol>
+<p>实施例举了外部知识源、内部知识库和 SERP 对照集。这里把测试与质检分开，另外演示用户反馈。库怎么划分、K 取几、有效期多少，都可以按业务设置。</p>
+<h2>跟着一条候选走一遍 S2</h2>
+<p>先选“各取前 2 条”。看 T2 在哪一步被排除。接着对照 Q1 和 E1，同样是 5 分钟，哪份能反驳 10 分钟？</p>
+<p class="note">Momcozy 场景教学模拟。A17、B06、报告、评论、时间和分数均为虚构，未查询真实资料库或运行模型，也不代表品牌测试结果或行业要求。</p>
+<div class="call"><b>沿用第十一节的原句</b>　最高相似度 0.64　→　差异分 0.36。先把这个分数记在原句旁边，下面拿去检索的是句子的内容。</div>
+<section id="evidence" aria-label="Momcozy 模拟检索和英文 NLI 实验">
+<div class="lab">
+<b>01　从原句里拿出检索线索</b>
+<div class="querybox">
+<small>新稿 · 为了认出同一份记录，给上节的表取名 A17</small>
+<p lang="en">The <span>A17 log</span> records <span>the number of disconnections</span> over exactly <span>ten minutes per room</span>.</p>
+<b>找谁</b>　A17 测试表<br><b>查什么</b>　断连次数<br><b>核对条件</b>　每个房间、10 分钟
+</div>
+<p>先把这几个线索变成一句能拿去搜的问题。</p>
+<div class="querybox" lang="en">How long was each room monitored in A17, and how many dropouts were recorded?<span id="extra" hidden> AND ("ten minutes" OR "ten-minute")</span></div>
+<p>也就是“查一下 A17，每个房间测了多久，记录了几次断连？”这里故意不强求结果带有“10 分钟”。万一原表写的是 5 分钟，我们也得找得到。</p>
+<div class="opts"><button data-filter="0">开放查时长</button><button data-filter="1">只搜含 10 分钟的片段</button></div>
+<div class="note" id="hint"></div>
+<b class="kicker">选资料库 · 勾选后同时检索</b>
+<div class="opts"><label><input type="checkbox" data-source="0" checked>内部测试</label><label><input type="checkbox" data-source="1" checked>质检复核</label><label><input type="checkbox" data-source="2" checked>外部资料</label><label><input type="checkbox" data-source="3" checked>用户反馈</label></div>
+<div class="opts"><button data-k="1">各取第 1 条</button><button data-k="2">各取前 2 条</button><button data-reset>恢复默认</button></div>
+<div id="pool" aria-live="polite"></div>
+<details open><summary>看每个库里谁排在前面</summary>
+<p class="note">中间一列是模拟检索相似度。每个库单独排序，先取前 K 条，再过滤超过 365 天的片段。试试各取前 2 条，看 T2 为什么没进下一轮。期限只为演示设定。</p>
+<div id="ranks"></div></details>
+</div>
+<div class="lab">
+<b>02　选一段证据，和稿子放在一起读</b>
+<div id="nohits" hidden>还没有证据。回到上面勾选资料库。没找到材料时，不能凭空给出一个“中立”分数。</div>
+<div id="work">
+<p>默认设置下，先点 T1，再点 Q1 和 E1。后两段都写 5 分钟，盯住测试编号。</p>
+<div class="opts" id="hits" role="group" aria-label="选择一段证据"></div>
+<small id="origin"></small>
+<div class="opts" role="group" aria-label="只改变待核对的英文句子"><button data-mode="0">原句 · 10 分钟</button><button data-mode="1">改成 5 分钟</button><button data-mode="2">改成行业要求</button></div>
+<div class="pair">
+<div><b>前提 · 查到的原文</b><p id="e-en" lang="en"></p><p id="e-zh"></p></div>
+<div><b>假设 · 待核对的新稿</b><p id="v-en" lang="en"></p><p id="v-zh"></p></div>
+</div>
+<div id="scores"></div>
+<div id="answer" aria-live="polite"></div>
+<details><summary>展开计算 · 三个原始分怎么变成概率？</summary><p id="math"></p>
+<p class="note">原始分由教学脚本预设，页面实时算 Softmax。各项单独四舍五入。最高的一项用来标注这对句子，不能读成整句话为真的概率。</p></details>
+<p class="note">切换新稿时锁定刚才的证据，方便只看改词的影响。实际改稿后应重新检索。只有英文句子参与模拟判断，中文用来帮助阅读。</p>
+<b class="kicker">03　看同一句稿子和每一段证据的核对结果</b>
+<div id="tally"></div>
+<div id="action" aria-live="polite"></div>
+<small>这是编辑处理建议。每个编号代表一段材料，程序会保留它的三项概率，下一步再考虑来源、时间和相关性。</small>
+</div></div>
+</section>
+
+<h2>0.36、0.95 和 93.6% 各管什么？</h2>
+<p>恢复默认，点 Q1。跟着同一句稿子看这三组数。</p>
+<table><thead><tr><th>数字</th><th>拿什么和什么比</th><th>回答的问题</th></tr></thead><tbody>
+<tr><td>0.36</td><td>原稿和 SERP 旧观点</td><td>上节用 1 − 0.64 算出的教学差异分。随原稿保存。</td></tr>
+<tr><td>0.95</td><td>检索问题和复核单 Q1</td><td>复核单很相关，值得拿来读。它可以恰好是反证。</td></tr>
+<tr><td>约 93.6%</td><td>复核单 Q1 和“恰好 10 分钟”</td><td>这对英文句子里，模拟模型把最大概率给了冲突。</td></tr></tbody></table>
+<p>Q1 是怎么得出第三个数字的？假设三个原始分是 0、1、4。做 Softmax，三项分别变成约 1、2.72、54.60。冲突这一项就是 54.60 ÷ 58.32，约为 93.6%。原始分是演示设定，另两项加起来约占 6.4%。</p>
+<p>专利举了经过自然语言推理训练的 RoBERTa-large 和 DeBERTa-v3-large。这个演示用预设分数代替模型输出，方便反复比较同一组英文句子。</p>
+<h2>程序要把什么交给下一步？</h2>
+<div class="call"><b>原句记录</b>　A17、每间 10 分钟、统计断连次数。保留上一步的 Δ = 0.36。<br><b>证据记录 Q1</b>　保留出处、原文、时间、相关性，以及支持约 1.7%、中立约 4.7%、冲突约 93.6%。其余材料也各存一条。</div>
+<p>权利要求 4 还要求综合来源权威性、时效性和相关性给证据分配权重。后面会分别汇总支持和冲突。这里按最大概率给每段加标签，方便人读，计算时仍保留三项。单条高冲突概率不能直接替代整篇文章的发布判定。</p>
+<p>第十二步是本站为了方便学习拆出的章节。专利中这里仍在 S2。来源权重、整体支持度、冲突度与可靠性可以在后面逐项展开。</p>
+<p><a target="_top" href="../#evidence-check">回到第十二节 · 这句话该怎么改？</a></p>
+<p><a target="_top" href="../#yg-residual-novelty">← 第十一步 · 残差新颖性</a></p>
+</main><footer><a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener noreferrer">专利 CN121764975B · 实施例 1，步骤 S2</a><a href="https://patents.google.com/patent/CN121764975B/zh#claims" target="_blank" rel="noopener noreferrer">授权权利要求 4</a><a target="_top" href="../#process/12">GEO 内容生产过程 · 12</a></footer></body></html>
+{% endraw %}

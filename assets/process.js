@@ -26,9 +26,9 @@ const showProduction=(()=>{
     ['在 Excel 选中 C 列再冻结窗格，就能保留前两列。',[0,0,10]]
   ];
   const axes=['横向空间','观看角度','表格操作'];
-  const stages=[1,2,3,4,5,6,7,'draft',8,9,10,11,'review'];
-  const titles=['目标查询 Query','SERP Top N 文档采集','正文清洗与段落提取','原子化观点句分解','语义向量化','排名衰减权重','共识语义场','找缺口、写初稿、拆新句','意图一致性过滤','候选文章语义对齐','识别冗余、冲突与新增观点','残差新颖性计算','查证、改稿与发布判断'];
-  const defaults=()=>({n:2,clean:0,axis:0,decay:0.7,mode:'macro',candidate:0,frozen:0,write:0,checkQuery:0,audit:0,
+  const stages=[1,2,3,4,5,6,7,'draft',8,9,10,11,12,'review'];
+  const titles=['目标查询 Query','SERP Top N 文档采集','正文清洗与段落提取','原子化观点句分解','语义向量化','排名衰减权重','共识语义场','找缺口、写初稿、拆新句','意图一致性过滤','候选文章语义对齐','识别冗余、冲突与新增观点','残差新颖性计算','多源证据检索与验证','查证、改稿与发布判断'];
+  const defaults=()=>({n:2,clean:0,axis:0,decay:0.7,mode:'macro',candidate:0,frozen:0,write:0,checkQuery:0,audit:0,evidence:0,
     macro:0,micro:0,topic:0,temp:0.3,epsilon:0.01,paragraph:[0,0,0]});
   let state=defaults();
   const percent=x=>(100*x).toFixed(1)+'%';
@@ -322,6 +322,19 @@ const showProduction=(()=>{
        note(withMS?'M1 已经覆盖这条操作。按冗余处理，增益记零。':'注意这个极简例子的局限。C 和 L1 在“表格操作”这一维上接近。若按第十节的教学门槛，它暂属新增候选，还要核查其他证据。')+
        note('<a href="#residual-novelty">第十一节 · 为什么 0.83 不能读成新增了 17% 的知识？</a>　<a href="#yg-residual-novelty">YG 第十一步</a>'),
        '这把尺只描述新旧句向量的差异。下一步核查方法、出处和适用条件。'];
+    }
+    case 12:{
+      const evidence=[
+        ['软件说明 · 选 C 列后冻结窗格，可固定左侧 A、B 两列。','支持','原文给出了同一个操作和结果。'],
+        ['用户反馈 · 每次横向滚动后，我都找不到前面的编号。','中立','反馈说明这个问题值得解决，没说选 C 列之后会发生什么。'],
+        ['模拟笔记 · 同样选中 C 列并冻结窗格，只能固定 A 列，B 列不会固定。','冲突','两边对 B 列的描述相反。回查说明和实际操作，别直接采用这份笔记。']
+      ][state.evidence];
+      return ['查到的话，能证明新稿吗？','保持 C 句不动，换一段资料，看它能不能推出这句话。这里用中文转述英文示例，判断为模拟。',
+        field('新稿 C',candidates[2][0])+note(withMS?'当前 Top 3 已含 M1。第十节会先按冗余处理，这里仅练习核对。':'当前 Top 2 没有微软说明。可以去外部资料库补查。')+
+        choices('evidence',[[0,'软件说明'],[1,'用户反馈'],[2,'模拟笔记']])+field('查到的片段',evidence[0])+field('NLI · '+evidence[1],evidence[2])+
+        note('核对操作见 '+source(2)+'。反馈和笔记均为虚构。')+
+        note('<a href="#evidence-check">第十二节 · 用 Momcozy 查四个资料库</a>　<a href="#yg-evidence-check">YG 第十二步</a>'),
+        '保留每段证据的来源、原文，以及支持、中立、冲突三项概率。接下来再考虑每段证据的权重。'];
     }
     case 'review':{
       const check=[
