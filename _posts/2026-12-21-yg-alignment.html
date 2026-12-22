@@ -1,7 +1,7 @@
 ---
-title: "第八步：候选文章语义对齐，怎样找到最相近的旧观点？"
+title: "第九步：再查旧观点，余弦和 NLI 各管什么？"
 section: yg
-order: 8
+order: 9
 layout: none
 ---
 {% raw %}
@@ -10,7 +10,7 @@ layout: none
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>第八步：候选文章语义对齐，怎样找到最相近的旧观点？ · Lee Studio</title>
+<title>第九步：再查旧观点，余弦和 NLI 各管什么？ · Lee Studio</title>
 <script>if(self!==top)document.documentElement.classList.add('embedded')</script>
 <link rel="stylesheet" href="../assets/reading.css">
 <style>*{font-variant-numeric:tabular-nums}
@@ -73,17 +73,48 @@ details{margin:16px 0;border-block:1px solid var(--line);padding:10px 0}
  #ledger td,#ledger th{padding:8px 2px}
  .lab .head{flex-wrap:wrap}
 }
-</style></head><body><header><a target="_top" href="../#yg">← Lee Studio · YG 门控方法解读</a><h1>第八步：候选文章语义对齐，怎样找到最相近的旧观点？</h1></header>
-<main><span class="kicker">YG 门控方法解读　/　08　　S2 · Momcozy 婴儿监视器</span>
-<p class="lead">假设编辑问“新稿这一句，之前谁说过？”你把“信号覆盖占 28%”交给他，他还是得自己翻文章。要是交给他新句 N1 和旧句 C1，他就可以直接核对了。</p>
-<p>这就是我们从 S1 走到 S2 的原因。S1 已经把搜索结果变成一个可以逐句查询的库。S2 拿待发布的稿子来查，先把跟用户问题无关的话放到一边，再给留下的每句找参照。</p>
-<div class="take"><b>这一步交给编辑的是一张对照表。</b> 一条记录包含新句编号、与 Query 的相关度、最相近的旧句编号和两句的相似度。高分只说明这两句话值得放在一起读。</div><h2>从我们自己写的一段话开始</h2>
-<p>沿用第七节的婴儿监视器例子。假设我们在写一篇两层住宅选购指南，草稿中有这样一段英文。</p>
-<div class="call" lang="en">A baby monitor may have a shorter range when walls are in the way. In a simulated test of model X, the usable range fell from 20 m to 12 m across two concrete walls. Room-by-room signal checks can reveal areas with poor reception. The retailer offers two-day shipping.</div>
-<p>沿用前面的拆句方法，得到 N1 到 N4。前三句依次讲隔墙、模拟距离和逐个房间测试，最后一句讲配送。把新句单独放一边，旧库还是第七节那九句。如果先把新句塞进旧库，它搜到的第一名很可能就是自己。</p>
-<p class="note">这是一段虚构的新稿。20 米、12 米、型号和配送承诺都不能用作产品事实。旧观点取自第七节的教学改写。只对英文演示，用手工设定的五维向量现场计算，未调用模型。</p>
-<h2>选一条新句，看程序把哪句旧话放到旁边</h2>
-<p>先看 N1，再点“改写 · 绝不会缩短”。留意两次的第一名和那个否定词。然后换 N3 和 N4，看什么时候要换参照，什么时候可以直接停下。</p><div class="lab" id="align">
+.readpath{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 18px}
+.readpath>div{padding:10px 12px;border:1px solid #1112;font-size:14px}
+.readpath .here{border-color:var(--blue);background:#2455ff08;color:var(--blue)}
+.readpath small{display:block}
+.readpath .here small{color:var(--blue)}
+.xlab{font-size:15px;line-height:1.62;background:white;border:1px solid #2455ff42;margin:16px 0 22px;padding:clamp(12px,2.7vw,22px)}
+.xlab p{margin:8px 0}
+.xlab small,.xlab .cap{display:block}
+.xlab button{border-radius:0}
+.xlab .switches{display:flex;gap:5px;margin:12px 0}
+.xlab .switches button{flex:1;min-width:0;padding:9px 3px}
+.xlab mark{background:#2455ff10;color:var(--blue);font-weight:600}
+.xlab .sentences{border-left:3px solid var(--blue);background:#2455ff06;padding:10px 12px}
+.xlab .sentences div+div{margin-top:10px;border-top:1px solid #1112;padding-top:10px}
+.xlab .sentences span{display:block;line-height:1.5}
+.xlab .sentences b{font-size:13px;color:var(--blue)}
+.xlab .scale{display:block;height:7px;margin:5px 0;background:#2455ff15}
+.xlab .scale i{display:block;height:100%;background:var(--blue)}
+.xlab .contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 10px}
+.xlab .contrast>div{min-width:0;border-top:2px solid var(--blue);padding-top:8px}
+.xlab .contrast>div+div{border-color:#111}
+.xlab strong{display:block;font-size:22px;line-height:1.5;color:var(--blue)}
+.xlab .judgement strong{color:#111}
+.xlab .prob{display:grid;grid-template-columns:58px 1fr 33px;gap:6px;font-size:13px;align-items:center}
+.xlab .prob i{background:#111}
+.xlab .prob span:last-child{text-align:right}
+.xlab .noteBox{padding:10px 12px;background:#2455ff09;margin:10px 0}
+.xlab .noteBox b{color:var(--blue)}
+.xlab .wide{display:block;width:100%;margin-top:8px}
+.xlab .counter{color:white;background:#111;padding:12px;margin-top:12px}
+.xlab .counter small{color:white}
+.xlab .step{padding:8px 0;border-bottom:1px solid var(--line)}
+@media(max-width:480px){
+.xlab .contrast{gap:9px}.xlab .prob{grid-template-columns:53px 1fr 30px;font-size:12px;gap:3px}
+.xlab .switches button,.xlab .cap{font-size:13px}.xlab strong{font-size:18px}.readpath>div{padding:8px;font-size:13px}.readpath small{font-size:12px}
+}
+</style></head><body><header><a target="_top" href="../#yg">← Lee Studio · YG 门控方法解读</a><h1>第九步：再查旧观点，余弦和 NLI 各管什么？</h1></header>
+<main><span class="kicker">YG 门控方法解读　/　09　S2 · 候选文章语义对齐</span><div class="readpath"><div class=""><small>第七节 · 旧资料</small><a target="_top" href="../#yg-macro-micro">别人已经说了什么？</a></div><div class=""><small>写稿 · 本站实战</small><a target="_top" href="../#yg-draft-workshop">我们能补什么？</a></div><div class=""><small>第八节 · 查问题</small><a target="_top" href="../#yg-intent-filter">新句有没有跑题？</a></div><div class="here"><small>第九节 · 查旧库</small>哪条旧句最像？</div></div><p class="lead">上一节，四句里留下了三句。现在把九条旧观点拿回来。假如写手问“我这句是不是别人讲过了”，我们先把最可能讲过的原句找出来给他看。</p>
+<p>在专利 S2 里，一条新句会和旧库里的句子逐条计算相似度，记下最高分和对应的旧句。知道它和谁最像，才能回头核对两边到底说了什么。</p><div class="take"><b>第八节，新句对问题。</b> 4 句里有 3 句与测试信号有关。<br><b>第九节，新句对旧句。</b> 留下的 3 句各查 9 条，一共做 27 次比较。</div>
+<h2>先看 N1 找到了谁</h2>
+<p>新稿说“隔着墙，监视器可能传不了那么远”。程序找到 C1，旧文章也说“墙体可能缩短传输距离”。试试点“绝不会缩短”，看程序还会不会找到它。</p>
+<p class="note">沿用写稿实战和第八节的英文例句。旧句来自前文 Momcozy 背景的教学改写，数值为模拟。点 N4 可以回看它为什么在查库前就停下。</p><div class="lab" id="align">
 <div class="head"><b class="cap">01　新稿拆出了 4 句</b><button id="reset" type="button">恢复默认</button></div>
 <label for="candidate">选择一条英文观点</label>
 <select id="candidate">
@@ -95,7 +126,7 @@ details{margin:16px 0;border-block:1px solid var(--line);padding:10px 0}
 <div class="choices" id="flip" role="group" aria-label="改变 N1 的说法"><button>原句 · 可能缩短</button><button>改写 · 绝不会缩短</button></div>
 <output id="current" for="candidate" aria-live="polite"></output>
 <div class="frame">
-<b class="cap">02　先问，这句话回答了目标问题吗？</b>
+<b class="cap">02　回看第八节，确认这句能不能查库</b>
 <p lang="en">How do I check the range of a baby monitor in a two-story home?</p>
 <p>两层住宅里，怎么检查婴儿监视器的信号覆盖？</p>
 <div class="signal" id="intent" aria-live="polite"></div>
@@ -131,39 +162,40 @@ details{margin:16px 0;border-block:1px solid var(--line);padding:10px 0}
 <div class="frame"><b class="cap">整篇新稿 · 对齐清单</b><small>点编号切换。N1 的改写或移走 C1 都会更新这张表。</small>
 <table id="ledger"><thead><tr><th>新句</th><th>对 Query</th><th>最接近</th><th>对旧句</th></tr></thead><tbody id="ledgerRows"></tbody></table>
 <small id="count"></small></div>
+</div><h2>专利把余弦和 NLI 分别用在哪里？</h2>
+<ol><li><b>查相似的旧句。</b> 让 N1 跟每个旧句比。C1 得到 0.984，C2 得到 0.802。把最高分和 C1 的编号一起留下，编辑才能回到来源。</li><li><b>按相似度做初筛。</b> 专利使用可配置阈值，区分冗余、冲突候选和新增候选。遇到“绝不会”这种改写，高相似度也可能掩盖不同结论。</li><li><b>验证新增说法。</b> 再从多个来源找支持或反驳的证据。把证据当作前提，新主张当作待核对句，用 NLI 看支持、矛盾或信息不足。旧句可能只是检索线索，还要看它是否足以充当证据。</li></ol>
+<p>比如 C1 只提到墙体可能影响信号。拿它去证明 N2 所说的“从 20 米降到 12 米”，证据就不够。库里找不到这两个数字，也不能靠猜把它们填上。</p>
+<details><summary>再对一次专利里的符号和第八步的分数</summary><p>q 是用户问题，v 是新句 N1，u 是某一条旧句。先比较 v 和 q，0.924 通过意图筛选。再拿 v 去跟每个 u 比，最高是 C1 的 0.984。这两个分数分别回答不同的问题，不相乘，也不用把九个相似度凑成 100%。</p></details><h2>小明买了红色汽车，为什么“没买”也能得高分？</h2>
+<p>假设我们只讨论小明昨天这一次购车。先点“换个说法”，再点“加一个没”。左边看两句聊的事有多接近，右边看第一句能不能支持第二句。</p>
+<div class="xlab" id="car">
+<div class="switches" id="carCases" role="group" aria-label="切换买车说法"><button>换个说法</button><button>加一个“没”</button><button>去掉“红色”</button></div>
+<div id="carSentences" class="sentences"></div>
+<button type="button" class="wide" id="reverse" aria-pressed="false">交换前提和待核对句 ⇅</button>
+<div class="contrast">
+<div><b class="cap">余弦相似度</b><small>两句话讲的事有多像？</small><strong id="similarity"></strong><span class="scale"><i id="cosbar"></i></span><small id="simText"></small></div>
+<div class="judgement"><b>NLI 自然语言推理</b><small>第一句能支持第二句吗？</small><strong id="relation"></strong><div id="probabilities"></div></div>
 </div>
-<h2>为什么 N1 找到的是 C1？</h2>
-<p>恢复默认。第四节里我们学过，把句子变成一串数，方向越接近，余弦相似度通常越高。现在有两次比较，对照的对象不同。</p>
-<table><thead><tr><th>拿 N1 和谁比</th><th>模拟结果</th><th>这个数用来做什么</th></tr></thead><tbody>
-<tr><td>目标 Query</td><td>0.924</td><td>判断隔墙距离与检查住宅信号是否相关。相关才继续。</td></tr>
-<tr><td>旧库九句</td><td>C1 最高，0.984</td><td>找出最值得对照的原句。第二名 C2 是 0.802，讲的是空旷与室内的区别。</td></tr>
-</tbody></table>
-<p>这两个数不用相乘。先用第一个数判断要不要查库，再在第二轮的九个分数里挑最大值。九个分数也不用加起来等于 100%，因为它们各自描述一对句子有多像。</p>
-<div class="call"><b>手算一遍 N1 和 C1</b>
-<p>N1 是 [4, 3, 0, 0, 0]，C1 是 [4, 2, 0, 0, 0]。后面三格都是 0，先看前两格。</p>
-<ol><li>把上下对应的数相乘再相加，4 × 4 ＋ 3 × 2 ＝ 22。</li>
-<li>分别算长度。N1 的长度为 √(4² ＋ 3²) ＝ 5。C1 的长度为 √(4² ＋ 2²) ≈ 4.472。</li>
-<li>拿 22 除以两个长度的乘积，22 ÷ (5 × √20) ≈ <b>0.984</b>。</li></ol></div>
-<p>换成 C2，就用 C2 的向量再算一次。所有句子都用同一套向量表示来比较。上面可以点任意一行，展开它的乘法。<b>0.984 是余弦相似度，不能读成“98.4% 的概率说得对”。</b></p><h2>把这张表对回 YG 专利的 S2</h2>
-<p>在 <a target="_blank" rel="noopener noreferrer" href="https://patents.google.com/patent/CN121764975B/zh#description">YG 专利 CN121764975B · 实施例 1，S2 ↗</a> 中，先判断候选观点与查询的意图是否一致，随后对相关观点逐条查找最相似的共识观点。用默认例子读这几个符号就够了。</p>
-<table><thead><tr><th>专利里的对象</th><th>本页对应什么</th></tr></thead><tbody>
-<tr><td>q</td><td>用户问的英文问题。拿它判断新句是否离题。</td></tr>
-<tr><td>v</td><td>正在审的新句，比如 N1。</td></tr>
-<tr><td>u</td><td>一条旧观点，比如 C1。每换一条 u，就再算一次相似度。</td></tr>
-<tr><td>最相似的 u</td><td>九条中得分最高的那条记录 C1，保留编号才能查回这句话。</td></tr>
-<tr><td>最大相似度</td><td>这条记录的分数 0.984，供后面的筛选使用。</td></tr>
-</tbody></table>
-<details><summary>如果要写成程序，循环里到底做了什么？</summary>
-<ol><li>用同一个句子编码模型表示 Query、新句和旧句。旧库已保存的向量可以复用，前提是编码方式一致。</li>
-<li>对每个 v，先比较 v 和 q。低于本例的意图阈值就记为离题，接着处理下一句。</li>
-<li>对留下的 v，依次计算 sim(v,u)。每发现更高分，就记下分数和对应的旧句编号。比完最后一句，留下的就是最高分和最相似的旧句。</li>
-<li>把这条结果写进对照表。下一条 v 从头比较，之前选中过的 u 仍可再次入选。</li></ol>
-<p>专利举出 Sentence-BERT 或类似模型及余弦相似度。本页用模拟向量代替编码器，并把整张排行展示出来。演示分界 0.60 没有通用性。</p></details>
-<h2>第六节的排名权重，为什么这里没乘？</h2>
-<p>第六节算“哪些话题占得多”，要考虑文章排名和段落份额。现在找“哪句话和新句最像”，按 S2 的这一步直接比较句向量。C 篇即使排名靠后，也能给 N1 提供最接近的参照。</p>
-<p>同样，前面 NLI 的问题是“原文支持候选句吗”。这里的余弦分数回答“两句话靠得近吗”。点 N1 的否定改写，分数仍有 0.976，正好提醒我们回去读 can 和 never。</p>
-<div class="take"><b>S2 还没结束。</b> 后续还要用可配置的阈值做初筛，核对冲突、验证新增观点。这里的编辑提示是人工示范，不能把最高分直接当成最终审核结论。</div><p><a target="_top" href="../#candidate-alignment">回到第八节 · 看编辑如何使用对照表</a></p><p><a target="_top" href="../#yg-macro-micro">← 第七节 · 宏观与微观</a></p><p><a target="_top" href="../#yg-intent-filter">继续阅读 → 第九步：意图一致性过滤，先看 Query 再查观点库</a></p></main><footer><a target="_blank" rel="noopener noreferrer" href="https://patents.google.com/patent/CN121764975B/zh#description">YG 专利 CN121764975B · 实施例 1，S2 ↗</a><a target="_top" href="../#process/8">GEO 内容生产过程 · 第 8 步</a></footer>
+<div class="noteBox" id="carReason" aria-live="polite"></div>
+<small>英文为输入示例，中文帮助理解。余弦分数和 NLI 三类概率都是教学模拟。0.96 不能读作“有 96% 的概率说得对”。</small>
+</div>
+<p><b>再试一次“去掉红色”，然后交换两句。</b> 说“买了红车”，当然可以推出“买了车”。只说“买了车”，颜色就不确定了。余弦交换顺序仍是同一个分数，NLI 要看哪句是已知信息。</p>
+<h2>既然 NLI 能看懂否定，为什么不把所有句子都交给它？</h2>
+<p>可以。库里只有九句话，你甚至可以自己读完。等到有一万条旧观点，拿新稿的每句话去跟它们一对一细读，工作量就大了。</p>
+<div class="xlab">
+<b class="cap">试一试，多少对句子需要交给 NLI？</b>
+<div class="switches" id="sizes" role="group" aria-label="改变资料规模"><button>本节 · 3 句查 9 句</button><button>大库 · 100 句查 1 万句</button></div>
+<div class="step" id="allPairs"></div>
+<p><b>先找相近的句子，每条新观点取几条？</b></p>
+<div class="switches" id="limits" role="group" aria-label="选择每句保留的条数"><button>前 1 条</button><button>前 3 条</button><button>前 5 条</button></div>
+<div id="costPairs" class="counter" aria-live="polite"></div>
+<div class="noteBox" id="miss"></div>
+<small>这里只计算单向 NLI 的句对数量。生成向量和检索也要花时间，句对减少的比例不能直接当作加速倍数。</small>
+</div>
+<p>旧句的向量可以事先算好，反复使用。新句来了，先用向量挑出值得细读的几条，再让 NLI 把每一对放在一起读。这个做法和你熟悉的 RAG 检索有一段很像，区别在于这里接着要核对新稿的说法。</p>
+<div class="take"><b>回到稿子上。</b> 先选相近的句子可以省下许多逐对阅读的工作，但可能漏掉关键证据。前 5 条只是本站的工程示例。YG 的 S2 描述了查找最相近的共识观点，以及在多源验证时用 NLI 核对证据。它没有要求对每条新句固定取五条旧句做 NLI。</div>
+<p>下一步，我们拿着新句、最像的旧句和出处，逐条区分重复表达、冲突候选与新增候选。</p><p><a target="_top" href="../#candidate-alignment">回到实战 · 第九节：候选文章语义对齐，谁说过类似的话？</a></p><p><a target="_top" href="../#yg-intent-filter">← 第八步：先和 Query 比，哪些句子要留下？</a></p></main><footer><a target="_blank" rel="noopener noreferrer" href="https://patents.google.com/patent/CN121764975B/zh#description">YG 专利 CN121764975B · 实施例 1 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html">先检索、再逐对评分的工程示例 ↗</a><a target="_top" href="../#process/9">GEO 内容生产过程 · 语义对齐</a></footer>
 <script>
+
 (()=>{
 'use strict';
 const $=s=>document.getElementById(s);
@@ -279,6 +311,56 @@ $('retry').onclick=()=>choose(0);
 $('reset').onclick=()=>{neg=0;omit=false;$('expand').open=false;choose(0)};
 render();
 })();
+
+(()=>{
+ const get=id=>document.getElementById(id);
+ const sentences=[
+ ['Xiaoming bought a <mark>red car</mark>.','小明买了一辆红色汽车。'],
+ ['Xiaoming <mark>purchased</mark> a red car.','小明购入了一辆红色汽车。'],
+ ['Xiaoming <mark>did not buy</mark> a red car.','小明没有买红色汽车。'],
+ ['Xiaoming bought a <mark>car</mark>.','小明买了一辆汽车。']
+ ];
+ const scenarios=[
+  [.99,[98,1,1],[98,1,1],'bought 和 purchased 都表示买了，颜色也一致。','只是把“买了”换成了“购入”。'],
+  [.96,[1,98,1],[1,98,1],'说的都是小明买红车，适合放在一起看。','一个说买了，一个说没买。两句对同一次购车给出了相反的说法。'],
+  [.94,[97,1,2],[3,1,96],'少了颜色，两句仍然都在说买车。','红色汽车也是汽车。省略颜色后，这句话仍然成立。']
+ ];
+ const relations=['支持','矛盾','信息不足'];
+ let which=1,rev=false;
+ const buttons=get('carCases').querySelectorAll('button');
+ function paint(){
+  const [sim,left,right,why,note]=scenarios[which],scores=rev?right:left;
+  const relation=relations[scores.indexOf(Math.max(...scores))];
+  const order=rev?[which+1,0]:[0,which+1];
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===which));
+  get('reverse').setAttribute('aria-pressed',rev);
+  get('reverse').textContent=rev?'换回原来的方向 ⇅':'交换前提和待核对句 ⇅';
+  get('carSentences').innerHTML=order.map((j,k)=>'<div><b>'+(k?'② 待核对句':'① 已知信息（前提）')+'</b><span lang="en">'+sentences[j][0]+'</span>'+sentences[j][1]+'</div>').join('');
+  get('similarity').textContent=sim.toFixed(2);
+  get('cosbar').style.width=sim*100+'%';
+  get('simText').textContent=why;
+  get('relation').textContent=relation;
+  get('probabilities').innerHTML=scores.map((s,i)=>'<div class="prob"><span>'+relations[i]+'</span><span class="scale"><i style="width:'+s+'%"></i></span><span>'+s+'%</span></div>').join('');
+  get('carReason').innerHTML='<b>'+relation+'</b>　'+(rev&&which===2?'只知道买了汽车。它可能是红色，也可能是别的颜色。信息不足不代表说错了。':note);
+ }
+ buttons.forEach((b,i)=>b.onclick=()=>{which=i;rev=false;paint()});
+ get('reverse').onclick=()=>{rev=!rev;paint()};paint();
+})();
+
+(()=>{
+ let large=1,k=2;
+ const get=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US');
+ const groups=['sizes','limits'].map(id=>get(id).querySelectorAll('button'));
+ function draw(){
+  const [n,m]=large?[100,10000]:[3,9],keep=[1,3,5][k];
+  groups.forEach((group,i)=>group.forEach((b,j)=>b.setAttribute('aria-pressed',j===(i?k:large))));
+  get('allPairs').innerHTML='全部逐对读　'+n+' × '+fmt(m)+' = <b>'+fmt(n*m)+' 对</b>';
+  get('costPairs').innerHTML='<b>先检索，再读　'+n+' × '+keep+' = '+fmt(n*keep)+' 对</b><small>少做 '+fmt(n*(m-keep))+' 对 NLI 判断。</small>';
+  get('miss').innerHTML='<b>假设关键证据排第 3。</b> '+(keep===1?'只拿第一条，NLI 根本看不到关键证据。试试前三条。':'这次能读到第 3 条。若关键证据排在第 '+(keep+1)+'，还是会漏掉。');
+ }
+ groups.forEach((group,i)=>group.forEach((b,j)=>b.onclick=()=>{if(i)k=j;else large=j;draw()}));draw();
+})();
+
 </script>
 </body></html>
 {% endraw %}

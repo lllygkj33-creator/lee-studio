@@ -77,7 +77,7 @@ details{border-top:1px solid var(--line);margin:16px 0 0;padding:10px 0 0}
 .take{padding:12px 15px;background:#2455ff08;border-left:3px solid var(--blue)}
 @media(max-width:650px){.columns{grid-template-columns:1fr;gap:12px}#topics{grid-template-columns:repeat(3,minmax(0,1fr))}#topics button{grid-template-columns:1fr;font-size:13px;gap:4px;padding:8px 6px}#topics b{font-size:16px}.pair{gap:10px}.pair strong{font-size:17px}.pair span{font-size:14px}.lab button{font-size:13px}#trace th,#trace td{font-size:12px}#draft .answer button{font-size:13px}}
 </style></head><body>
-<header><a href="../#yg" target="_top">← Lee Studio · YG 门控方法解读</a><h1>第七步：一批观点，为什么要存两份结果？</h1></header><main><span class="kicker">YG 门控方法解读　/　07　　Momcozy · 婴儿监视器</span><p class="lead">第六节算完了，为什么不能只存一行 40.5%、31.5%、28%，把那九句英文删掉？因为明天再来一句新稿，你就查不到谁说过同样的话了。</p>
+<header><a href="../#yg" target="_top">← Lee Studio · YG 门控方法解读</a><h1>第七步：一批观点，为什么要存两份结果？</h1></header><main><span class="kicker">YG 门控方法解读　/　07　　Momcozy · 婴儿监视器</span><p class="note">这一节先查清旧库里存了什么。</p><p class="lead">第六节算完了，为什么不能只存一行 40.5%、31.5%、28%，把那九句英文删掉？因为明天再来一句新稿，你就查不到谁说过同样的话了。</p>
 <p>专利实施例 1 的 S1 把这两份结果合称为<b>共识语义场</b>。一份把话题汇总起来，另一份让你查得到每个具体说法。这里的“共识”指当前这批搜索结果的整体情况，里面仍可能有相互矛盾的说法。</p><div class="pair">
 <div><b>宏观 · 共识语义分布</b><span>信号在这些文章里占多大比重？</span><strong>信号覆盖占 28%</strong><small>看话题的加权份额，不按字数算。</small></div>
 <div><b>微观 · 共识观点句库</b><span>具体提到了哪些信号问题？</span><strong>墙体可能缩短传输距离</strong><small>查原句、出处、条件和权重。</small></div></div><div class="take"><b>宏观有没有用到每句话的分类比例？用到了。</b> 两边都从同一句话出发。宏观把每句分给各话题的份额乘上权重，再按话题相加。微观把这句话单独留下，方便以后逐句核对。</div>
@@ -107,7 +107,7 @@ details{border-top:1px solid var(--line);margin:16px 0 0;padding:10px 0 0}
 <h2>以后查库时，到底拿什么和什么比？</h2>
 <p><b>算宏观时，拿句子和话题比。</b> 比如把 A1 分别和“在家使用、远程查看、信号覆盖”三个概念比较，得到 80%、5%、15%。再把九句按权重汇总。</p>
 <p><b>查微观时，拿新句和旧句比。</b> 把新稿的一句英文和库里九句逐一比较，找出最接近的原句。还要读原文里的否定词、范围和数字。两句用词接近，可能恰好一个说“会”，另一个说“不会”。</p>
-<p>实际建库可以给每句保留一个编号，连回英文原句、段落号、标题路径、网址和采集时间，同时保存向量、权重与审核结果。以后追查一条观点，就不必从整篇文章里重新找。</p><h2>三版稿子都写了 60% 的信号覆盖，哪版有新东西？</h2>
+<p>实际建库可以给每句保留一个编号，连回英文原句、段落号、标题路径、网址和采集时间，同时保存向量、权重与审核结果。以后追查一条观点，就不必从整篇文章里重新找。</p><div class="take"><b>到这里，旧库建好了，我们还没有动笔。</b><p>下一步先看读者还有什么问题，找材料，再写出第一版文章。</p><a target="_top" href="../#yg-draft-workshop">继续主线 → 写稿实战：YG 要审核的候选文章从哪来？</a></div><p class="note">下面是可选练习，提前看一眼以后审稿时怎么用旧库。你也可以写完初稿再回来试。</p><h2>三版稿子都写了 60% 的信号覆盖，哪版有新东西？</h2>
 <p>这次只看“信号覆盖”。假设新稿这个话题占 60%，比原来的 28% 高了 32 个百分点。现在换三个版本，每次只看其中一句，先自己判断。</p><div class="lab" id="draft">
 <b>模拟新稿 · 两层住宅怎么选婴儿监视器？</b>
 <div class="meter">已有文章<i><em style="width:28%"></em></i><b>28%</b></div>
@@ -128,7 +128,7 @@ details{border-top:1px solid var(--line);margin:16px 0 0;padding:10px 0 0}
 <li><b>再查证据。</b> 对值得保留的新说法查找支持和反驳证据，核对来源、时效、适用条件和可靠性。虚构的距离数据在这里就不能通过。</li>
 <li><b>最后再看整体。</b> 对符合条件的新观点，结合可靠性重新汇总话题份额，再与 S1 的宏观共识分布比较。专利把这一步称为证据条件化的 Jensen-Shannon 散度（EC-JSD）。</li></ol>
 <div class="take"><b>放回业务里。</b> 做选题时可以先看宏观，找调查方向。审核稿件时要先查具体观点，可靠的新内容才有资格参与后面的宏观增益计算。</div>
-<p>依据为 <a target="_blank" rel="noopener noreferrer" href="https://patents.google.com/patent/CN121764975B/zh#description">YG 专利 CN121764975B · 实施例 1，S1 与 S2 ↗</a>。本节对应 S1 的两份输出，并预览 S2 如何使用它们。“第七步”是本站的教学顺序。</p><p><a target="_top" href="../#macro-micro">回到第七节 · 宏观与微观的使用场景</a></p><p><a target="_top" href="../#yg-consensus-field">← 第六节 · 共识语义场的构建</a></p><p><a target="_top" href="../#yg-alignment">继续阅读 → 第八步：候选文章语义对齐，怎样找到最相近的旧观点？</a></p></main><footer><a target="_blank" rel="noopener noreferrer" href="https://patents.google.com/patent/CN121764975B/zh#description">YG 专利 CN121764975B · 实施例 1，S1 与 S2 ↗</a><a target="_top" href="../#process">GEO 内容生产过程</a></footer>
+<p>依据为 <a target="_blank" rel="noopener noreferrer" href="https://patents.google.com/patent/CN121764975B/zh#description">YG 专利 CN121764975B · 实施例 1，S1 与 S2 ↗</a>。本节对应 S1 的两份输出，并预览 S2 如何使用它们。“第七步”是本站的教学顺序。</p><p><a target="_top" href="../#macro-micro">回到第七节 · 宏观与微观的使用场景</a></p><p><a target="_top" href="../#yg-consensus-field">← 第六节 · 共识语义场的构建</a></p><p><a target="_top" href="../#yg-draft-workshop">下一步 → 写稿实战：YG 要审核的候选文章从哪来？</a></p></main><footer><a target="_blank" rel="noopener noreferrer" href="https://patents.google.com/patent/CN121764975B/zh#description">YG 专利 CN121764975B · 实施例 1，S1 与 S2 ↗</a><a target="_top" href="../#process">GEO 内容生产过程</a></footer>
 <script>
 (()=>{
 'use strict';

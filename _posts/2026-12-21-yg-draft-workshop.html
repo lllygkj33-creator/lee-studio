@@ -1,0 +1,183 @@
+---
+title: "写稿实战：YG 要审核的候选文章从哪来？"
+section: yg
+order: 7.5
+layout: none
+---
+{% raw %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>写稿实战：YG 要审核的候选文章从哪来？ · Lee Studio</title>
+<script>if(self!==top)document.documentElement.classList.add('embedded')</script>
+<link rel="stylesheet" href="../assets/reading.css">
+<style>*{font-variant-numeric:tabular-nums}
+[lang=en]{font:16px/1.5 Arial,sans-serif}
+button{font:inherit;font-size:14px;line-height:1.45;padding:8px 10px;color:#111;background:white;border:1px solid #1113;border-radius:0;cursor:pointer}
+button:hover{border-color:var(--blue)}
+button[aria-pressed=true]{color:white;background:var(--blue);border-color:var(--blue)}
+.lab{font-size:15px;line-height:1.6}
+.lab small,.cap{display:block}
+.lab .cap,.cap{font-size:14px;color:var(--blue);font-weight:650}
+.lab p{margin:7px 0 10px}
+.head,.tabs{display:flex;gap:6px;align-items:center;justify-content:space-between}
+.head{margin:0 0 8px;flex-wrap:wrap}
+.head button{font-size:13px;padding:5px 10px}
+.tabs{align-items:stretch;margin:8px 0}
+.tabs button{flex:1;min-width:0;padding:9px 3px}
+#queryText{border-left:3px solid var(--blue);background:white;padding:10px 12px;margin-bottom:16px}
+#queryText small{margin-top:3px}
+#lab label{padding:0;display:block}
+#lab select{font-size:15px;background:white;margin:6px 0}
+#lab output{margin:0 0 12px;background:white;white-space:normal;border-left-color:#111}
+#lab output small{margin-top:4px}
+#decision{display:block;color:var(--blue);margin:8px 0 2px}
+#cut{width:100%;margin:0;height:20px;cursor:pointer;appearance:none;border-radius:0;background:transparent}
+#cut::-webkit-slider-runnable-track{background:#2455ff30;height:5px}
+#cut::-webkit-slider-thumb{appearance:none;background:#2455ff;width:15px;height:19px;margin-top:-7px;border-radius:0}
+#cut::-moz-range-track{background:#2455ff30;height:5px}
+#cut::-moz-range-thumb{background:#2455ff;width:15px;height:19px;border:0;border-radius:0}
+#cutValue{font-size:20px;color:var(--blue)}
+#scores{margin:10px 0}
+.score{display:grid;width:100%;text-align:left;align-items:center;grid-template-columns:26px minmax(90px,1fr) minmax(72px,1.6fr) 48px 42px;gap:7px;padding:9px 8px;margin-top:4px}
+#scores .score[aria-pressed=true]{background:#2455ff0b;color:#111;border-color:var(--blue)}
+.score i{position:relative;display:block;background:#1111;height:7px}
+.score i:after{content:"";position:absolute;top:-5px;bottom:-5px;width:2px;background:#111;left:var(--cut)}
+.score em{display:block;background:#1115;height:100%}
+.score.pass em{background:var(--blue)}
+.score.pass b{color:var(--blue)}
+.score .num{text-align:right}
+.score b:last-child{text-align:center;font-size:13px}
+.summary{background:#111;color:white;padding:12px 14px;margin:10px 0}
+.summary small{color:#fff}
+#review,.take{background:#2455ff08;border-left:3px solid var(--blue);padding:12px 14px;margin:12px 0}
+#review b{display:block;color:var(--blue)}
+#lab details,details{border-block:1px solid var(--line);padding:12px 0;margin-top:16px}
+summary{color:var(--blue);cursor:pointer;font-weight:600}
+#work{background:white;padding:12px;margin-top:10px}
+#work ol{padding-left:22px;margin:7px 0}
+#work li{margin:6px 0}
+#work .vectors{font-family:ui-monospace,monospace;font-size:14px}
+#work .vectors b{color:var(--blue)}
+#scoreNote{margin:8px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:16px 0}
+.two>div{border-top:2px solid var(--blue);padding-top:8px}
+.two>div+div{border-color:#111}
+.two b{display:block}
+@media(max-width:540px){.score{font-size:12px;grid-template-columns:18px minmax(68px,1fr) minmax(38px,1fr) 34px 28px;padding:9px 3px;gap:4px}.score b:last-child,.tabs button{font-size:12px}#lab select{font-size:14px}.two{grid-template-columns:1fr}.lab .cap{font-size:13px}}
+.readpath{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 18px}
+.readpath>div{padding:10px 12px;border:1px solid #1112;font-size:14px}
+.readpath .here{border-color:var(--blue);background:#2455ff08;color:var(--blue)}
+.readpath small{display:block}
+.readpath .here small{color:var(--blue)}
+.xlab{font-size:15px;line-height:1.62;background:white;border:1px solid #2455ff42;margin:16px 0 22px;padding:clamp(12px,2.7vw,22px)}
+.xlab p{margin:8px 0}
+.xlab small,.xlab .cap{display:block}
+.xlab button{border-radius:0}
+.xlab .switches{display:flex;gap:5px;margin:12px 0}
+.xlab .switches button{flex:1;min-width:0;padding:9px 3px}
+.xlab mark{background:#2455ff10;color:var(--blue);font-weight:600}
+.xlab .sentences{border-left:3px solid var(--blue);background:#2455ff06;padding:10px 12px}
+.xlab .sentences div+div{margin-top:10px;border-top:1px solid #1112;padding-top:10px}
+.xlab .sentences span{display:block;line-height:1.5}
+.xlab .sentences b{font-size:13px;color:var(--blue)}
+.xlab .scale{display:block;height:7px;margin:5px 0;background:#2455ff15}
+.xlab .scale i{display:block;height:100%;background:var(--blue)}
+.xlab .contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 10px}
+.xlab .contrast>div{min-width:0;border-top:2px solid var(--blue);padding-top:8px}
+.xlab .contrast>div+div{border-color:#111}
+.xlab strong{display:block;font-size:22px;line-height:1.5;color:var(--blue)}
+.xlab .judgement strong{color:#111}
+.xlab .prob{display:grid;grid-template-columns:58px 1fr 33px;gap:6px;font-size:13px;align-items:center}
+.xlab .prob i{background:#111}
+.xlab .prob span:last-child{text-align:right}
+.xlab .noteBox{padding:10px 12px;background:#2455ff09;margin:10px 0}
+.xlab .noteBox b{color:var(--blue)}
+.xlab .wide{display:block;width:100%;margin-top:8px}
+.xlab .counter{color:white;background:#111;padding:12px;margin-top:12px}
+.xlab .counter small{color:white}
+.xlab .step{padding:8px 0;border-bottom:1px solid var(--line)}
+@media(max-width:480px){
+.xlab .contrast{gap:9px}.xlab .prob{grid-template-columns:53px 1fr 30px;font-size:12px;gap:3px}
+.xlab .switches button,.xlab .cap{font-size:13px}.xlab strong{font-size:18px}.readpath>div{padding:8px;font-size:13px}.readpath small{font-size:12px}
+}
+#draftwalk .switches{display:flex;gap:3px;margin:12px 0}
+#draftwalk .switches button{flex:1;padding:9px 2px;font-size:14px;min-width:0}
+#walkBody{padding:14px;margin:10px 0;background:white}
+#walkBody .counter{padding:11px 12px;color:white;background:#111;margin-top:10px;font-size:14px}
+#walkBody .draftline{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.draftline b{color:var(--blue)}
+.draftline span,.draftline small{display:block}
+.draftcopy span:nth-child(even){background:#2455ff0c;color:var(--blue)}
+#walkPrev:disabled{opacity:.4;cursor:default}
+#walkNext{background:var(--blue);color:white}
+@media(max-width:480px){#draftwalk .switches button{font-size:12px}#walkBody{padding:10px}}
+</style></head><body><header><a target="_top" href="../#yg">← Lee Studio · YG 门控方法解读</a><h1>写稿实战：YG 要审核的候选文章从哪来？</h1></header>
+<main><span class="kicker">YG 门控方法解读　/　写稿实战 · 在审核之前</span><div class="readpath"><div class=""><small>第七节 · 旧资料</small><a target="_top" href="../#yg-macro-micro">别人已经说了什么？</a></div><div class="here"><small>写稿 · 本站实战</small>我们能补什么？</div><div class=""><small>第八节 · 查问题</small><a target="_top" href="../#yg-intent-filter">新句有没有跑题？</a></div><div class=""><small>第九节 · 查旧库</small><a target="_top" href="../#yg-alignment">哪条旧句最像？</a></div></div><p class="lead">专利里有两个词特别容易让人跳步。“SERP 文档”是查来的参考文章。“候选文档”是你或写手已经写好、还没决定能否发布的稿子。</p>
+<p>YG 的检测流程接收一份待审稿。我们实际做内容时，得先解决一个更早的问题，“这篇稿子为什么值得写？”这里把内容团队的工作补上，再接回专利。</p>
+<div class="take"><b>先把两份资料分开。</b> 旧库保留当时查到的内容。新稿保留自己的段落、观点和来源。先把新稿也塞进旧库，再去找最像的句子，很容易查到自己。</div><p>前面九条观点给了我们练习用的参照。这里专门写“两层住宅怎么测”。为便于跟前文对照，沿用同一批旧句。实际换成更具体的目标 Query 时，先重新查一遍搜索结果，确认缺口还在。</p><h2>跟着这篇稿子，从一个问题走到四句初稿</h2>
+<div class="lab" id="draftwalk">
+<div class="head"><b class="cap">Momcozy · 两层住宅信号测试</b><button id="draftReset">从头看</button></div>
+<small>目标 Query</small>
+<p lang="en">How do I check the range of a baby monitor in a two-story home?</p>
+<p>两层住宅里，我怎么知道监视器在哪些地方能用？</p>
+<div class="switches" role="group" aria-label="查看写作阶段" id="walkTabs"><button>找缺口</button><button>查依据</button><button>列大纲</button><button>写初稿</button><button>拆句</button></div>
+<div id="walkBody" aria-live="polite"></div>
+<div class="head"><button id="walkPrev">← 上一步</button><b id="walkCount"></b><button id="walkNext">下一步 →</button></div>
+<small>示范的是动笔前后的工作。需求、初稿和测试数字都为虚构教学材料，请勿当作产品事实引用。</small>
+</div>
+<h2>如果没有新实验，就只能改写竞争对手吗？</h2>
+<p>还有一种办法。旧文章提醒读者“逐个房间试”，你可以把它做成读者能照着填的记录表。对比一下这几种写法，看看我们究竟多交付了什么。</p>
+<div class="xlab">
+<div class="switches" id="material" role="group" aria-label="手里有什么材料"><button>只有旧文章</button><button>补一张测试表</button><button>再有实测记录</button></div>
+<div id="deliverable" aria-live="polite"></div>
+</div>
+<h2>怎么接回 YG 的执行顺序？</h2>
+<ol><li><b>S1 准备输入。</b> 参考文章和新稿都要清洗、提取观点、校验句法并核对原意。用搜索结果建立基准，新稿留作待审对象。</li>
+<li><b>S2 逐句审核。</b> 先查新句是否回应 Query，再查旧库里谁讲过类似的话。对值得保留的新增说法查证，汇总可靠的新信息。</li>
+<li><b>S3 检查关系。</b> 旧知识之间有没有值得补的联系？新稿有证据把它补上了吗？</li>
+<li><b>S4 做发布决定。</b> 看哪些主张有依据、有没有硬冲突和未解决的问题。需要改稿时，回到具体句子和来源，修改后再审。</li></ol>
+<p>本页的选题、研究、拟大纲与写稿，是我们在业务上补的环节。专利中的 S1 已经接收候选文档，S2 没有自动替我们生成这份稿子。</p><p><a target="_top" href="../#draft-workshop">回到实战 · 写稿实战：从共识库到第一版文章，我们能补什么？</a></p><p><a target="_top" href="../#yg-intent-filter">继续阅读 → 第八步：先和 Query 比，哪些句子要留下？</a></p><p><a target="_top" href="../#yg-macro-micro">← 第七步 · 宏观与微观</a></p></main><footer><a target="_blank" rel="noopener noreferrer" href="https://patents.google.com/patent/CN121764975B/zh#description">YG 专利 CN121764975B · 实施例 1 ↗</a><a target="_top" href="../#process/draft">GEO 内容生产过程 · 写稿</a></footer>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id);
+ const lines=[["A baby monitor may have a shorter range when walls are in the way.", "隔着墙，婴儿监视器的传输距离可能缩短。", [4, 3, 0, 0, 0]], ["In a simulated test of model X, the usable range fell from 20 m to 12 m across two concrete walls.", "虚构实验中，X 型号隔两堵混凝土墙的有效距离从 20 米降到 12 米。", [4, 2, 0, 0, 3]], ["Room-by-room signal checks can reveal areas with poor reception.", "逐个房间检查信号，找出接收效果差的地方。", [1, 5, 1, 0, 1]], ["The retailer offers two-day shipping.", "零售商提供两日送达服务。", [0, 0, 1, 0, -1]]];
+ const origins=['来自 C1 的常识背景。用它解释为什么要测。','模拟数据，故意放入练习稿。没有真实记录就撤掉数字。','对应 C3。已有的建议，可以补充更具体的操作和记录表。','故意混入的促销信息，留给第八节检查它有没有跑题。'];
+ const pages=[
+ ['先看读者还卡在哪里','<p>旧库里 C1 说墙体可能缩短距离，C2 说空旷场地的距离不能直接代表室内，C3 建议去不同房间试。</p><div class="take"><b>假设售后收到这个问题</b><br>“我家楼上是卧室，楼下是厨房。我怎么知道在哪个位置开始掉线？”</div><p>旧句给了方向，却没告诉他怎样做一次可复查的测试。我们先记下这个缺口。还需要看真实评论和售后记录，确认这个问题是否值得专门写。</p>','待调查的问题 · 如何逐间测试并记录掉线位置？'],
+ ['先查资料，有条件再实测','<p>拿着问题去查说明书、论文和实测记录。每条材料都要问两遍，旧库讲过吗？它能证明到哪一步？</p><ul><li>旧句 C1 支持“隔墙可能影响距离”。</li><li>一般性论文能帮助解释信号损耗，不能凭它给具体型号填一个距离。</li><li>要给 X 型号写数值，先索取型号、墙体、距离、对照条件和重复测试记录。</li></ul><p>本例没有这份记录。我们在练习稿里故意留一句模拟数字，稍后看审核能不能拦住它。</p>','材料清单 · 背景可用，型号数据待证，测试表可以先做。'],
+ ['把问题改写成文章结构','<p><b>H1　How to Test a Baby Monitor in a Two-Story Home</b></p><ol><li><b>为什么标称距离不够用？</b><br>用 C1、C2 解释隔墙和室内环境。</li><li><b>在家怎么测？</b><br>从 C3 出发，设计房间、位置和断连次数记录表。</li><li><b>测完能下什么结论？</b><br>只描述实际测过的条件。缺资料时把这里写成留给读者填写的空表。</li></ol>','大纲定了。下面只截取一段待审核文字，方便一路追踪。'],
+ ['第一版英文稿是这样来的','<div class="draftcopy" lang="en">'+lines.map((a,i)=>'<span data-n="'+i+'">'+a[0]+'</span>').join(' ')+'</div><p>第一句借了旧库的背景。第二句是虚构的实测例子。第三句是操作建议。第四句故意混进了配送信息。它们还没经过审核。</p><p>往下点“拆句”，看这一段怎样变成第八节里的 N1 到 N4。</p>','输出 · 待审核初稿，仍和旧观点库分开存放。'],
+ ['把刚写好的段落拆开','<p>沿用前面的做法，标段落、用 Prompt 提取、检查句法、核对原意，再用同一套编码方式转成向量。这一回处理的是我们的新稿。</p>'+lines.map((a,i)=>'<div class="draftline"><b>N'+(i+1)+'</b><div><span lang="en">'+a[0]+'</span><small>'+origins[i]+'</small></div></div>').join('')+'<p>原意核对只能说明提取没有改错意思。比如 N2，模拟数字在原稿里确实写了，提取忠实也不能证明测试真的做过。</p>','下一步 · 四句先和 Query 比，留下的再去查旧库。']
+ ];
+ let step=0;
+ const buttons=$('walkTabs').querySelectorAll('button');
+ function show(j){
+  step=j;
+  buttons.forEach((b,k)=>b.setAttribute('aria-pressed',k===step));
+  $('walkCount').textContent=(j+1)+' / 5';
+  $('walkPrev').disabled=j===0;
+  $('walkNext').textContent=j===4?'再看一遍':'下一步 →';
+  const [title,body,out]=pages[j];
+  $('walkBody').innerHTML='<b class="cap">'+title+'</b>'+body+'<div class="counter">'+out+'</div>';
+ }
+ buttons.forEach((b,i)=>b.onclick=()=>show(i));
+ $('walkPrev').onclick=()=>show(Math.max(0,step-1));
+ $('walkNext').onclick=()=>show((step+1)%5);
+ $('draftReset').onclick=()=>show(0);show(0);
+ const choices=$('material').querySelectorAll('button');
+ const table='<table><thead><tr><th>接收端位置</th><th>观察时间</th><th>掉线次数</th></tr></thead><tbody><tr><td>楼上走廊</td><td>____ 分钟</td><td>____ 次</td></tr><tr><td>楼下厨房</td><td>____ 分钟</td><td>____ 次</td></tr></tbody></table>';
+ const variants=[
+ '<b>只有一句提醒</b><p lang="en">Check the signal in different rooms.</p><p>读者知道要试，还得自己想怎么试。C3 已经表达了这个意思。</p>',
+ '<b>把提醒变成可以照做的步骤</b><p lang="en">Keep the camera in one spot. Check each room for the same amount of time and log every disconnection.</p><p>固定摄像头位置，每个房间观察相同时间，逐次记录断连。下表留给读者填写。</p>'+table+'<small>读者多了一种操作方法。编辑还要检索是否已有相同方案。格式变化本身不保证获得语义增益。</small>',
+ '<b>有实测记录时，才写具体发现</b><p>先核对原始记录，再限定型号、户型、测试时长和重复次数。下面只给写作模板，不替实验填数。</p><div class="take" lang="en">In [home layout], we logged [count] disconnections in [room] over [duration] using [model].</div><p>这是可核查的新主张。还需确认旧库是否已有等价结论、证据是否充分。单一户型不能代表所有家庭。</p>'
+ ];
+ function pick(i){choices.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));$('deliverable').innerHTML=variants[i]}
+ choices.forEach((b,i)=>b.onclick=()=>pick(i));pick(0);
+})();
+
+</script>
+</body></html>
+{% endraw %}

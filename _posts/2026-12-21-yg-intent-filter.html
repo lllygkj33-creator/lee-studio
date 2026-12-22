@@ -1,7 +1,7 @@
 ---
-title: "第九步：意图一致性过滤，先看 Query 再查观点库"
+title: "第八步：先和 Query 比，哪些句子要留下？"
 section: yg
-order: 9
+order: 8
 layout: none
 ---
 {% raw %}
@@ -10,7 +10,7 @@ layout: none
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>第九步：意图一致性过滤，先看 Query 再查观点库 · Lee Studio</title>
+<title>第八步：先和 Query 比，哪些句子要留下？ · Lee Studio</title>
 <script>if(self!==top)document.documentElement.classList.add('embedded')</script>
 <link rel="stylesheet" href="../assets/reading.css">
 <style>*{font-variant-numeric:tabular-nums}
@@ -67,14 +67,54 @@ summary{color:var(--blue);cursor:pointer;font-weight:600}
 .two>div+div{border-color:#111}
 .two b{display:block}
 @media(max-width:540px){.score{font-size:12px;grid-template-columns:18px minmax(68px,1fr) minmax(38px,1fr) 34px 28px;padding:9px 3px;gap:4px}.score b:last-child,.tabs button{font-size:12px}#lab select{font-size:14px}.two{grid-template-columns:1fr}.lab .cap{font-size:13px}}
-</style></head><body><header><a target="_top" href="../#yg">← Lee Studio · YG 门控方法解读</a><h1>第九步：意图一致性过滤，先看 Query 再查观点库</h1></header>
-<main><span class="kicker">YG 门控方法解读　/　09　　S2 · Momcozy 婴儿监视器</span>
-<p class="lead">上一节，新稿拆出了 4 条观点，旧库里有 9 条。为什么最后只做了 27 次新旧句比较，少掉的 9 次去了哪里？</p>
-<p>如果读者正在找“怎么测两层楼的监视器信号”，配送时效即使很少有人写，也帮不了他。把配送句拿去查库，反而容易把离题当成新发现。</p>
-<div class="take"><b>YG 在 S2 先检查新句和用户问题的关系。</b> 默认例子里，4 句先各自和 Query 比一次，3 句通过，再做 3 × 9 = 27 次新旧句比较。前面的 4 次意图比较单独算。</div>
-<p>这是第八节“候选文章语义对齐”里最先执行的筛选。教学顺序上，我们先看完整过程，再把这一步拆开讲。</p><h2>把问题换成配送，原来被跳过的 N4 会怎样？</h2>
-<p>先保持选中 N4，点“能否两日送达”。看英文原句有没有变，再看分数和去留。然后点“恢复默认”，把门槛收紧到 0.92，看看哪条实用建议消失了。</p>
-<p class="note">沿用第八节的四条英文候选句。配送承诺和测量数据都是虚构示例。页面用人工设定的五维向量计算余弦相似度，不运行模型。中文只帮助理解，示例编辑的选择供对照。</p><div id="lab" class="lab">
+.readpath{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 18px}
+.readpath>div{padding:10px 12px;border:1px solid #1112;font-size:14px}
+.readpath .here{border-color:var(--blue);background:#2455ff08;color:var(--blue)}
+.readpath small{display:block}
+.readpath .here small{color:var(--blue)}
+.xlab{font-size:15px;line-height:1.62;background:white;border:1px solid #2455ff42;margin:16px 0 22px;padding:clamp(12px,2.7vw,22px)}
+.xlab p{margin:8px 0}
+.xlab small,.xlab .cap{display:block}
+.xlab button{border-radius:0}
+.xlab .switches{display:flex;gap:5px;margin:12px 0}
+.xlab .switches button{flex:1;min-width:0;padding:9px 3px}
+.xlab mark{background:#2455ff10;color:var(--blue);font-weight:600}
+.xlab .sentences{border-left:3px solid var(--blue);background:#2455ff06;padding:10px 12px}
+.xlab .sentences div+div{margin-top:10px;border-top:1px solid #1112;padding-top:10px}
+.xlab .sentences span{display:block;line-height:1.5}
+.xlab .sentences b{font-size:13px;color:var(--blue)}
+.xlab .scale{display:block;height:7px;margin:5px 0;background:#2455ff15}
+.xlab .scale i{display:block;height:100%;background:var(--blue)}
+.xlab .contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 10px}
+.xlab .contrast>div{min-width:0;border-top:2px solid var(--blue);padding-top:8px}
+.xlab .contrast>div+div{border-color:#111}
+.xlab strong{display:block;font-size:22px;line-height:1.5;color:var(--blue)}
+.xlab .judgement strong{color:#111}
+.xlab .prob{display:grid;grid-template-columns:58px 1fr 33px;gap:6px;font-size:13px;align-items:center}
+.xlab .prob i{background:#111}
+.xlab .prob span:last-child{text-align:right}
+.xlab .noteBox{padding:10px 12px;background:#2455ff09;margin:10px 0}
+.xlab .noteBox b{color:var(--blue)}
+.xlab .wide{display:block;width:100%;margin-top:8px}
+.xlab .counter{color:white;background:#111;padding:12px;margin-top:12px}
+.xlab .counter small{color:white}
+.xlab .step{padding:8px 0;border-bottom:1px solid var(--line)}
+@media(max-width:480px){
+.xlab .contrast{gap:9px}.xlab .prob{grid-template-columns:53px 1fr 30px;font-size:12px;gap:3px}
+.xlab .switches button,.xlab .cap{font-size:13px}.xlab strong{font-size:18px}.readpath>div{padding:8px;font-size:13px}.readpath small{font-size:12px}
+}
+</style></head><body><header><a target="_top" href="../#yg">← Lee Studio · YG 门控方法解读</a><h1>第八步：先和 Query 比，哪些句子要留下？</h1></header>
+<main><span class="kicker">YG 门控方法解读　/　08　S2 · 意图一致性过滤</span><div class="readpath"><div class=""><small>第七节 · 旧资料</small><a target="_top" href="../#yg-macro-micro">别人已经说了什么？</a></div><div class=""><small>写稿 · 本站实战</small><a target="_top" href="../#yg-draft-workshop">我们能补什么？</a></div><div class="here"><small>第八节 · 查问题</small>新句有没有跑题？</div><div class=""><small>第九节 · 查旧库</small><a target="_top" href="../#yg-alignment">哪条旧句最像？</a></div></div><p class="lead">先把竞争对手的文章放一边。面前只有读者问的一个问题，以及我们刚写好的四句话。哪几句值得继续查下去？</p>
+<p>这就是 YG 在 S2 开头做的事。你可以想象编辑拿着稿子，逐句划出和问题有关的部分。被跳过的句子不参与这一轮的有效增益计算，原稿里要不要删，由编辑决定。</p><div class="take"><b>拿标题当提醒，拿用户的问题做判断。</b><br>标题写“婴儿监视器选购指南”，能写的事很多。读者问的却是“我家有两层，怎么知道楼下能不能收到信号？”程序实际比较的是这个问题，也就是目标 Query，和我们新稿里的每句话。</div>
+<h2>先读一眼刚才的草稿</h2><p>上一段写稿实战里，我们把英文草稿拆成了四句。现在只做一件事，看看哪句值得继续查。</p>
+<table><thead><tr><th>编号</th><th>新稿写了什么</th><th>编辑会怎么想</th></tr></thead><tbody>
+<tr><td>N1</td><td>隔着墙，信号可能变弱。</td><td>有关系，解释了为什么要测。</td></tr>
+<tr><td>N2</td><td>隔两堵墙后，模拟距离从 20 米降到 12 米。</td><td>有关系，但数字还要查证。</td></tr>
+<tr><td>N3</td><td>挨个房间检查信号。</td><td>有关系，直接回答怎么测。</td></tr>
+<tr><td>N4</td><td>商家提供两日送达。</td><td>跑题了，这一轮先跳过。</td></tr></tbody></table>
+<p>跳过不等于从文章永久删除。写购买说明时，配送信息可能正好有用。<b>试试只换问题，不改这句话。</b></p>
+<h2>点一下“能否两日送达”，再看 N4</h2>
+<p class="note">只看英文输入。产品数据和配送承诺都是教学虚构。模拟向量用来现场计算，0.60 只用于演示。先看哪句留下，想复算再展开公式。</p><div id="lab" class="lab">
 <div class="head"><b class="cap">01　用户在问什么？</b><button id="reset" type="button">恢复默认</button></div>
 <div id="queries" class="tabs" role="group" aria-label="切换目标查询"><button>两层楼怎么测</button><button>混凝土墙影响</button><button>能否两日送达</button></div>
 <div id="queryText"></div>
@@ -95,36 +135,24 @@ summary{color:var(--blue);cursor:pointer;font-weight:600}
 <div id="review"></div>
 <small>“跳过”只影响这次查询的后续计算。原句仍保留在稿件记录里。切换问题会重算分数，拖动门槛只改变放行结果。</small>
 <details id="more"><summary id="calcTitle">展开计算过程</summary><div id="work"></div><small id="scoreNote">这里手工设定了五维向量，使用完整精度判断，显示三位小数。余弦相似度可以为负，本例的 12 组分数都在 0 到 1 之间。</small></details>
+</div><h2>同一个 N1，为什么会有两个分数？</h2>
+<p>想象你先把 N1 递给编辑，问“这句隔墙信号和读者的问题有关吗？”编辑说有。接着你才把旧稿拿出来问“以前哪篇讲过？”</p>
+<table><thead><tr><th>顺序</th><th>拿谁和谁比</th><th>例子</th></tr></thead><tbody><tr><td>第八步</td><td>新句 N1 和问题 Query</td><td>0.924，达到演示门槛，可以查库。</td></tr><tr><td>第九步</td><td>新句 N1 和旧库九条观点</td><td>最高 0.984，找到旧句 C1。</td></tr></tbody></table>
+<p>这两轮各有用途。把第八步门槛调到 0.93，N1 就停在这里。第九步的 0.984 不能拿来替它过关。</p>
+<details><summary>把专利里的 q 和 v 换成眼前这两句话</summary><p>q 是用户的问题，v 是待审新句。用同一套模型把它们变成两串数字。演示里 q 是 [3, 4, 1, 0, 1]，N1 是 [4, 3, 0, 0, 0]。对应相乘相加是 24，两个长度分别是 √27、√25。相除得到 24 ÷ (√27 × √25) ≈ 0.924。</p><p>本页把余弦分数达到 0.60 的句子留下。实际部署要找编辑标一批英文问题和句子，试几个门槛，既看漏掉的好回答，也看混进来的离题句。最后用另一批稿子复查。这里的数值和等号处理是演示设定。</p></details>
+<h2>第三节的 NLI 也能做这个判断吗？</h2>
+<p>第三节问的是“原文能不能支持这句摘录？”即使原文白纸黑字写着两日送达，也帮不了读者测信号。反过来，N2 的模拟数据看起来很切题，仍然没有真实证据。原意、相关性和事实依据需要分开查。</p><h2>用小明买车这句话，试试什么叫跑题</h2>
+<div class="xlab">
+<b class="cap">句子不动，只换读者的问题</b>
+<div class="sentences"><span lang="en">Xiaoming bought a red car.</span>小明买了一辆红色汽车。</div>
+<div class="switches" id="carQuestions" role="group" aria-label="选择想知道的事"><button>买了什么？</button><button>买的什么颜色？</button><button>花了多少钱？</button></div>
+<div id="carQuestion" aria-live="polite"></div>
+<small>这是编辑的阅读判断。没有给这三个问句运行模型。</small>
 </div>
-<h2>同样是 N1，为什么有两个相似度？</h2>
-<p>恢复默认，选 N1。程序先问这句话和用户问题有多近，通过后才问它最像哪条旧观点。</p>
-<table><thead><tr><th>对象</th><th>模拟得分</th><th>这个分数用在哪里</th></tr></thead><tbody>
-<tr><td>N1 ↔ Query</td><td>0.924</td><td>意图检查。达到本例门槛 0.60，继续查库。</td></tr>
-<tr><td>N1 ↔ C1</td><td>0.984</td><td>旧库检索。C1 是九条旧观点里分数最高的一条，留给下一步筛选。</td></tr>
-</tbody></table>
-<p>把门槛调到 0.93，N1 就会在第一轮停下。即使我们从第八节已经知道它和 C1 很像，本轮也不会靠那个 0.984 把它捞回来。</p>
-<h2>对照专利，q 和 v 分别指什么？</h2>
-<p>在 <a target="_blank" rel="noopener noreferrer" href="https://patents.google.com/patent/CN121764975B/zh#description">YG 专利 CN121764975B · 实施例 1，S2 ↗</a> 中，q 是用户的问题，v 是从待发文章提取出来的一条候选观点。用同一套句子编码模型把二者表示成向量，分别写作 h(q) 和 h(v)。</p>
-<div class="call"><b>用两层住宅的问题和 N1 代入</b>
-<p>h(q) = [3, 4, 1, 0, 1]<br>h(v) = [4, 3, 0, 0, 0]</p>
-<ol><li>对应相乘再相加，3 × 4 ＋ 4 × 3 ＝ 24。</li>
-<li>两个向量的长度分别为 √27 和 √25。</li>
-<li>24 ÷ (√27 × √25) ≈ <b>0.924</b>。与本例 0.60 比较，这句留下。</li></ol></div>
-<details><summary>把演示写成程序，最少要做哪些判断？</summary>
-<p>设相关度 r = cos(h(q), h(v))，筛选门槛为 τ。本页用下面的判断方式。</p>
-<ol><li>若 r &lt; τ，记录“离题”，本轮到此为止。</li>
-<li>若 r ≥ τ，保留 v，拿它与共识观点句库逐条比较，找出最高相似度和相应的旧句。</li>
-<li>把查询、观点句编号、原始段落、分数、门槛及去留一起记下来，方便复核。</li></ol>
-<p>专利说明了离题观点不参与后续有效增益计算。本页的符号、等号处理、记录字段和 0.60 都是演示设置。分数处在门槛附近时，用未四舍五入的数做判断。</p></details>
-<h2>为什么不能照搬第三节的 0.85？</h2>
-<p>第三节用 NLI 看原段落是否支持候选句，这里用余弦相似度看它跟问题是否相关。举个例子，商家可能确实承诺两日送达。原文完全支持这句话，它仍然解决不了测试信号的问题。</p>
-<p>再看 N2。默认相关度是 0.822，排在 0.60 以上，可它的距离数据是虚构的。<b>相关、忠实、新颖、可信</b>各有自己的判断依据。</p>
-<h2>实际落地，门槛怎么定？</h2>
-<ol><li>先请编辑给一批真实英文 Query 和候选句标注“值得查库”或“暂时跳过”。记得放进一些很像主题却没回答问题的句子，也放入条件和例外。</li>
-<li>用准备部署的模型打分，尝试不同门槛。分别看多少有用句子被漏掉、多少无关句子被放行。</li>
-<li>在另一批没参与选门槛的文章上复查。换模型或换业务场景后再验证。若漏掉测试条件的代价很高，可安排人工复核。</li></ol>
-<div class="take"><b>本节的产出</b><br>一份有查询、原句、分数和去留的记录。通过者可以继续做新旧句对照，跳过者不进本轮增益计算。稿件怎么改，仍要结合上下文判断。</div><p>接下来，拿留下的句子和旧库对照，区分重复表达、冲突候选与新增候选。</p><p><a target="_top" href="../#intent-filter">回到第九节 · 编辑怎么处理被跳过的句子</a></p><p><a target="_top" href="../#yg-alignment">← 第八节 · 候选文章语义对齐</a></p></main><footer><a target="_blank" rel="noopener noreferrer" href="https://patents.google.com/patent/CN121764975B/zh#description">YG 专利 CN121764975B · 实施例 1，S2 ↗</a><a target="_top" href="../#process/8">GEO 内容生产过程 · 第 8 步</a></footer>
+<p>你看，三个问题都提到买车。问价格时，原句依然跟买车有关，却给不出价格。用余弦相似度初筛，可能会留下这种“聊的是同一件事，但没答全”的句子。最后还要读一遍，看关键答案有没有写出来。</p>
+<div class="take"><b>这一步做完了。</b> 默认问题下，N1、N2、N3 留下，N4 暂时放一边。现在才拿出第七节存好的九条旧观点，去找谁说过类似的话。</div><p><a target="_top" href="../#intent-filter">回到实战 · 第八节：意图一致性过滤，新稿有没有跑题？</a></p><p><a target="_top" href="../#yg-alignment">继续阅读 → 第九步：再查旧观点，余弦和 NLI 各管什么？</a></p><p><a target="_top" href="../#yg-draft-workshop">← 写稿实战：YG 要审核的候选文章从哪来？</a></p></main><footer><a target="_blank" rel="noopener noreferrer" href="https://patents.google.com/patent/CN121764975B/zh#description">YG 专利 CN121764975B · 实施例 1 ↗</a><a target="_top" href="../#process/8">GEO 内容生产过程 · 意图过滤</a></footer>
 <script>
+
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
@@ -167,7 +195,7 @@ function render(){
   row.querySelector('.num').textContent=fmt(scores[i]);
   row.lastElementChild.textContent=pass.includes(i)?'查库':'跳过';
  });
- $('result').innerHTML='<b>留下 '+pass.length+' / 4 句　'+names(pass)+'</b><small>本轮跳过　'+names(skip)+'</small><small>'+(q===0?'沿用第八节的 9 条旧观点，接下来要做 '+pass.length+' × 9 = '+pass.length*9+' 次新旧句比较。':'换了目标查询，实际查库时也要用对应查询的搜索样本。这里仅演示第一轮筛选。')+'</small>';
+ $('result').innerHTML='<b>留下 '+pass.length+' / 4 句　'+names(pass)+'</b><small>本轮跳过　'+names(skip)+'</small><small>'+(q===0?'沿用第七节的 9 条旧观点，接下来要做 '+pass.length+' × 9 = '+pass.length*9+' 次新旧句比较。':'换了目标查询，实际查库时也要用对应查询的搜索样本。这里仅演示第一轮筛选。')+'</small>';
  const mismatches=[];
  if(missed.length)mismatches.push('可能漏了 '+names(missed)+'。'+(missed.includes(2)&&q===0?'N3 恰好告诉读者怎么测。':'可以回看这些句子能否直接回答问题或交代必要条件。'));
  if(extra.length)mismatches.push('多放进了 '+names(extra)+'。'+(q===2?'同样讲婴儿监视器，也未必回答配送问题。':'先确认它们是否真能帮助回答当前问题。'));
@@ -182,6 +210,22 @@ $('cut').oninput=render;
 $('reset').onclick=()=>{q=0;n=3;$('cut').value=60;$('more').open=false;render()};
 render();
 })();
+
+(()=>{
+ const questions=[
+ ['What did Xiaoming buy?','能回答','他买了一辆车。'],
+ ['What color was the car Xiaoming bought?','能回答','原句中的 red 就是答案。'],
+ ['How much did Xiaoming pay for the car?','还缺价格','知道买的是红色汽车，仍然推不出他花了多少钱。可以留作背景，但需要另找价格依据。']
+ ];
+ const buttons=document.querySelectorAll('#carQuestions button');
+ function show(i){
+  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+  const [q,label,why]=questions[i];
+  document.getElementById('carQuestion').innerHTML='<div lang="en">'+q+'</div><div class="noteBox"><b>'+label+'</b>　'+why+'</div>';
+ }
+ buttons.forEach((b,i)=>b.onclick=()=>show(i));show(0);
+})();
+
 </script>
 </body></html>
 {% endraw %}

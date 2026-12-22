@@ -26,8 +26,9 @@ const showProduction=(()=>{
     ['在 Excel 选中 C 列再冻结窗格，就能保留前两列。',[0,0,10]]
   ];
   const axes=['横向空间','观看角度','表格操作'];
-  const titles=['目标查询 Query','SERP Top N 文档采集','正文清洗与段落提取','原子化观点句分解','语义向量化','排名衰减权重','共识语义场','候选文章语义对齐','识别冗余、冲突与新增观点'];
-  const defaults=()=>({n:2,clean:0,axis:0,decay:0.7,mode:'macro',candidate:0,frozen:0,
+  const stages=[1,2,3,4,5,6,7,'draft',8,9,10,'review'];
+  const titles=['目标查询 Query','SERP Top N 文档采集','正文清洗与段落提取','原子化观点句分解','语义向量化','排名衰减权重','共识语义场','找缺口、写初稿、拆新句','意图一致性过滤','候选文章语义对齐','识别冗余、冲突与新增观点','查证、改稿与发布判断'];
+  const defaults=()=>({n:2,clean:0,axis:0,decay:0.7,mode:'macro',candidate:0,frozen:0,write:0,checkQuery:0,audit:0,
     macro:0,micro:0,topic:0,temp:0.3,epsilon:0.01,paragraph:[0,0,0]});
   let state=defaults();
   const percent=x=>(100*x).toFixed(1)+'%';
@@ -172,7 +173,7 @@ const showProduction=(()=>{
           note(ids.join(' 与 ')+' 的权重相加仍是 '+pc(rank)+'。本例按页分配权重，给长文章多拆几句也不会提高整页总权重。'));
         break;
       case 3:
-        body=stage('保留带出处和权重的句子','点表格中的编号，查看这条记录如何生成。第 8 步会用候选句与这里的向量逐条比较，再回到文本核对。',
+        body=stage('保留带出处和权重的句子','点表格中的编号，查看这条记录如何生成。写好初稿后，第 8 步查是否跑题，第 9 步才用新句和这里的旧句比。',
           equation('记录 = 句子 + 来源 + 段落 + 向量 + 权重',
             `${id} · ${name} / 段 ${j+1} · ${vector(vec)} · ${pc(rank)} × ${pc(part)} ≈ ${pc(weight)}`)+ledger()+
           note('全部句权重合计 '+pc(sum(library.map(r=>r.weight)))+'。权重说明这句话在样本中的分量，不能用来推断它为真的概率。'));
@@ -197,7 +198,7 @@ const showProduction=(()=>{
       `<div class="calc-rail">${stepper}</div>`+example+body+nav+result+
       note(calcNote+'　按说明书文字复建算式，原网页部分公式缺失。三维向量、排名函数、温度、段落系数、平滑方法和句权重归一化均为教学设定。计算保留完整精度，展示值四舍五入。'),
       macro?'整组样本中，「表格操作」占 '+pc(op)+'。要判断冻结窗格是不是已有建议，还需查微观观点句库。':
-        pool.length+' 条带出处和权重的观点。'+(lookup?'M1 给出了具体的冻结步骤。':'没有找到冻结前两列的操作。')+'下一步用候选句逐条比对。'];
+        pool.length+' 条带出处和权重的观点。'+(lookup?'M1 给出了具体的冻结步骤。':'没有找到冻结前两列的操作。')+'接下来找缺口、列大纲，写出第一版新稿。'];
   }
   function explain(step){
     const data=model();
@@ -267,19 +268,39 @@ const showProduction=(()=>{
       '第 1 页占 '+percent(weights[0])+'。下一步沿用当前权重，计算整个样本最常讨论什么。'
     ];
     case 7:return consensus(data);
+    case 'draft':{
+      const plan=[
+       ['读者卡在哪里？','B 列的产品名滚出屏幕以后，读者没法对照 AF 列的销量。先区分两种需求，想同时看到更多列，还是只要保留产品名？'],
+       ['旧库还缺什么？',withMS?'M1 已给出冻结步骤。单写“怎么冻结”已经重复。还可以设计同一张表冻结前后的对照任务，验证什么时候真需要换屏。':'两篇指南都解释显示器，却没告诉读者能否先用软件解决。先去核对微软的操作说明，再补一份不换屏也能做的测试。'],
+       ['我们怎么写？','拟题 · 做表格总要横向滚动，先试冻结窗格，再决定要不要换屏。先解释屏幕宽度与视角，再演示固定产品列，最后说明仍需同时看几十列时该比较哪些参数。'],
+       ['一段待审核的英文练习稿','At the same height, a 21:9 screen is wider than a 16:9 screen. Every curved monitor shows the entire image from the side. Freezing panes with cell C1 selected keeps columns A and B visible. The retailer offers two-day delivery.']
+      ][state.write];
+      return ['资料有了，下一步怎么写出新稿？','切换 Top 2 和 Top 3，看微软的操作说明是否已在旧库里。再从读者的问题走到第一版稿件。这里是写作示范，和专利的检测步骤分开。',countSwitch()+choices('write',[[0,'问需求'],[1,'找缺口'],[2,'列大纲'],[3,'读初稿']])+field(plan[0],plan[1])+
+        note('练习稿由本站编写，故意放入一个绝对化说法和一条配送信息，供后面审核。')+
+        note('<a href="#draft-workshop">换到 Momcozy，完整走一次从旧库到新稿的过程 →</a>'),
+        '按前面的方法把新稿拆成 A 屏幕宽度、B 侧面观看、C 冻结窗格、D 配送四条观点，核对原意并向量化。单独存放，不写入旧库。'];
+    }
     case 8:{
+      const show=state.checkQuery,items=[...candidates.map(x=>x[0]),'商家提供两日送达。'];
+      const scores=show?[.14,.08,.03,.94]:[.91,.76,.73,.08];
+      return ['这句话和用户问的事有关系吗？','拿四条新句逐条和问题比。切换问题做个对照，下面的分数均为手工模拟。',choices('checkQuery',[[0,'做表格'],[1,'配送']])+field('目标 Query',show?'Does this retailer offer two-day delivery?':'Are curved monitors good for spreadsheets?')+
+       table(['候选观点 · 中文转述','相关度','门槛 0.60'],items.map((s,i)=>['ABCD'[i]+' · '+s,scores[i].toFixed(2),scores[i]>=.6?'<strong>查库</strong>':'跳过']))+
+       note('<a href="#intent-filter">第八节 · 为什么要先过滤离题句？</a>　<a href="#yg-intent-filter">YG 第八步</a>'),
+       show?'换成配送问题，就只留下 D。下一步回到原来的表格查询。':'A、B、C 进入下一步。D 暂时跳过，不能把无关内容当作新增信息。'];
+    }
+    case 9:{
       const j=state.candidate,m=matches[j][0],sim=m.sim;
       return ['候选稿的这句话，最像哪条已有观点？',
-        '这三句均为教学改写，含故意设置的错误。假设已检查过与 Query 的相关性，再找最接近的旧句，核对适用条件和否定词。',
+        '沿用做表格的 Query。写稿时的 A、B、C 已通过意图检查，D 配送被跳过。现在才去查旧库。',
         '<div class="action-row">'+choices('candidate',[[0,'A　屏幕宽度'],[1,'B　侧面观看'],[2,'C　冻结窗格']])+countSwitch()+'</div>'+
-        note('<a href="#candidate-alignment">第八节 · 用 Momcozy 新稿逐句查库 →</a>　<a href="#yg-alignment">YG 解读 · S2</a><br><a href="#intent-filter">第九节 · 查库前，先过滤离题句 →</a>')+
+        note('<a href="#candidate-alignment">第九节 · 用 Momcozy 新稿逐句查库 →</a>　<a href="#yg-alignment">YG 解读 · S2</a><br><a href="#intent-filter">回看第八节 · 先过滤离题句 →</a>')+
         field('候选句 '+ 'ABC'[j]+'　['+candidates[j][1].join(', ')+']',candidates[j][0])+
         field('最接近的参照 · '+m.id+'　余弦 '+sim.toFixed(3),m.claim)+
         bars(matches[j].slice(0,3).map(x=>x.id),matches[j].slice(0,3).map(x=>x.sim))+
         note(j===1?'注意“任何”和“某些”的差别。两个句子主题完全一致，但表达了相反的结论。':j===2&&!withMS?'即便是最接近的一句，也没有讲怎样冻结前两列。切换 Top 3 看结果。':'上方比例表示向量方向相似程度，不是事实正确的概率。'),
         ['A 与 R1 的前提、比较对象和结论一致。','B 遇到了反例，需要修正“任何曲面屏”这一绝对表述。',withMS?'C 与 M1 说的是同一项操作。':'C 在这两份参考材料中没有对应操作，需要外部验证。'][j]];
     }
-    case 9:return [
+    case 10:return [
       '哪些句子要删，哪些要改，哪些值得补？',
       '向量帮助找候选句，实际分类仍要看原意。切换 Top 2 和 Top 3，观察 C 句随参照范围变化。',
       '<div class="action-row"><b>'+branch+'</b>'+countSwitch()+'</div>'+
@@ -289,23 +310,34 @@ const showProduction=(()=>{
         ['C · 冻结','<strong>'+(withMS?'冗余':'新增候选')+'</strong>',withMS?'M1 已覆盖此操作。可引用，不能称为原创发现。':'两篇指南没讲。用 '+source(2)+' 核对操作后再写。']])+
       '<div class="copy-area"><b>改写示例 · 先排除软件问题，再决定是否换屏</b><p>对照 B 列与 AF 列时，先选中 C 列，在「视图」中打开「冻结窗格」，固定 A、B 两列。如果这样就能完成核对，可以先不换屏。若还需要同时看清中间几十列，再比较分辨率、缩放和可用窗口宽度。</p></div>'+
       note('这是 Lee Studio 基于 '+source(2)+' 说明提出的补充写法。KTC 原文提出跨列对照的情境，未把这套操作写成实测。'),
-      '形成选题「用 Excel 总要横向滚动？换曲面屏前先做一次冻结窗格测试」。新增只相对于当前样本，发布前仍需核验。'
+      '回到初稿。保留必要背景，改掉绝对说法，核实冻结操作。新增只相对于当前样本，发布前仍需核验。'
     ];
+    case 'review':{
+      const check=[
+       ['S2 · 查证据','核对 A 的同高条件。B 把观看角度说得太绝对，退回改写。对照微软的冻结窗格说明，确认 C 的操作和适用范围。离题的 D 不参与增益计算。'],
+       ['S3 · 补关系','能否把“横向滚动”与“是否必须换屏”联系起来？先核对旧库，再用同一份表格比较冻结前后的任务结果。没做测试，就把它写成操作建议，不声称已经验证节省了多少时间。'],
+       ['S4 · 发布前','示范判断为退回修改。去掉 B 的绝对承诺，补上 C 的依据。把修改稿重新拆句、查库、验证，确认关键问题解决之后再决定是否发布。']
+      ][state.audit];
+      return ['怎样把审核结果用回稿子？','按顺序点过三项检查。这里只预览业务动作，不模拟真实的发布评分。',choices('audit',[[0,'证据'],[1,'关系'],[2,'发布判断']])+field(check[0],check[1])+note('<a href="#yg">打开 YG 门控解读，查看发布判断演示 →</a>'),
+       '把需要补证或改写的句子交回给写手。改完继续审核，不能把一个新选题直接当成已验证的增益。'];
+    }
     }
   }
   return function showProduction(main,anchor){
-    const step=/^[1-9]$/.test(anchor)?Number(anchor):1;
+    const step=stages.find(x=>String(x)===anchor)||1;
+    const pos=stages.indexOf(step);
+    const stageLabel=x=>typeof x==='number'?String(x).padStart(2,'0'):x==='draft'?'写稿':'审核';
     main.replaceChildren(document.querySelector('#process-template').content.cloneNode(true));
     const root=main.querySelector('.flow');
     const find=selector=>root.querySelector(selector);
     const picker=find('.step-picker select');
-    titles.forEach((title,i)=>picker.add(new Option(String(i+1).padStart(2,'0')+'  '+title,i+1)));
+    titles.forEach((title,i)=>picker.add(new Option(stageLabel(stages[i])+'  '+title,stages[i])));
     picker.value=step;
     find('[data-step="'+step+'"]').setAttribute('aria-current','step');
-    find('#flow-no').textContent='STEP 0'+step+' / 09';
-    find('.flow-track').innerHTML=titles.map((_,i)=>'<i class="'+(i<step?'done':'')+'"></i>').join('');
+    find('#flow-no').textContent='进度 '+(pos+1)+' / '+stages.length;
+    find('.flow-track').innerHTML=titles.map((_,i)=>'<i class="'+(i<=pos?'done':'')+'"></i>').join('');
     find('[data-prev]').disabled=step===1;
-    find('[data-next]').textContent=step===9?'回到起点 ↑':'下一步 →';
+    find('[data-next]').textContent=pos===stages.length-1?'回到起点 ↑':'下一步 →';
     function paint(){
       const [title,intro,html,conclusion]=explain(step);
       find('#flow-title').textContent=title;
@@ -314,7 +346,8 @@ const showProduction=(()=>{
       find('.flow-result span').textContent=conclusion;
       root.querySelectorAll('[data-mode]').forEach(el=>el.setAttribute('aria-pressed',step===7&&el.dataset.mode===state.mode));
     }
-    function go(to){
+    function go(value){
+      const to=stages.find(s=>String(s)===String(value))||1;
       if(to===step){paint();return;}
       location.hash='process/'+to;
     }
@@ -325,12 +358,12 @@ const showProduction=(()=>{
       if(toolbar.getBoundingClientRect().top<document.querySelector('header').offsetHeight)
         toolbar.scrollIntoView({block:'start'});
     }
-    picker.onchange=()=>go(Number(picker.value));
+    picker.onchange=()=>go(picker.value);
     root.onclick=event=>{
       const button=event.target.closest('button');
       if(!button)return;
       const d=button.dataset;
-      if(d.step)go(Number(d.step));
+      if(d.step)go(d.step);
       if(d.mode){state.mode=d.mode;go(7);if(step===7)traceFocus();}
       if(d.advance){
         state.mode=d.advance;
@@ -338,8 +371,8 @@ const showProduction=(()=>{
         paint();
         traceFocus();
       }
-      if('prev' in d&&step>1)go(step-1);
-      if('next' in d)go(step===9?1:step+1);
+      if('prev' in d&&pos>0)go(stages[pos-1]);
+      if('next' in d)go(stages[(pos+1)%stages.length]);
       if('reset' in d){state=defaults();go(1);}
       if(d.option){
         const inLedger=button.closest('.ledger');
