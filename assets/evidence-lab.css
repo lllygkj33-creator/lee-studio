@@ -27,3 +27,37 @@
 #tally div{border-top:1px solid var(--line);padding:7px 0}
 #tally b{display:block;color:var(--blue)}
 @media(max-width:560px){#evidence .pair{grid-template-columns:1fr}#evidence button{padding:8px}#ranks>div{grid-template-columns:auto 42px}#ranks small{grid-column:1/-1}}
+
+#walls{font-variant-numeric:tabular-nums}
+#walls button{font:inherit;font-size:14px;line-height:1.45;padding:9px 11px;color:#111;background:white;border:1px solid #1113;border-radius:0;cursor:pointer}
+#walls button:hover{border-color:var(--blue)}
+#walls button[aria-pressed=true]{color:white;background:var(--blue);border-color:var(--blue)}
+.w-options{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 16px}
+.w-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.w-pair>div{background:white;border-top:2px solid var(--blue);padding:12px 14px}
+.w-pair p{margin:5px 0 0}
+.w-pair strong,.w-max,.w-answer strong,.w-r strong,#walls summary{color:var(--blue)}
+#w-options{margin:10px 0;font-size:14px}
+.w-answer,.w-r{display:flex;align-items:center;gap:16px;background:white;border-left:3px solid var(--blue);padding:14px;margin:14px 0}
+.w-answer strong,.w-r>div{flex:none}
+.w-answer strong{font-size:20px}
+.w-r strong{display:block;font-size:30px;line-height:1.25}
+.w-bar{display:grid;grid-template-columns:52px 1fr 60px;align-items:center;gap:8px;font-size:14px;line-height:1.95}
+.w-bar i{background:#2455ff13;height:11px}
+.w-bar em{display:block;background:#2455ff66;height:100%}
+.w-bar b{text-align:right}
+.w-max em,#w-totals em{background:var(--blue)}
+#walls summary,.extra summary{font-size:14px;cursor:pointer;color:var(--blue)}
+#walls details{margin-top:12px}
+#walls [lang=en]{font:15px/1.55 Arial,sans-serif}
+#wall-extra{margin-top:24px;border:1px solid var(--line);padding:12px}
+#wall-extra>summary{font-size:16px;font-weight:bold}
+@media(max-width:540px){
+ .w-pair{grid-template-columns:1fr}
+ .w-r,.w-answer{display:block}
+ .w-answer strong{display:block;margin-bottom:6px}
+ .w-r>div{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+ #walls button{padding:8px}
+ #walls th,#walls td{padding:7px 3px;font-size:13px}
+ #wall-extra{padding:9px 5px}
+}

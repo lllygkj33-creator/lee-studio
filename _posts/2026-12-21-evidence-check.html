@@ -1,5 +1,5 @@
 ---
-title: "第十二节：多源证据检索与验证，能写“每个房间测 10 分钟”吗？"
+title: "第十二节：多源证据检索与验证，隔两堵墙，距离真会缩短 40% 吗？"
 section: alignment
 order: 12
 layout: none
@@ -10,26 +10,87 @@ layout: none
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>第十二节：多源证据检索与验证，能写“每个房间测 10 分钟”吗？ · Lee Studio</title>
+<title>第十二节：多源证据检索与验证，隔两堵墙，距离真会缩短 40% 吗？ · Lee Studio</title>
 <script>if(self!==top)document.documentElement.classList.add('embedded')</script>
 <link rel="stylesheet" href="../assets/reading.css">
-<link rel="stylesheet" href="../assets/evidence-lab.css?v=1">
-<script defer src="../assets/evidence-lab.js?v=1"></script>
+<link rel="stylesheet" href="../assets/evidence-lab.css?v=2">
+<script defer src="../assets/evidence-lab.js?v=2"></script>
 </head>
-<body><header><a target="_top" href="../#alignment">← Lee Studio · 语义对齐与筛选</a><h1>第十二节：多源证据检索与验证，能写“每个房间测 10 分钟”吗？</h1></header>
+<body><header><a target="_top" href="../#alignment">← Lee Studio · 语义对齐与筛选</a><h1>第十二节：多源证据检索与验证，隔两堵墙，距离真会缩短 40% 吗？</h1></header>
 <main>
-<p class="lead">假设你在审一篇 Momcozy 婴儿监视器的稿子。写手递来一张测试表，说“我们给每个房间都测了 10 分钟，还记了断连次数。”你会先问他要什么？</p>
-<p>我会说，“把那张表拿来，给我看看开始和结束时间。”</p>
-<p>上节我们翻过搜索结果。别人只提到换个房间试试。现在稿子多了时长和次数，读者终于知道怎么记录了。可要是写手把表上的 5 分钟看成了 10 分钟，我们就得在发布前发现它。</p>
-<div class="call"><b>先分清编辑手里的两个问题</b><br>这次到底测了多久？去找这次的记录。<br>读者都应该测多久？还得找能解释测试时长的依据。<br>一份真实的记录，也只能先回答第一个问题。</div>
-<h2>如果是你，会去哪个库里找？</h2>
-<p>内部测试库里能找到原表，质检库里可能有复核记录。第三方报告能借鉴测试方法。用户说“卧室里老断连”，让我们知道为什么值得写这一段。每个库能回答的问题不同。</p>
-<p>程序照这个思路，把一句话拆出几条线索，同时去几个地方查。找到内容后，每次拿一段原文，和我们写的英文句子放在一起，交给第三节学过的 NLI 模型。</p>
-<h2>亲手查一次，看看哪份材料能证明 10 分钟</h2>
-<p>先用默认设置看完三份记录。再试着只留“用户反馈”，看编辑还能不能保留这句话。</p>
-<p class="note">Momcozy 场景教学模拟。A17、B06、报告、评论、时间和分数均为虚构，未查询真实资料库或运行模型，也不代表品牌测试结果或行业要求。</p>
-<div class="call"><b>沿用第十一节的原句</b>　最高相似度 0.64　→　差异分 0.36。先把这个分数记在原句旁边，下面拿去检索的是句子的内容。</div>
-<section id="evidence" aria-label="Momcozy 模拟检索和英文 NLI 实验">
+<p class="lead">你在审一篇 Momcozy 婴儿监视器的文章。写手说，“隔两堵墙，信号能传的距离就少了 40%。”</p>
+<p class="note">以下是虚构的 Momcozy 教学案例。设备、测试、评论、读数和模型概率都是模拟数据，仅用于演示。没有调用真实模型。</p>
+<p>你会问他一句，<b>“这 40% 是怎么来的？”</b></p>
+<p>他说，“好多用户都说隔墙以后容易断连。”</p>
+<p>这个回答能让你决定写一篇隔墙测试。可你要把 40% 写进标题，还是得拿到那张测试表。</p>
+<div class="call"><b>第十一节问，别人说过没有？</b><br>翻一遍搜索结果，看看旧文章写到了哪一步。<br><b>第十二节问，你凭什么这么说？</b><br>现在去翻自己的资料库，看看哪一段能把这个数说清楚。</div>
+<h2>先用一张表，把 40% 算出来</h2>
+<p>给这次测试取个编号 W1。用同一台 X 型号监视器，其他条件保持不变，测两次最远能连多少米。</p>
+<div class="lab"><b>Momcozy 教学案例 · W1</b>
+没隔墙　<b>20 米</b><div class="bar"><div style="width:100%"></div></div><br>
+隔两堵混凝土墙　<b>12 米</b><div class="bar"><div style="width:60%"></div></div>
+<p>少了 8 米。拿少掉的 8 米除以原来的 20 米，得到 <b>40%</b>。</p>
+<small>这里量的是最远连接距离。单凭这两个读数，不能说信号强度也下降了 40%。</small></div>
+<section id="walls" aria-label="隔两堵墙，能不能写下降 40%">
+<h2>换一份资料，看看它能不能证明 40%</h2>
+<p>程序拿着“X 型号、W1 这次测试、两堵混凝土墙、最远连接距离”去几个库里找。搜的时候先不限定 40%，免得把写着其他数字的报告漏掉。</p>
+<div class="lab">
+<b>先点用户观点库，再点品牌实验库和质检复核单</b>
+<div class="w-options" role="group" aria-label="选择要核对的证据">
+<button data-library="0" aria-pressed="true">用户观点库</button>
+<button data-library="1">权威事实库</button>
+<button data-library="2">品牌售后库</button>
+<button data-library="3">品牌实验库</button>
+<button data-library="4">质检复核单</button>
+</div>
+<div class="w-pair">
+<div><small id="w-source"></small><p id="w-quote"></p></div>
+<div><small>新稿 · 始终核对这句话</small><p>W1 测试中，X 型号隔两堵混凝土墙后，最远连接距离缩短了 <strong>40%</strong>。</p></div>
+</div>
+<div id="w-options" hidden><span>复核单写的是哪次测试？</span><div class="w-options"><button data-test="0">同一次 W1</button><button data-test="1">另一次 W2</button></div></div>
+<div class="w-answer" aria-live="polite"><strong id="w-label"></strong><span id="w-why"></span></div>
+<div id="w-probs"></div>
+<details><summary>看送给 NLI 的两句英文</summary>
+<p lang="en" id="w-en"></p><p lang="en">In test W1, two concrete walls reduced the maximum connection range of model X by exactly 40%.</p>
+<small>先放证据，再放新稿。三个概率是模拟模型输出。中文用来帮你读懂两句话。</small></details>
+</div>
+<p>点「质检复核单」，把 W1 换成 W2。报告里的 20% 没变。换了一次测试，结果完全可能不同。这时，它还能推翻 W1 的 40% 吗？</p>
+<h2>有了这些判断，可靠性怎么变？</h2>
+<p>刚才是一段一段看。现在把几段放在一起。想象你在等同事回消息，桌上的材料越来越多。按顺序点下面三次，看看你会在哪一步把 40% 写进稿子。</p>
+<div class="lab">
+<b>下一步预演 · 同一句话，手头的证据变了</b>
+<div class="w-options" role="group" aria-label="选择已收到的材料">
+<button data-stage="0" aria-pressed="true">① 只有间接材料</button>
+<button data-stage="1">② 拿到实验原表</button>
+<button data-stage="2">③ 收到相反记录</button>
+</div>
+<p id="w-inbox"></p>
+<div id="w-totals"></div>
+<div class="w-r" aria-live="polite"><div><small>模拟可靠性 R</small><strong id="w-score"></strong></div><span id="w-action"></span></div>
+<p class="note">这三个情景独立演示。第三种用的是同一次 W1 的复核单。分数只用来理解证据的影响，不能当成事实为真的概率。</p>
+<details><summary>想看计算？展开看每份证据占多少</summary>
+<p>先看材料出自哪里、时间是否合适、跟这句话有多相关。演示直接给每份材料设一个分量。把它除以总分量，就知道它在这次计算中占多少。</p>
+<table><thead><tr><th>材料</th><th>权重</th><th>支持概率</th><th>冲突概率</th></tr></thead><tbody id="w-table"></tbody></table>
+<p id="w-example"></p>
+<p>每条的权重分别乘以支持概率、冲突概率，再按列相加。这样就得到两条蓝线。中立的部分留在原记录里，不算反对票。</p>
+<p class="note">为了让你看清变化，这里固定证据覆盖情况和生成稳定性的影响，只让支持度和冲突度变化。用一组自选的教学参数，把结果压到 0 和 1 之间。专利没有指定本例的权重和系数。</p>
+<p id="w-formula"></p>
+</details>
+</div>
+</section>
+
+<h2>为什么一份报告能改变编辑的决定？</h2>
+<p>假设你有 100 条评论，全都说穿墙后容易断连。这个选题很值得写。可把这 100 条翻完，你还是不知道 W1 是从 20 米变成 12 米，还是变成了 16 米。</p>
+<p>一张能追溯的实验原表就能回答这个问题。要是两份记录打架，就去找当时的读数，核对测试编号和版本。别用评论数量来决定哪个数字对。</p>
+<div class="call"><b>给写手的反馈</b><br>“把 40% 的出处附上。确认原表没问题，就写‘在这次测试中，隔两堵混凝土墙后，最远连接距离从 20 米缩短到 12 米’。别把这一次的结果写成所有家庭都会遇到的情况。”</div>
+<h2>最后，可靠性怎么影响有效信息增益？</h2>
+<p><b>第十二节找证据，逐段看它支持、中立还是冲突。后面再把证据放在一起算可靠性。</b></p>
+<p>拿上面前两种情景算出的可靠性，单独举个乘法例子。假设有一条观点切题、不重复、没有触发硬冲突，已经可以计分。给它的残差新颖性设为 0.80。</p>
+<div class="call"><b>新颖性 × 可靠性 ≈ 这条观点的有效增益</b><br>只有间接材料时，可靠性约为 0.20，得到 0.80 × 0.20 = <b>0.16</b>。<br>拿到实验原表后，可靠性约为 0.90，得到 0.80 × 0.90 = <b>0.72</b>。</div>
+<p>新稿一个字没改。变的是我们手里多了能核对的记录，编辑更有把握把这句话留下来。至于第三种情景，先把两份记录的分歧查清楚，再决定能不能计分。</p>
+<p class="note">0.80 只用于上面的独立算例。第十一节两堵墙的例子里，0.83 是和旧句的相似度，按当时的示例门槛要先查冲突。这里演示如何查证，并未直接给那句话记增益。</p>
+<details class="extra" id="wall-extra"><summary>再练一次 · 保留原来的「每个房间测 10 分钟」实验</summary>
+<p>切回第十一节的另一条新增候选。A17 测试表每个房间记录 10 分钟的断连次数。它跟旧句的最高相似度是 0.64，教学差异分是 0.36。接下来看看资料里到底写了几分钟。</p><section id="evidence" aria-label="Momcozy 模拟检索和英文 NLI 实验">
 <div class="lab">
 <b>01　从原句里拿出检索线索</b>
 <div class="querybox">
@@ -72,23 +133,7 @@ layout: none
 <div id="action" aria-live="polite"></div>
 <small>这是编辑处理建议。每个编号代表一段材料，程序会保留它的三项概率，下一步再考虑来源、时间和相关性。</small>
 </div></div>
-</section>
-
-<h2>为什么写着同样的 5 分钟，结论却不同？</h2>
-<p>把两张表摊开，先用手遮住时间，只看编号。Q1 写着 A17，E1 写着 B06。再把手移开，就能理解这三种判断。</p>
-<table><thead><tr><th>查到的片段</th><th>假设片段说的都对，原句还能成立吗？</th></tr></thead><tbody>
-<tr><td>T1 · 支持</td><td>A17 写明每间 10 分钟，还数了断连次数。原句说的都能从这段读出来。</td></tr>
-<tr><td>E1 · 中立</td><td>B06 测了 5 分钟。A17 测 5 分钟或 10 分钟都有可能，靠这份报告推不出来。</td></tr>
-<tr><td>Q1 · 冲突</td><td>同一份 A17，每间只有一次观察。它不可能既恰好持续 5 分钟，又恰好持续 10 分钟。</td></tr>
-</tbody></table>
-<p>试试上面的“改成行业要求”。哪怕 T1 逐字写着 10 分钟，也推不出所有监视器都必须这么测。这个小变化，就是编辑最容易漏掉的一步。</p>
-<h2>第三节也用过 NLI，这次换了什么？</h2>
-<p>第三节是拿着你刚读完的文章，检查 AI 有没有把原文抄错意思。现在是拿着我们自己新增的说法，先去找能核实它的材料。<b>找到证据后，问法没变。只读左边，能推出右边吗？</b></p>
-<p>一张表说“10 分钟”，另一张说“5 分钟”，模型能提醒你它们不一致。哪张填错了，仍要看原始时间戳、版本与更正记录。再来十条说卧室会断连的评论，也回答不了 A17 测了多久。</p>
-<h2>到底怎么给写手反馈？</h2>
-<div class="call"><b>可以先写</b>　这次测试按房间统计了断连次数。<br><b>请补材料</b>　核对 A17 各房间的起止时间和复核单版本，确认后补上时长。<br><b>还缺依据</b>　若要建议读者测 10 分钟，请另交选择这个时长的理由。</div>
-<p>第十一节的差异分 0.36 仍跟着原句。现在还多了证据出处和每一对句子的判断。下一步要考虑哪些证据更值得相信，才能进一步评价这条观点的可靠性。写手若改了句子，就用新版本重新查。</p>
-<p><a target="_top" href="../#yg-evidence-check">同步阅读 YG 第十二步 · 对照专利和三个分数</a></p>
-<p><a target="_top" href="../#residual-novelty">← 第十一节 · 残差新颖性</a></p>
+</section></details>
+<p><a target="_top" href="../#yg-evidence-check">同步阅读 YG 第十二步 · 证据怎么影响可靠性？</a></p><p><a target="_top" href="../#residual-novelty">← 第十一节 · 残差新颖性</a></p>
 </main><footer><a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener noreferrer">专利 CN121764975B · 实施例 1，步骤 S2</a><a href="https://patents.google.com/patent/CN121764975B/zh#claims" target="_blank" rel="noopener noreferrer">授权权利要求 4</a><a target="_top" href="../#process/12">GEO 内容生产过程 · 12</a></footer></body></html>
 {% endraw %}

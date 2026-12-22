@@ -1,5 +1,5 @@
 ---
-title: "第十二步：多源证据检索与验证，NLI 怎么判断支持、中立和冲突？"
+title: "第十二步：多源证据检索与验证，哪份材料能证明 40%？"
 section: yg
 order: 12
 layout: none
@@ -10,27 +10,87 @@ layout: none
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>第十二步：多源证据检索与验证，NLI 怎么判断支持、中立和冲突？ · Lee Studio</title>
+<title>第十二步：多源证据检索与验证，哪份材料能证明 40%？ · Lee Studio</title>
 <script>if(self!==top)document.documentElement.classList.add('embedded')</script>
 <link rel="stylesheet" href="../assets/reading.css">
-<link rel="stylesheet" href="../assets/evidence-lab.css?v=1">
-<script defer src="../assets/evidence-lab.js?v=1"></script>
+<link rel="stylesheet" href="../assets/evidence-lab.css?v=2">
+<script defer src="../assets/evidence-lab.js?v=2"></script>
 </head>
-<body><header><a target="_top" href="../#yg">← Lee Studio · YG 门控方法解读</a><h1>第十二步：多源证据检索与验证，NLI 怎么判断支持、中立和冲突？</h1></header>
+<body><header><a target="_top" href="../#yg">← Lee Studio · YG 门控方法解读</a><h1>第十二步：多源证据检索与验证，哪份材料能证明 40%？</h1></header>
 <main>
-<p class="lead">稿子写“每个房间测了 10 分钟”。搜出一份只测了 5 分钟的报告。能立刻说稿子写错了吗？</p>
-<p>得先看报告编号。隔壁实验室测了 5 分钟，我们测了 10 分钟，两件事完全可以同时发生。只有两边都在讲同一次观察，时长对不上才值得追查。</p>
-<div class="call"><b>YG 专利走到了 S2 的证据验证。</b><br>上一步得到一条新增候选。这里要给编辑留下一组可以回查的原文，并标明每段原文对这句话的态度。</div>
-<h2>把专利里的三个动作换成日常说法</h2>
-<ol><li><b>拿句子去查资料。</b> 主体是 A17，断言是按房间统计断连次数，限定条件是每间 10 分钟。把这些信息写成检索问题，也可以组合成布尔检索式。</li>
-<li><b>每个库各挑几段。</b> 先按相关性高低排序，每个库各取前 K 项，再检查时间。四个库各拿两段，一共八段。演示里有一段过期，剩下七段。</li>
-<li><b>让 NLI 逐对读。</b> 七段材料就配成七对。每对的左边换一段证据，右边始终是那句新稿。分别输出支持、中立和矛盾三项概率。页面把矛盾叫作“冲突”。</li></ol>
-<p>实施例举了外部知识源、内部知识库和 SERP 对照集。这里把测试与质检分开，另外演示用户反馈。库怎么划分、K 取几、有效期多少，都可以按业务设置。</p>
-<h2>跟着一条候选走一遍 S2</h2>
-<p>先选“各取前 2 条”。看 T2 在哪一步被排除。接着对照 Q1 和 E1，同样是 5 分钟，哪份能反驳 10 分钟？</p>
-<p class="note">Momcozy 场景教学模拟。A17、B06、报告、评论、时间和分数均为虚构，未查询真实资料库或运行模型，也不代表品牌测试结果或行业要求。</p>
-<div class="call"><b>沿用第十一节的原句</b>　最高相似度 0.64　→　差异分 0.36。先把这个分数记在原句旁边，下面拿去检索的是句子的内容。</div>
-<section id="evidence" aria-label="Momcozy 模拟检索和英文 NLI 实验">
+<p class="lead">写手拿给你十条评论，条条都说“隔墙以后不好用”。能不能据此写“最远连接距离缩短了 40%”？</p>
+<p class="note">以下是虚构的 Momcozy 教学案例。设备、测试、评论、读数和模型概率都是模拟数据，仅用于演示。没有调用真实模型。</p>
+<p>还差一张表。你要知道，隔墙之前能连多远，隔墙之后又能连多远。</p>
+<div class="call"><b>这就是 YG 专利 S2 里要做的事。</b><br>拿着新稿去几个地方找原文。每找到一段，就问一遍，“光看这一段，能推出我写的这句话吗？”</div>
+<h2>把程序想成帮你核对稿子的同事</h2>
+<p>你让他查 W1 这次实验。他先去实验库找读数，去售后库查问题，再去权威资料库查墙体的影响。每个库都挑最相关的几段，过期的先放一边。</p>
+<p>原表写着“20 米变 12 米”。你算一下，少了 8 米，8 ÷ 20 = 40%。另一份资料只写“混凝土可能缩短距离”。这两份都值得读，可只有第一份给出了 W1 的具体结果。</p>
+<p>接下来的 NLI 就做这件事。左边放找到的原文，右边放新稿。它每次只看这一对，给出支持、中立、冲突三个概率。例子里的报告已经写明百分比，读数的减法和除法由我们另行核对。</p>
+<section id="walls" aria-label="隔两堵墙，能不能写下降 40%">
+<h2>换一份资料，看看它能不能证明 40%</h2>
+<p>程序拿着“X 型号、W1 这次测试、两堵混凝土墙、最远连接距离”去几个库里找。搜的时候先不限定 40%，免得把写着其他数字的报告漏掉。</p>
+<div class="lab">
+<b>先点用户观点库，再点品牌实验库和质检复核单</b>
+<div class="w-options" role="group" aria-label="选择要核对的证据">
+<button data-library="0" aria-pressed="true">用户观点库</button>
+<button data-library="1">权威事实库</button>
+<button data-library="2">品牌售后库</button>
+<button data-library="3">品牌实验库</button>
+<button data-library="4">质检复核单</button>
+</div>
+<div class="w-pair">
+<div><small id="w-source"></small><p id="w-quote"></p></div>
+<div><small>新稿 · 始终核对这句话</small><p>W1 测试中，X 型号隔两堵混凝土墙后，最远连接距离缩短了 <strong>40%</strong>。</p></div>
+</div>
+<div id="w-options" hidden><span>复核单写的是哪次测试？</span><div class="w-options"><button data-test="0">同一次 W1</button><button data-test="1">另一次 W2</button></div></div>
+<div class="w-answer" aria-live="polite"><strong id="w-label"></strong><span id="w-why"></span></div>
+<div id="w-probs"></div>
+<details><summary>看送给 NLI 的两句英文</summary>
+<p lang="en" id="w-en"></p><p lang="en">In test W1, two concrete walls reduced the maximum connection range of model X by exactly 40%.</p>
+<small>先放证据，再放新稿。三个概率是模拟模型输出。中文用来帮你读懂两句话。</small></details>
+</div>
+<p>点「质检复核单」，把 W1 换成 W2。报告里的 20% 没变。换了一次测试，结果完全可能不同。这时，它还能推翻 W1 的 40% 吗？</p>
+<h2>有了这些判断，可靠性怎么变？</h2>
+<p>刚才是一段一段看。现在把几段放在一起。想象你在等同事回消息，桌上的材料越来越多。按顺序点下面三次，看看你会在哪一步把 40% 写进稿子。</p>
+<div class="lab">
+<b>下一步预演 · 同一句话，手头的证据变了</b>
+<div class="w-options" role="group" aria-label="选择已收到的材料">
+<button data-stage="0" aria-pressed="true">① 只有间接材料</button>
+<button data-stage="1">② 拿到实验原表</button>
+<button data-stage="2">③ 收到相反记录</button>
+</div>
+<p id="w-inbox"></p>
+<div id="w-totals"></div>
+<div class="w-r" aria-live="polite"><div><small>模拟可靠性 R</small><strong id="w-score"></strong></div><span id="w-action"></span></div>
+<p class="note">这三个情景独立演示。第三种用的是同一次 W1 的复核单。分数只用来理解证据的影响，不能当成事实为真的概率。</p>
+<details><summary>想看计算？展开看每份证据占多少</summary>
+<p>先看材料出自哪里、时间是否合适、跟这句话有多相关。演示直接给每份材料设一个分量。把它除以总分量，就知道它在这次计算中占多少。</p>
+<table><thead><tr><th>材料</th><th>权重</th><th>支持概率</th><th>冲突概率</th></tr></thead><tbody id="w-table"></tbody></table>
+<p id="w-example"></p>
+<p>每条的权重分别乘以支持概率、冲突概率，再按列相加。这样就得到两条蓝线。中立的部分留在原记录里，不算反对票。</p>
+<p class="note">为了让你看清变化，这里固定证据覆盖情况和生成稳定性的影响，只让支持度和冲突度变化。用一组自选的教学参数，把结果压到 0 和 1 之间。专利没有指定本例的权重和系数。</p>
+<p id="w-formula"></p>
+</details>
+</div>
+</section>
+
+<h2>三个数字别混在一起</h2>
+<p>回到「品牌实验库」，再选「② 拿到实验原表」。这时你会看到三个用途不同的数字。</p>
+<table><thead><tr><th>数字</th><th>它回答了什么？</th></tr></thead><tbody>
+<tr><td>40%</td><td>距离短了多少？从 20 米到 12 米，少了四成。</td></tr>
+<tr><td>97%</td><td>只读实验原表，它支持新稿吗？这是模型给这一对英文句子的模拟支持概率。</td></tr>
+<tr><td>约 0.90</td><td>把手头几份材料放在一起，这条观点有多可靠？这是后续步骤的教学算例。</td></tr>
+</tbody></table>
+<p>原表在第二种情景里占六成。它对总支持度贡献了 60% × 97% = 58.2 个百分点。再加上另外三份材料，总支持度是 59.1%。冲突度也单独算。可靠性还会受其他因素影响，所以你看到的三个数各有用处。</p>
+<details class="extra"><summary>对照权利要求 4 和实施例 1 的 S2</summary><p>程序保留每段证据、出处、时间、相关性和三项 NLI 概率。根据来源权威性、时效性和相关性计算权重，分别汇总支持度和冲突度。后续通过可调的 Sigmoid 函数计算可靠性，还可以考虑高置信证据覆盖率，以及不同版本的稿子说法是否稳定。专利用语义熵来衡量这种不确定性。</p><p>“第十二步”是本站的教学分节。这里演示的五个来源、权重和分数是为了帮助理解，专利没有要求把某个品牌的材料固定算六成。</p></details>
+<h2>最后，可靠性怎么影响有效信息增益？</h2>
+<p><b>第十二节找证据，逐段看它支持、中立还是冲突。后面再把证据放在一起算可靠性。</b></p>
+<p>拿上面前两种情景算出的可靠性，单独举个乘法例子。假设有一条观点切题、不重复、没有触发硬冲突，已经可以计分。给它的残差新颖性设为 0.80。</p>
+<div class="call"><b>新颖性 × 可靠性 ≈ 这条观点的有效增益</b><br>只有间接材料时，可靠性约为 0.20，得到 0.80 × 0.20 = <b>0.16</b>。<br>拿到实验原表后，可靠性约为 0.90，得到 0.80 × 0.90 = <b>0.72</b>。</div>
+<p>新稿一个字没改。变的是我们手里多了能核对的记录，编辑更有把握把这句话留下来。至于第三种情景，先把两份记录的分歧查清楚，再决定能不能计分。</p>
+<p class="note">0.80 只用于上面的独立算例。第十一节两堵墙的例子里，0.83 是和旧句的相似度，按当时的示例门槛要先查冲突。这里演示如何查证，并未直接给那句话记增益。</p>
+<details class="extra" id="wall-extra"><summary>再练一次 · 保留原来的「每个房间测 10 分钟」实验</summary>
+<p>切回第十一节的另一条新增候选。A17 测试表每个房间记录 10 分钟的断连次数。它跟旧句的最高相似度是 0.64，教学差异分是 0.36。接下来看看资料里到底写了几分钟。</p><section id="evidence" aria-label="Momcozy 模拟检索和英文 NLI 实验">
 <div class="lab">
 <b>01　从原句里拿出检索线索</b>
 <div class="querybox">
@@ -73,21 +133,7 @@ layout: none
 <div id="action" aria-live="polite"></div>
 <small>这是编辑处理建议。每个编号代表一段材料，程序会保留它的三项概率，下一步再考虑来源、时间和相关性。</small>
 </div></div>
-</section>
-
-<h2>0.36、0.95 和 93.6% 各管什么？</h2>
-<p>恢复默认，点 Q1。跟着同一句稿子看这三组数。</p>
-<table><thead><tr><th>数字</th><th>拿什么和什么比</th><th>回答的问题</th></tr></thead><tbody>
-<tr><td>0.36</td><td>原稿和 SERP 旧观点</td><td>上节用 1 − 0.64 算出的教学差异分。随原稿保存。</td></tr>
-<tr><td>0.95</td><td>检索问题和复核单 Q1</td><td>复核单很相关，值得拿来读。它可以恰好是反证。</td></tr>
-<tr><td>约 93.6%</td><td>复核单 Q1 和“恰好 10 分钟”</td><td>这对英文句子里，模拟模型把最大概率给了冲突。</td></tr></tbody></table>
-<p>Q1 是怎么得出第三个数字的？假设三个原始分是 0、1、4。做 Softmax，三项分别变成约 1、2.72、54.60。冲突这一项就是 54.60 ÷ 58.32，约为 93.6%。原始分是演示设定，另两项加起来约占 6.4%。</p>
-<p>专利举了经过自然语言推理训练的 RoBERTa-large 和 DeBERTa-v3-large。这个演示用预设分数代替模型输出，方便反复比较同一组英文句子。</p>
-<h2>程序要把什么交给下一步？</h2>
-<div class="call"><b>原句记录</b>　A17、每间 10 分钟、统计断连次数。保留上一步的 Δ = 0.36。<br><b>证据记录 Q1</b>　保留出处、原文、时间、相关性，以及支持约 1.7%、中立约 4.7%、冲突约 93.6%。其余材料也各存一条。</div>
-<p>权利要求 4 还要求综合来源权威性、时效性和相关性给证据分配权重。后面会分别汇总支持和冲突。这里按最大概率给每段加标签，方便人读，计算时仍保留三项。单条高冲突概率不能直接替代整篇文章的发布判定。</p>
-<p>第十二步是本站为了方便学习拆出的章节。专利中这里仍在 S2。来源权重、整体支持度、冲突度与可靠性可以在后面逐项展开。</p>
-<p><a target="_top" href="../#evidence-check">回到第十二节 · 这句话该怎么改？</a></p>
-<p><a target="_top" href="../#yg-residual-novelty">← 第十一步 · 残差新颖性</a></p>
+</section></details>
+<p><a target="_top" href="../#evidence-check">回到第十二节 · 核对 40% 的出处</a></p><p><a target="_top" href="../#yg-residual-novelty">← 第十一步 · 残差新颖性</a></p>
 </main><footer><a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener noreferrer">专利 CN121764975B · 实施例 1，步骤 S2</a><a href="https://patents.google.com/patent/CN121764975B/zh#claims" target="_blank" rel="noopener noreferrer">授权权利要求 4</a><a target="_top" href="../#process/12">GEO 内容生产过程 · 12</a></footer></body></html>
 {% endraw %}

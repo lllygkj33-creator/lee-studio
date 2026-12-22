@@ -105,3 +105,73 @@
   });
   paint();
 })();
+
+(() => {
+  'use strict';
+  const root=document.querySelector('#walls');
+  if(!root)return;
+  const find=s=>root.querySelector(s);
+  const put=(id,value)=>{find('#w-'+id).textContent=value};
+  const setButtons=(key,index)=>root.querySelectorAll('[data-'+key+']').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset[key]===index)));
+  const records=[
+    {name:'用户评论',mass:1,p:[2,97,1],zh:'“我从客厅走到卧室，隔了两堵墙，画面就开始卡。”',
+      en:'The picture started freezing when I walked into the bedroom behind two walls.',
+      why:'她遇到了问题，值得我们去测。可她没量过距离，也没参加 W1。靠这条评论，算不出 40%。'},
+    {name:'技术资料',mass:2,p:[3,96,1],zh:'“混凝土墙可能缩短无线设备的有效连接距离。”',
+      en:'Concrete walls can reduce the usable range of wireless devices.',
+      why:'这份资料能解释为什么距离可能变短。至于这台设备究竟少了几米，资料里没写。来源再权威，也只能证明它说过的那部分。'},
+    {name:'售后工单',mass:1,p:[1,98,1],zh:'“一位 X 型号用户反馈，隔墙使用时偶尔断连。”',
+      en:'One model X owner reported intermittent disconnections through walls.',
+      why:'型号对上了。可断了几次和最远能连多少米，是两个问题。工单里没有前后两次距离。'},
+    {name:'实验原表',mass:6,p:[97,2,1],zh:'“W1，X 型号。加入两堵混凝土墙后，最远连接距离从 20 米降至 12 米，缩短 40%。”',
+      en:'In W1, adding two concrete walls reduced the maximum range of model X from 20 m to 12 m, a 40% drop.',
+      why:'同一台、同一次、同样的两堵墙。少了 8 米，8 ÷ 20 = 40%。可以写这一次的结果，不能承诺每个家庭都一样。'},
+    {name:'复核单',mass:6,p:[1,2,97],zh:'“W1，X 型号。加入两堵混凝土墙后，最远连接距离从 20 米降至 16 米，缩短 20%。”',
+      en:'In W1, adding two concrete walls reduced the maximum range of model X from 20 m to 16 m, a 20% drop.',
+      why:'说的是 W1 同一项测量。结束距离一个写 12 米，一个写 16 米。两份结果对不上，先查原始记录。'},
+    {name:'复核单',p:[1,97,2],zh:'“W2，X 型号。加入两堵混凝土墙后，最远连接距离从 20 米降至 16 米，缩短 20%。”',
+      en:'In W2, adding two concrete walls reduced the maximum range of model X from 20 m to 16 m, a 20% drop.',
+      why:'这是另一次测试。W2 缩短 20%，W1 仍可能缩短 40%。没有直接证据说 W1 写错了。'}
+  ];
+  const pct=n=>Number((n*100).toFixed(1))+'%';
+  function bar(label,value,bold=false){
+    return '<div class="w-bar'+(bold?' w-max':'')+'"><span>'+label+'</span><i><em style="width:'+pct(value)+'"></em></i><b>'+pct(value)+'</b></div>';
+  }
+  function choose(i,other=0){
+    const row=records[i+other], winner=row.p.indexOf(Math.max(...row.p));
+    const names=['支持','中立','冲突'];
+    setButtons('library',i);setButtons('test',other);
+    find('#w-options').hidden=i!==4;
+    put('source','证据 · '+row.name);put('quote',row.zh);put('en',row.en);
+    put('label',names[winner]);put('why',row.why);
+    find('#w-probs').innerHTML=names.map((name,j)=>bar(name,row.p[j]/100,j===winner)).join('');
+  }
+  function collect(step){
+    setButtons('stage',step);
+    const items=records.slice(0,3+step),sum=items.reduce((s,r)=>s+r.mass,0);
+    const aggregate=i=>items.reduce((s,r)=>s+r.mass*r.p[i],0)/(100*sum);
+    const support=aggregate(0),conflict=aggregate(2);
+    // Illustrative coefficients only. Other factors are held fixed for this comparison.
+    const z=6.25*support-9*conflict-1.43, score=1/(1+Math.exp(-z));
+    put('inbox',[
+      '评论、技术资料和售后工单都提到了隔墙问题。还没有人量出少了几米。',
+      '多了一张 W1 实验原表。20 米变成 12 米，这回可以拿计算器核对了。',
+      '复核人员也发来了 W1 记录。同一次测量，他们写的是 16 米。先别选对自己有利的那份。'
+    ][step]);
+    find('#w-totals').innerHTML=bar('支持度',support)+bar('冲突度',conflict);
+    put('score',score.toFixed(2));
+    put('action',['先不写 40%。可以写“混凝土墙可能缩短连接距离”。','核实原表后，可以写“本次 W1 测试中，最远连接距离缩短了 40%”。','暂停使用这个数字，查清原始读数和版本。哪怕再有十条用户评论，也解决不了 12 米与 16 米的分歧。'][step]);
+    find('#w-table').innerHTML=items.map(r=>'<tr><td>'+r.name+'</td><td>'+r.mass+' / '+sum+' = '+pct(r.mass/sum)+'</td><td>'+r.p[0]+'%</td><td>'+r.p[2]+'%</td></tr>').join('');
+    const r=items[items.length-1], axis=step===2?2:0;
+    put('example','比如，'+r.name+'占 '+pct(r.mass/sum)+'，它的'+(axis?'冲突':'支持')+'概率是 '+r.p[axis]+'%。乘起来给'+(axis?'冲突度':'支持度')+'贡献了 '+Number((r.mass*r.p[axis]/sum).toFixed(2))+' 个百分点。');
+    put('formula','演示计算　z = 6.25 × '+support.toFixed(4)+' − 9 × '+conflict.toFixed(4)+' − 1.43 ≈ '+z.toFixed(3)+'。用 Sigmoid 换算，R = 1 ÷ (1 + exp(−z)) ≈ '+score.toFixed(2)+'。');
+  }
+  root.addEventListener('click',e=>{
+    const b=e.target.closest('button');
+    if(!b)return;
+    if('library' in b.dataset)choose(+b.dataset.library);
+    if('test' in b.dataset)choose(4,+b.dataset.test);
+    if('stage' in b.dataset)collect(+b.dataset.stage);
+  });
+  choose(0);collect(0);
+})();
