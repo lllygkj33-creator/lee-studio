@@ -390,16 +390,65 @@
   }
   const titles=clips.map(z=>z[0].replace('|',''));
   const ms=4800;
-  const tabs=clips.map((clip,i)=>{
+  // One outline for both modes. Only the execution notes for chapter 01 have subsections.
+  const panels=Array.from($('plan').children);
+  const parts=document.createElement('div');
+  parts.className='substeps';
+  parts.setAttribute('role','group');
+  parts.setAttribute('aria-label','01 提取观点的执行步骤');
+  let part=0;
+  const partLinks=panels.map((panel,i)=>{
+    const link=document.createElement('a');
+    link.href=address(0,true,i);
+    link.innerHTML='<i>01.'+(i+1)+'</i><span>'+panel.dataset.name+'</span>';
+    link.onclick=event=>{
+      if(event.metaKey||event.ctrlKey||event.altKey||event.shiftKey)return;
+      event.preventDefault();
+      go(0,true,i);
+    };
+    parts.append(link);
+    return link;
+  });
+  const tabs=titles.map((title,i)=>{
     const btn=document.createElement('button');
     btn.type='button';
-    btn.innerHTML='<i>'+two(i+1)+'</i><span>'+clip[0].replace('|','<br>')+'</span>';
-    btn.setAttribute('aria-label','第'+(i+1)+'段，'+titles[i]);
-    btn.onclick=()=>go(i,how);
+    btn.innerHTML='<i>'+two(i+1)+'</i><span>'+title+'</span>';
+    btn.setAttribute('aria-label','第'+(i+1)+'段，'+title);
+    btn.onclick=()=>go(i,how,0);
     $('chapters').append(btn);
-    const opt=document.createElement('option');opt.value=i;opt.textContent=two(i+1)+' / 07　'+titles[i];$('choose').append(opt);
+    if(i===0)$('chapters').append(parts);
     return btn;
   });
+  function menu(open){
+    $('toggle').setAttribute('aria-expanded',String(open));
+  }
+  $('toggle').onclick=()=>menu($('toggle').getAttribute('aria-expanded')!=='true');
+  $('sidebar').addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&$('toggle').getAttribute('aria-expanded')==='true'){
+      menu(false);$('toggle').focus();
+    }
+  });
+  function syncOutline(){
+    const plan=how&&chapter===0;
+    parts.hidden=!plan;
+    panels.forEach((panel,i)=>{
+      panel.hidden=!plan||part!==i;
+      if(plan&&part===i)partLinks[i].setAttribute('aria-current','page');
+      else partLinks[i].removeAttribute('aria-current');
+    });
+    const label=plan?'01.'+(part+1)+'　'+panels[part].dataset.name:two(chapter+1)+'　'+titles[chapter];
+    put('trail',label);
+    put('current',label);
+    menu(false);
+    // A short viewport can scroll the sidebar independently of the lesson.
+    const target=plan?partLinks[part]:tabs[chapter];
+    const sidebar=$('sidebar');
+    const bounds=sidebar.getBoundingClientRect(), active=target.getBoundingClientRect();
+    if(sidebar.scrollHeight>sidebar.clientHeight){
+      if(active.bottom>bounds.bottom)sidebar.scrollTop+=active.bottom-bounds.bottom+10;
+      if(active.top<bounds.top)sidebar.scrollTop-=bounds.top-active.top+10;
+    }
+  }
   // Only the execution view reads the small, public example file. No inference or uploads.
   let examples;
   const modelButtons=Array.from($('models').children);
@@ -432,7 +481,7 @@
   function configure(){
     const z=clips[chapter];
     tabs.forEach((b,i)=>i===chapter?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
-    $('choose').value=String(chapter);
+    syncOutline();
     $('player').hidden=how;$('brief').hidden=!how;
     $('video').setAttribute('aria-pressed',String(!how));$('how').setAttribute('aria-pressed',String(how));
     for (const article of $('lessons').children) article.hidden=+article.dataset.unit!==chapter+1;
@@ -442,14 +491,18 @@
     $('plan').hidden=!plan;
     $('standard').hidden=$('disclaimer').hidden=plan;
     put('datum',plan?'Momcozy　/　网页快照与人工样例':'Momcozy 选购指南　/　模拟数据');
-    put('title',plan?'一篇英文文章，怎么拆成能查回原文的观点？':how?z[4]:z[2]);
+    put('title',plan?panels[part].dataset.heading:how?z[4]:z[2]);
+    if(plan)document.title='01.'+(part+1)+' '+panels[part].dataset.name+' · 执行过程 · Lee Studio';
     if(plan)loadExample();
     put('input',z[5]);put('method',z[6]);put('operation',z[7]);put('check',z[9]);
     const out=$('output');out.replaceChildren();
     for(const r of z[8]){
       const div=document.createElement('div');div.textContent=r;out.append(div);
     }
-    put('continue',$('next').textContent);
+    $('back').hidden=plan&&part>0;
+    $('earlier').hidden=!plan||part===0;
+    if(plan&&part>0)put('earlier','← '+panels[part-1].dataset.name);
+    put('continue',plan&&part+1<panels.length?'下一步　'+panels[part+1].dataset.name+' →':chapter===6?'回到 01 ↺':'下一步　'+two(chapter+2)+'　'+titles[chapter+1]+' →');
     beat=-1;
   }
   function refresh(){
@@ -502,19 +555,24 @@
     refresh();updateControls();
   }
   // Share lesson URLs, keep previous article URLs working, and never auto-advance.
+  function address(i,practice,p=0){
+    return '#'+(practice?'practice':'lesson')+'/'+two(i+1)+(practice&&i===0&&p?'/'+two(p+1):'');
+  }
   function route(){
-    if(!location.hash || location.hash==='#home')return [0,false];
+    if(!location.hash||location.hash==='#home')return [0,false,0];
     const m=location.hash.match(/^#(lesson|practice)\/0([1-7])$/);
-    if(m)return [Number(m[2])-1,m[1]==='practice'];
+    if(m)return [Number(m[2])-1,m[1]==='practice',0];
+    const sub=location.hash.match(/^#practice\/01\/(\d{1,2})$/);
+    if(sub)return [0,true,panels[Number(sub[1])-1]?Number(sub[1])-1:0];
     location.replace('library.html'+location.search+location.hash);
     return null;
   }
   const initial=route();
   if(!initial)return;
   let auto=false;
-  function enter(i,practice,initialLoad=false){
+  function enter(i,practice,p,initialLoad=false){
     const reset=initialLoad||i!==chapter;
-    stop();chapter=i;how=practice;
+    stop();chapter=i;how=practice;part=p;
     if(reset)t=reduce ? .91 : 0;
     configure();refresh();updateControls();
     if(!initialLoad){
@@ -526,21 +584,30 @@
       auto=false;start();
     }
   }
-  function go(i,practice){
-    if(i===chapter&&practice===how)return;
-    history.pushState(null,'','#'+(practice?'practice':'lesson')+'/'+two(i+1));
-    enter(i,practice);
+  function go(i,practice,p=0){
+    if(i===chapter&&practice===how&&p===part){
+      if($('toggle').getAttribute('aria-expanded')==='true'){
+        menu(false);$('title').focus({preventScroll:true});
+      }
+      return;
+    }
+    history.pushState(null,'',address(i,practice,p));
+    enter(i,practice,p);
   }
   function followHistory(){
     const dest=route();
-    if(dest&&(dest[0]!==chapter||dest[1]!==how))enter(...dest);
+    if(dest&&(dest[0]!==chapter||dest[1]!==how||dest[2]!==part))enter(...dest);
   }
   window.addEventListener('popstate',followHistory);
   window.addEventListener('hashchange',followHistory);
-  $('choose').onchange=()=>go(+$('choose').value,how);
-  $('how').onclick=$('implement').onclick=$('apply').onclick=()=>go(chapter,true);
-  $('video').onclick=$('back').onclick=()=>go(chapter,false);
-  $('next').onclick=$('continue').onclick=()=>go((chapter+1)%7,false);
+  $('how').onclick=$('implement').onclick=$('apply').onclick=()=>go(chapter,true,part);
+  $('video').onclick=$('back').onclick=()=>go(chapter,false,part);
+  $('next').onclick=()=>go((chapter+1)%7,false);
+  $('earlier').onclick=()=>go(0,true,Math.max(0,part-1));
+  $('continue').onclick=()=>{
+    if(chapter===0&&part+1<panels.length)go(0,true,part+1);
+    else go((chapter+1)%7,true);
+  };
   $('play').onclick=()=>playing?stop():start();
   $('replay').onclick=()=>{t=0;start()};
   $('prev').onclick=()=>skip(beat<=0?0:beat-.09);

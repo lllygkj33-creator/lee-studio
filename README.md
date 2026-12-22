@@ -4,7 +4,7 @@
 
 ## 第一章　构建共识语义场
 
-[演示交互](https://lllygkj33-creator.github.io/lee-studio/#lesson/01) 和 [执行过程](https://lllygkj33-creator.github.io/lee-studio/#practice/01) 共用 01 至 07 的步骤编号。每段有四幕，播完自动停住。动画中的产品场景、测试记录、模型输出和搜索排名均为教学模拟。第 01 步的执行记录另外标注了真实快照与人工样例。
+[演示交互](https://lllygkj33-creator.github.io/lee-studio/#lesson/01) 和 [执行过程](https://lllygkj33-creator.github.io/lee-studio/#practice/01) 共用 01 至 07 的步骤编号。桌面左侧按 01 至 07 排列目录，手机点「目录」展开。第 01 步执行过程含六个小节，从[读取网页](https://lllygkj33-creator.github.io/lee-studio/#practice/01)到[导出与验收](https://lllygkj33-creator.github.io/lee-studio/#practice/01/06)。每段动画有四幕，播完自动停住。动画中的产品场景、测试记录、模型输出和搜索排名均为教学模拟。第 01 步的执行记录另外标注了真实快照与人工样例。
 
 - [index.html](index.html) 存放步骤下方的正文与图表结构。
 - [field-player.js](assets/field-player.js) 管理网址、动画、字幕和执行说明。[field-labs.js](assets/field-labs.js) 处理各段练习和图表计算。[field.css](assets/field.css) 管理样式。
