@@ -1,0 +1,235 @@
+---
+title: "第十一节：残差新颖性，0.83 为什么不等于新增了 17% 的知识？"
+section: alignment
+order: 11
+layout: none
+---
+{% raw %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第十一节：残差新颖性，0.83 为什么不等于新增了 17% 的知识？ · Lee Studio</title>
+<script>if(self!==top)document.documentElement.classList.add('embedded')</script>
+<link rel="stylesheet" href="../assets/reading.css">
+<style>*{font-variant-numeric:tabular-nums}
+button{font:inherit;font-size:14px;line-height:1.4;padding:8px 10px;color:#111;background:white;border:1px solid #1113;border-radius:0;cursor:pointer}
+button:hover{border-color:var(--blue)}
+button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:white}
+[lang=en]{font:16px/1.5 Arial,sans-serif}
+.lab{padding:clamp(11px,2.4vw,20px);font-size:15px;line-height:1.6}
+.lab small,.cap,.line span,.lab strong{display:block}
+.lab p{margin:7px 0 11px}
+.cap,summary{font-weight:650;color:var(--blue);font-size:14px}
+summary{cursor:pointer}
+details{margin-top:15px;border-top:1px solid var(--line);padding-top:11px}
+.head,.switches{display:flex;gap:6px;align-items:center;justify-content:space-between}
+.head{flex-wrap:wrap;margin-bottom:6px}
+.head button{padding:5px 10px;font-size:13px}
+.switches{align-items:stretch;margin:9px 0}
+.switches button{flex:1;min-width:0;padding:9px 3px}
+.lab select{background:white;font-size:15px;margin:0 0 10px}
+.lab label{padding:0}
+.lab output{white-space:normal;margin:0;border-left-color:#111}
+mark{color:var(--blue);background:#2455ff10;font-weight:650}
+.lab .line{background:white;padding:10px 13px;border-left:3px solid #111}
+.line small{margin-top:3px}
+.lab #nearest{border-color:var(--blue)}
+#oldCaption{margin-top:15px}
+#gap,.take{padding:10px 14px;border-left:3px solid var(--blue);background:#2455ff0a;margin:13px 0}
+#gap b{color:var(--blue)}
+.meterRow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 0}
+.meterRow>div{padding:10px 12px;background:#fff;border:1px solid #1112}
+.meterRow strong{font-size:22px;line-height:1.45}
+.meterRow>div+div{border-color:#2455ff50;color:var(--blue)}
+#gate{background:#111;color:white;padding:10px 14px}
+#gate small{color:white}
+#formula{font:15px/1.6 ui-monospace,monospace;padding:8px 0}
+#rank td,#rank th{font-size:14px;padding:8px 4px}
+#rank td:first-child{width:18%}
+#rank tr.hot td{font-weight:650;background:#2455ff0b;color:var(--blue)}
+#rank td:last-child,#rank th:last-child{width:23%;text-align:right}
+#rank i{display:block;width:100%;height:5px;margin-top:4px;background:#2455ff19}
+#rank em{display:block;height:100%;background:var(--blue)}
+.proof{background:white;border-left:3px solid #111;padding:12px}
+#proofText b{display:block;color:var(--blue)}
+.fixed{display:flex;gap:6px;justify-content:space-between;flex-wrap:wrap;background:#111;color:white;padding:10px 12px}
+.fixed strong{font-size:16px}
+#dial{appearance:none;width:100%;height:20px;background:transparent;margin:6px 0;cursor:pointer}
+#dial::-webkit-slider-runnable-track{background:#2455ff30;height:5px}
+#dial::-webkit-slider-thumb{appearance:none;border-radius:0;background:var(--blue);width:14px;height:20px;margin-top:-7px}
+#dial::-moz-range-track{background:#2455ff30;height:5px}
+#dial::-moz-range-thumb{border-radius:0;background:var(--blue);border:none;width:14px;height:20px}
+#dialResult{font-size:18px;color:var(--blue);background:white;padding:10px 12px}
+@media(max-width:510px){.lab{font-size:14px}.switches button,.lab .cap,#rank td,#rank th{font-size:13px}.meterRow strong{font-size:19px}.meterRow>div{padding:8px}.lab select{font-size:14px}.lab .line{padding:9px}.switches{gap:4px}}
+
+#compass{display:block;width:100%;max-width:390px;margin:8px auto}
+</style></head><body><header><a target="_top" href="../#alignment">← Lee Studio · 语义对齐与筛选</a><h1>第十一节：残差新颖性，0.83 为什么不等于新增了 17% 的知识？</h1></header>
+<main><span class="kicker">语义对齐与筛选　/　11　　S2 · 残差新颖性计算</span>
+<p class="lead">写手说，“上次那篇只写了小明买了红色汽车，这次我还写了他花了 20 万元。”你会怎么判断他到底多写了什么？</p>
+<p>很简单。把两句话放在一起，把“20 万元”圈出来。读者现在多知道了一个价格。接下来你大概会问，“以前真的没人写过这个价格？你有收据吗？”</p>
+<div class="take"><b>编辑想找的是这几个字。</b> 当新稿里有几十句时，程序可以先给每条新增候选算个差异分，提醒我们哪些地方值得细看。我们把这种相对旧库的初步差异叫作<b>残差新颖性</b>。</div>
+<p>“多写了一项价格”说得清楚。“整句话增加了多少百分比的知识”却没有统一的算法。你把“小明买车”和“车是红色的”算作一件事还是两件事，分母就已经变了。</p>
+<h2>不改新稿，只给旧库多加一句</h2>
+<p>先看小明的例子，点“补入同一细节”。再换成 Momcozy 的“两堵墙和距离”，点“少收一条”。看一看，新稿明明没动，程序为什么会改分？</p><p class="note">专利说明了根据相似度为新增候选计算残差新颖性。公开网页的公式未完整显示，本页用余弦距离（1 − 最高相似度）做教学演算。分数、证据与产品数据均为模拟，未运行模型。</p><div class="lab" id="lab">
+<div class="head"><label class="cap" for="case">01　选一句待审的新稿</label><button id="reset">恢复默认</button></div>
+<select id="case"><option>小明 · 红车的成交价</option><option>Momcozy · 两堵墙和距离</option><option>Momcozy · 十分钟记录表</option></select>
+<output id="claim" class="line" for="case"></output>
+<b id="oldCaption" class="cap">02　新稿不动，改变旧库里的资料</b>
+<div class="switches" role="group" aria-label="改变 SERP 参照范围" id="pool"><button>原来的旧库</button><button>少收一条</button><button>补入同一细节</button></div>
+<div id="nearest" class="line"></div>
+<div id="gap" aria-live="polite"></div>
+<b class="cap">03　拿最高相似度做一次减法</b>
+<div class="meterRow"><div><small>最高相似度 s</small><strong id="sim"></strong></div><div><small>演示差值 1 − s</small><strong id="delta"></strong></div></div>
+<div id="formula"></div>
+<div id="gate" aria-live="polite"></div>
+<p id="why"></p>
+<details id="ranking"><summary>展开旧句得分，为什么只取最高的那一条？</summary>
+<table id="rank"><thead><tr><th>编号</th><th>旧库内容 · 简述</th><th>相似度</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="max"></p>
+<small>展示本轮得分最高的几条模拟记录。旧库若完全为空，就没有最高分，需要先补资料，不能把没采到内容算成满分。</small></details>
+<small>沿用第十节的演示门槛。低于 0.70 算新增候选，0.70 至低于 0.90 先查冲突，达到 0.90 按冗余初筛。每组都显示减法，方便对照。只有新增候选才把差值带到下一步。</small>
+</div>
+<h2>1 减去 0.83，得到的 0.17 量的是什么？</h2>
+<p>回到两堵墙的例子。新稿里多了型号、墙体条件、起始距离和结束距离。程序先拿新句去查旧库，发现最像的是 C1，“墙体可能缩短传输距离”。</p>
+<ol><li><b>找第一名。</b> C1 得分 0.830，C2 得分 0.695，C3 得分 0.657。最高是 0.830。</li>
+<li><b>算一下离完全同方向有多远。</b> 余弦相似度最高可以到 1。用 1 − 0.830，得到 <b>0.170</b>。这一步只用了一个分数。</li>
+<li><b>回头读句子。</b> 刚才的减法没有读懂“型号 X”，也没数过这段里有几条新事实。具体新增了什么，要把新旧两句对照起来看。</li></ol>
+<table><thead><tr><th>想知道什么</th><th>怎么算</th><th>怎么看</th></tr></thead><tbody>
+<tr><td>模拟距离缩短多少？</td><td>（20 − 12）÷ 20 = 40%</td><td>有明确分母，原来的 20 米。</td></tr>
+<tr><td>向量差异多大？</td><td>1 − 0.83 = 0.17</td><td>这是余弦距离。1 是同方向时的分数。</td></tr>
+<tr><td>到底补了什么？</td><td>圈出旧句没有的条件和数字</td><td>两堵墙、同一型号、20 米到 12 米，逐项核对。</td></tr>
+</tbody></table>
+<p>把 0.17 写成 17% 在算术上没错。问题出在后面加的“新知识”三个字。前面整个运算里，压根没有测量过知识总量。</p>
+<h2>第十节的筛选还算数吗？</h2>
+<p>算。0.83 和小明价格的 0.82 都落在第十节的中间区间。先核对，确认是补充了细节，还是两句话真有冲突。上面把每一组减法都展示出来，是为了方便你比较。</p>
+<p>选“十分钟记录表”，旧句 C3 只说逐个房间试。新句多了观察十分钟和统计断连次数。最高分 0.64 低于示例门槛 0.70，进入新增候选。<b>1 − 0.64 = 0.36</b>，这才是我们带到下一步的演示差异分。至于十分钟是否合理，还得另找依据。</p><h2>同一个 0.83，编辑为什么会给出三种处理意见？</h2>
+<p>先把新稿和旧库锁住。新稿还是那句“20 米降到 12 米”，旧句还是“隔墙可能缩短距离”。这次只换写手交来的材料，不往 SERP 库里添句子。</p>
+<div class="lab">
+<div class="fixed"><b>最高相似度 0.83</b><b>演示差值 0.17</b></div>
+<div id="proofChoices" class="switches" role="group" aria-label="切换独立证据"><button>只有口述</button><button>记录一致</button><button>记录相反</button></div>
+<div id="proofText" class="proof" aria-live="polite"></div>
+<small>三种材料均为虚构，假设型号、户型、时间和测量条件相同。这里只演示查证时怎么处理，不能作为产品数据。</small>
+</div>
+<p>旧句与新句之间的距离没有动。变的是编辑手里有没有依据。你现在可以分别回答两个问题了，<b>别人写过吗？我们能证明吗？</b></p>
+<h2>再试一次，差值会超过 1 吗？</h2>
+<p>先看 0.83 对应的夹角，再把最高相似度拖到 −0.20。这个极端例子只用来理解量尺，遇到它还要回查是否跑题、旧库是否缺资料。</p>
+<div class="lab">
+<div class="head"><label for="dial">模拟最高余弦相似度</label><button id="dialReset">回到 0.83</button></div>
+<svg id="compass" viewBox="0 0 320 151" role="img" aria-label="两条向量之间的夹角，黑色为旧句，蓝色为新句">
+<path d="M48 126 A112 112 0 0 1 272 126" stroke="#2455ff45" stroke-width="1.5" fill="none" stroke-dasharray="3 3"/>
+<path d="M36 126H284 M160 126V10" stroke="#1112" stroke-width="1"/>
+<path id="wedge" fill="#2455ff17" stroke="#2455ff33"/>
+<path d="M160 126H264" stroke="#111" stroke-width="2.8"/><path d="M272 126 261 121 261 131Z" fill="#111"/>
+<g id="arrow"><path d="M160 126H264" stroke="#2455ff" stroke-width="2.8"/><path d="M272 126 261 121 261 131Z" fill="#2455ff"/></g>
+<circle cx="160" cy="126" r="3" fill="#111"/>
+<g font-size="12" fill="#111"><text x="48" y="144" text-anchor="middle">−1</text><text x="160" y="144" text-anchor="middle">0</text><text x="272" y="144" text-anchor="middle">1</text><text x="8" y="17" fill="#2455ff" id="angle"></text></g>
+</svg>
+<small>黑箭头固定，代表旧句。蓝箭头代表新句。拖动滑块，看看夹角和余弦分数怎么一起变。方向相同时两根箭头重合。</small>
+<input id="dial" type="range" min="-100" max="100" step="1" value="83">
+<div class="switches" role="group" id="points" aria-label="选择相似度"><button>−0.20</button><button>0.64</button><button>0.83</button><button>1.00</button></div>
+<div id="dialResult" aria-live="polite"></div><p id="dialExplain"></p>
+<small>余弦相似度的理论范围为 −1 到 1。这条演示量尺的范围是 0 到 2。滑块用来试算，不会改动上方例句。</small>
+</div>
+<h2>拿到这个分数，给写手什么反馈？</h2>
+<p>不要给他一句“再多写 17%”。可以把反馈写得具体一点。</p>
+<div class="call"><b>写给这篇监视器指南的编辑意见</b><p>关于隔墙，保留一句背景就够了。20 米和 12 米请附上对应型号的原始测试记录。找不到记录就删掉数字，改成可填写的房间测试表，说明记录哪些条件和现象。</p></div>
+<p>这就是差异分在内容生产中的用途。拿它找到值得追查的地方，再说清楚多了哪条信息、是否对读者有帮助，以及能不能拿出证据。</p><p><a target="_top" href="../#yg-residual-novelty">同步阅读 YG 第十一步 · 哪条观点进入计算？</a></p><p><a target="_top" href="../#claim-screening">← 第十节 · 冗余、冲突与新增观点识别</a></p></main><footer><a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener noreferrer">YG 专利 CN121764975B · 实施例 1，S2</a><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.distance.cosine.html" target="_blank" rel="noopener noreferrer">SciPy · 余弦距离的定义</a><a target="_top" href="../#process/11">GEO 内容生产过程 · 第 11 步</a></footer>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const examples=[
+ {
+ newText:'Xiaoming paid <mark>200,000 yuan</mark> for the red car.',zh:'小明买这辆红色汽车花了 20 万元。',
+ refs:[
+ ['A1','买了红车','Xiaoming bought a red car.','小明买了红色汽车。',820],
+ ['A2','去了车行','Xiaoming visited a car dealership.','小明去过一家车行。',550],
+ ['A3','车行营业时间','The dealership opens at nine.','车行九点开始营业。',180]],
+ more:['A4','同一笔交易的价格','Xiaoming paid 200,000 yuan for that red car.','同一辆红车，小明付了 20 万元。',990],
+ gap:['圈出“20 万元”。旧句告诉你买了什么，没说花多少钱。','连买车这件事都没有收进来，当然显得差得远。先找回漏掉的 A1。','新收录的 A4 已写过同一笔交易的价格。原来那条“新细节”也被覆盖了。'],
+ task:'先核对这笔购车的合同或收据。旧句没说价格，不等于 20 万元是真的。'
+ },
+ {
+ newText:'In a simulated test of model X, the usable range fell <mark>from 20 m to 12 m</mark> across two concrete walls.',zh:'虚构测试中，X 型号隔两堵混凝土墙后，有效距离从 20 米降到 12 米。',
+ refs:[
+ ['C1','隔墙距离可能缩短','Walls can reduce the range of a baby monitor.','墙体可能缩短监视器的传输距离。',830],
+ ['C2','室内外可能不同','An open-field range figure may not reflect performance indoors.','空旷场地的距离未必适用于室内。',695],
+ ['C3','分房间测试','Testing the signal in different rooms helps identify weak spots.','逐个房间测试，有助于发现信号弱的位置。',657]],
+ more:['C4','同一项模拟测试','In the same model X test, two concrete walls reduced the usable range from 20 m to 12 m.','同一次 X 型号模拟测试已经给出了两堵墙和两个距离。',990],
+ gap:['圈出“X 型号、两堵混凝土墙、20 米到 12 米”。C1 只讲了变化方向，没有这些条件和测量结果。','C1 被漏采了，C2 成了第一名。你没有做新实验，只是让程序少看了一条旧资料。','假设原来的搜索结果里还有 C4。补采后，旧库也能找到同样的条件和距离了。'],
+ task:'先查测试记录。这里的数值是虚构的，不得用作产品结论。'
+ },
+ {
+ newText:'The test log records <mark>the number of disconnections per room over ten minutes</mark>.',zh:'这份测试表记录每个房间十分钟内的断连次数。',
+ refs:[
+ ['C3','逐个房间测试','Testing the signal in different rooms helps identify weak spots.','逐个房间测试，有助于发现信号弱的位置。',640],
+ ['C2','室内外可能不同','An open-field range figure may not reflect performance indoors.','空旷场地的距离未必适用于室内。',410],
+ ['C1','墙体影响信号','Walls can reduce the range of a baby monitor.','墙体可能缩短传输距离。',360]],
+ more:['C5','相同的记录方案','For each room, the log counts disconnections during a ten-minute check.','每个房间测十分钟，记录断连次数。',970],
+ gap:['圈出“十分钟”和“断连次数”。C3 只建议分房间试，新稿进一步写出了观察时长和记录指标。','少了 C3，旧库连分房间测试都没提。表格没变，差值却变大了。','假设补采到 C5，别人已经给出了同样的时长和记录方法。'],
+ task:'把它作为建议方案核查，别把十分钟写成行业标准。还要看是否已有相同方法、它能否解决实际需求。'
+ }
+];
+const buttons=$('pool').querySelectorAll('button');
+const fmt=x=>Number((x/1000).toFixed(3)).toFixed(x%10?3:2);
+const initial=0;
+let i=initial,mode=0;
+function paint(){
+ const a=examples[i],list=(mode===1?a.refs.slice(1):mode===2?[...a.refs,a.more]:a.refs.slice()).sort((a,b)=>b[4]-a[4]);
+ const [code,label,en,zh,s]=list[0],delta=1000-s;
+ $('case').selectedIndex=i;
+ buttons.forEach((b,k)=>b.setAttribute('aria-pressed',k===mode));
+ $('claim').innerHTML='<span lang="en">'+a.newText+'</span><small>'+a.zh+'</small>';
+ $('nearest').innerHTML='<b class="cap">当前最像的旧句 · '+code+'</b><span lang="en">'+en+'</span><small>'+zh+'</small>';
+ $('gap').innerHTML='<b>编辑看到了什么？</b><br>'+a.gap[mode];
+ $('sim').textContent=fmt(s);$('delta').textContent=fmt(delta);
+ $('formula').textContent='1 − '+fmt(s)+' = '+fmt(delta);
+ const status=s>=900?'冗余':s>=700?'冲突候选':'新增候选';
+ const flow=s>=900?'按第十节规则，增益记零。上面的差值不计入增益。':s>=700?'先查两句能否同时成立。上面的差值只作演示，暂不计作新增。':'把 '+fmt(delta)+' 作为初步差异分，交给证据验证。';
+ $('gate').innerHTML='<b>初筛 · '+status+'</b><small>'+flow+'</small>';
+ const before=fmt(1000-a.refs[0][4]);
+ $('why').textContent=mode===1?'差值从 '+before+' 升到 '+fmt(delta)+'，但稿子一个字也没改。先补资料，别给漏采奖励。':mode===2?'差值从 '+before+' 降到 '+fmt(delta)+'。如果读者需要，仍然可以保留这句作背景。':a.task;
+ $('rows').innerHTML=list.map((r,j)=>'<tr class="'+(j?'':'hot')+'"><td>'+r[0]+'</td><td>'+r[1]+'<i><em style="width:'+r[4]/10+'%"></em></i></td><td>'+fmt(r[4])+'</td></tr>').join('');
+ $('max').textContent='这里要问的是“有没有哪一条已经说过”，所以找最像的 '+code+'。若把一堆无关句子也算进平均值，就可能掩盖已经存在的说法。';
+}
+$('case').oninput=()=>{i=$('case').selectedIndex;mode=0;paint()};
+buttons.forEach((b,k)=>b.onclick=()=>{mode=k;paint()});
+$('reset').onclick=()=>{i=initial;mode=0;$('ranking').open=false;paint()};
+paint();
+})();
+
+(()=>{
+ const $=id=>document.getElementById(id);
+ const bind=(id,fn)=>$(id).querySelectorAll('button').forEach((b,i)=>b.onclick=()=>fn(i));
+ const mark=(id,k)=>$(id).querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
+ const evidence=[
+ ['The writer supplied no test log.','写手说测过，但拿不出原始记录。','先撤下数字','可以保留一般性背景，或者交给读者一张空白测试表。'],
+ ['The test log shows 20 m without walls and 12 m behind two concrete walls.','假设同次实验的记录确实写着无遮挡 20 米，隔两堵墙 12 米。','限定条件，再复核','这份记录支持数字。接着查记录来源、重复测试和其他资料，不能把单次、单一户型的结果推到所有住宅。'],
+ ['The test log shows 20 m without walls and 18 m behind two concrete walls.','同一次实验的记录写的是 18 米，稿子却写成 12 米。','退回核实','两个数字冲突，不能因为和旧句有差异就直接发布。']
+ ];
+ function proof(i){
+  mark('proofChoices',i);
+  const [en,zh,action,why]=evidence[i];
+  $('proofText').innerHTML='<div lang="en">'+en+'</div><p>'+zh+'</p><b>'+action+'</b>'+why;
+ }
+ const levels=[-20,64,83,100];
+ function update(){
+  const v=+$('dial').value;
+  mark('points',levels.indexOf(v));
+  const theta=Math.acos(v/100),degrees=theta*180/Math.PI;
+  $('arrow').setAttribute('transform','rotate('+(-degrees)+' 160 126)');
+  $('wedge').setAttribute('d','M160 126 L200 126 A40 40 0 0 0 '+(160+40*Math.cos(theta))+' '+(126-40*Math.sin(theta))+' Z');
+  $('angle').textContent='夹角 '+degrees.toFixed(1)+'°';
+  $('dial').setAttribute('aria-valuetext',(v/100).toFixed(2));
+  $('dialResult').textContent='1 − '+(v<0?'('+(v/100).toFixed(2)+')':(v/100).toFixed(2))+' = '+((100-v)/100).toFixed(2);
+  $('dialExplain').textContent=v<0?'差值已经超过 1。要是把它当作新知识占比，就会出现超过 100% 的说法。这把尺只表示向量的差异。':v===100?'两个向量方向完全一致，演示差值为零。仍需检查否定词与具体数字。':v===83?'0.17 来自两个向量的方向。计算时没有数过这句话包含几条事实，当然也没有数出几条是新的。':'分数越低，演示差值越大。只凭这个数还不知道具体多了什么、内容是否可信。';
+ }
+ function set(v){$('dial').value=v;update()}
+ bind('proofChoices',proof);bind('points',i=>set(levels[i]));
+ $('dialReset').onclick=()=>set(83);$('dial').oninput=update;proof(0);update();
+})();
+</script>
+</body></html>
+{% endraw %}

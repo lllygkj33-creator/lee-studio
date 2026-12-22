@@ -26,8 +26,8 @@ const showProduction=(()=>{
     ['在 Excel 选中 C 列再冻结窗格，就能保留前两列。',[0,0,10]]
   ];
   const axes=['横向空间','观看角度','表格操作'];
-  const stages=[1,2,3,4,5,6,7,'draft',8,9,10,'review'];
-  const titles=['目标查询 Query','SERP Top N 文档采集','正文清洗与段落提取','原子化观点句分解','语义向量化','排名衰减权重','共识语义场','找缺口、写初稿、拆新句','意图一致性过滤','候选文章语义对齐','识别冗余、冲突与新增观点','查证、改稿与发布判断'];
+  const stages=[1,2,3,4,5,6,7,'draft',8,9,10,11,'review'];
+  const titles=['目标查询 Query','SERP Top N 文档采集','正文清洗与段落提取','原子化观点句分解','语义向量化','排名衰减权重','共识语义场','找缺口、写初稿、拆新句','意图一致性过滤','候选文章语义对齐','识别冗余、冲突与新增观点','残差新颖性计算','查证、改稿与发布判断'];
   const defaults=()=>({n:2,clean:0,axis:0,decay:0.7,mode:'macro',candidate:0,frozen:0,write:0,checkQuery:0,audit:0,
     macro:0,micro:0,topic:0,temp:0.3,epsilon:0.01,paragraph:[0,0,0]});
   let state=defaults();
@@ -313,6 +313,16 @@ const showProduction=(()=>{
       note('这是 Lee Studio 基于 '+source(2)+' 说明提出的补充写法。KTC 原文提出跨列对照的情境，未把这套操作写成实测。'),
       '回到初稿。保留必要背景，改掉绝对说法，核实冻结操作。新增只相对于当前样本，发布前仍需核验。'
     ];
+    case 11:{
+      const nearest=matches[2][0],score=nearest.sim;
+      return ['冻结窗格这条建议，和旧库差多远？',
+       '新稿的 C 句保持不变。切换 Top 2 和 Top 3，看看原来没收录微软说明时，差异分为什么更高。',
+       countSwitch()+field('新稿 C',candidates[2][0])+field('最像的旧句 · '+nearest.id,nearest.claim)+
+       equation('演示差值 = 1 − 最高余弦相似度','1 − '+score.toFixed(3)+' ≈ '+(1-score).toFixed(3))+
+       note(withMS?'M1 已经覆盖这条操作。按冗余处理，增益记零。':'注意这个极简例子的局限。C 和 L1 在“表格操作”这一维上接近。若按第十节的教学门槛，它暂属新增候选，还要核查其他证据。')+
+       note('<a href="#residual-novelty">第十一节 · 为什么 0.83 不能读成新增了 17% 的知识？</a>　<a href="#yg-residual-novelty">YG 第十一步</a>'),
+       '这把尺只描述新旧句向量的差异。下一步核查方法、出处和适用条件。'];
+    }
     case 'review':{
       const check=[
        ['S2 · 查证据','核对 A 的同高条件。B 把观看角度说得太绝对，退回改写。对照微软的冻结窗格说明，确认 C 的操作和适用范围。离题的 D 不参与增益计算。'],
