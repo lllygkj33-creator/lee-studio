@@ -164,7 +164,7 @@ function renderDirectory(){
     tree.append(link);
   }
 }
-function render(){
+function render(canRefresh=true){
   landscape.disconnect();
   menu(false);
   const [target,anchor]=location.hash.slice(1).split('/');
@@ -176,7 +176,7 @@ function render(){
   frameObserver?.disconnect();
   route=target||'home';
   doc=route==='yg'?docs.find(d=>d.id==='yg-gate'):docs.find(d=>d.id===route);
-  if(!doc&&!['home',...Object.keys(labels),'favorites','process'].includes(route))route='home';
+  const missing=!doc&&!['home',...Object.keys(labels),'favorites','process'].includes(route);
   section=doc?.section||route;
   document.title=(doc?.title||labels[route]||(route==='favorites'?'我的收藏':'GEO 研究与实战'))+' · Lee Studio';
   document.querySelectorAll('nav a,.utilities a[href="#favorites"]').forEach(a=>{
@@ -188,7 +188,20 @@ function render(){
     activeTab.scrollIntoView({block:'nearest',inline:'nearest'});
   }
   renderDirectory();
-  if(route==='process'&&!doc){
+  if(missing){
+    // An open tab can have an older index than the article that linked here.
+    if(canRefresh){
+      document.title='正在查找文章 · Lee Studio';
+      main.innerHTML='<div class="empty" role="status">正在更新文章目录…</div>';
+      load(true);
+    }else{
+      const message=failed?'文章目录加载失败':'暂时没找到这篇文章';
+      document.title=message+' · Lee Studio';
+      main.innerHTML='<div class="empty" role="status">'+emptyArt+message+
+        '<button id="retry-index">重新加载目录</button><a href="#home">返回首页</a></div>';
+      $('#retry-index').onclick=()=>render();
+    }
+  }else if(route==='process'&&!doc){
     document.title='GEO 内容生产过程 · Lee Studio';
     showProduction(main,anchor);
   }else if(doc)reader();else library();
@@ -220,10 +233,14 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape')menu(false);
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!search.open){e.preventDefault();$('#find').click();}
 });
-window.addEventListener('hashchange',()=>render());
-async function load(){
+let loading=false;
+window.addEventListener('hashchange',()=>{if(!loading||docs.length)render();});
+async function load(fresh=false){
+  if(loading)return;
+  loading=true;
   try{
-    const response=await fetch('articles.json');
+    const response=await fetch(fresh?'articles.json?refresh='+Date.now():'articles.json',
+      {cache:fresh?'no-store':'no-cache'});
     if(!response.ok)throw Error(response.status);
     const rows=await response.json();
     const saved=stars();
@@ -234,8 +251,10 @@ async function load(){
       return {...item,id,url:url.href,body:item.body||'',star:saved.has(id),
         section:Object.hasOwn(labels,item.section)?item.section:'consensus'};
     }).filter(Boolean).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)||a.order-b.order);
+    failed=false;
   }catch{failed=true;}
-  render();
+  loading=false;
+  render(!fresh);
   if(search.open)results();
 }
 load();
