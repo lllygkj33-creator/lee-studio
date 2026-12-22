@@ -2,9 +2,21 @@
 
 [打开网站](https://lllygkj33-creator.github.io/lee-studio/) · GEO 研究与实战
 
-## 第一章　构建共识语义场
+## GEO 研究与实战 · 五章课程
 
-[演示交互](https://lllygkj33-creator.github.io/lee-studio/#lesson/01) 和 [执行过程](https://lllygkj33-creator.github.io/lee-studio/#practice/01) 共用 01 至 07 的步骤编号。桌面左侧按 01 至 07 排列目录，手机点「目录」展开。第 01 步执行过程含六个小节，从[读取网页](https://lllygkj33-creator.github.io/lee-studio/#practice/01)到[导出与验收](https://lllygkj33-creator.github.io/lee-studio/#practice/01/06)。每段动画有四幕，播完自动停住。动画中的产品场景、测试记录、模型输出和搜索排名均为教学模拟。第 01 步的执行记录另外标注了真实快照与人工样例。
+| 章节 | 演示动画 | 执行细节 |
+| --- | --- | --- |
+| 第一章　构建共识语义场 | [01–07](https://lllygkj33-creator.github.io/lee-studio/#lesson/01) | [查看步骤](https://lllygkj33-creator.github.io/lee-studio/#practice/01) |
+| 第二章　语义对齐与筛选 | [08–11](https://lllygkj33-creator.github.io/lee-studio/#lesson/08) | [查看步骤](https://lllygkj33-creator.github.io/lee-studio/#practice/08) |
+| 第三章　多源证据与可靠性 | [12–16](https://lllygkj33-creator.github.io/lee-studio/#lesson/12) | [查看步骤](https://lllygkj33-creator.github.io/lee-studio/#practice/12) |
+| 第四章　知识图谱与结构洞 | [17–21](https://lllygkj33-creator.github.io/lee-studio/#lesson/17) | [查看步骤](https://lllygkj33-creator.github.io/lee-studio/#practice/17) |
+| 第五章　信息增益与发布决策 | [22–25](https://lllygkj33-creator.github.io/lee-studio/#lesson/22) | [查看步骤](https://lllygkj33-creator.github.io/lee-studio/#practice/22) |
+
+第 08–25 节以虚构的隔墙测距记录展示 [CN121764975B](https://patents.google.com/patent/CN121764975B/zh) 中的 S2 至 S4。分章和编号按教学需要划分。示例阈值、简化计算、写稿步骤及补充复核方法用于教学，未训练或调用模型，未执行实际审稿或发布。第 25 节的证据包在浏览器中生成。
+
+- [course-scenes.js](assets/course-scenes.js) 绘制后四章的 SVG 动画。[course-labs.js](assets/course-labs.js) 管理独立练习与证据包。动画始终沿用基准数据，练习只改变当前对照。
+
+[演示动画](https://lllygkj33-creator.github.io/lee-studio/#lesson/01) 和 [执行细节](https://lllygkj33-creator.github.io/lee-studio/#practice/01) 共用 01 至 07 的步骤编号。桌面左侧按章节排列 01 至 25 的目录，手机点「目录」展开。第 01 步执行细节含六个小节，从[读取网页](https://lllygkj33-creator.github.io/lee-studio/#practice/01)到[导出与验收](https://lllygkj33-creator.github.io/lee-studio/#practice/01/06)。每段动画有四幕，播完自动停住。动画中的产品场景、测试记录、模型输出和搜索排名均为教学模拟。第 01 步的执行记录另外标注了真实快照与人工样例。
 
 - [index.html](index.html) 存放步骤下方的正文与图表结构。
 - [field-player.js](assets/field-player.js) 管理网址、动画、字幕和执行说明。[field-labs.js](assets/field-labs.js) 处理各段练习和图表计算。[field.css](assets/field.css) 管理样式。

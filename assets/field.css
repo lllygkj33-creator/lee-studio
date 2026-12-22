@@ -274,3 +274,65 @@ body{margin:0;background:#fff}
  #ls-film #ls-toggle{font-size:13px;gap:6px}
  #ls-film #ls-current{font-size:13px}
 }
+
+
+/* Five chapters share the same directory and keep their lesson numbers in both views. */
+#ls-film .sidebar{padding-top:17px}
+#ls-film .chapters{gap:0}
+#ls-film .chapters .volume{border-top:1px solid var(--line)}
+#ls-film .chapters .volume:first-child{border:0}
+#ls-film .chapters .volume-title{display:grid;grid-template-columns:1fr auto;align-items:center;padding:13px 9px 12px;gap:4px 6px;line-height:1.4}
+#ls-film .volume-title span{grid-column:1/-1;font-size:12px;color:var(--quiet);letter-spacing:.035em}
+#ls-film .volume-title strong{font-size:16px;letter-spacing:-.02em}
+#ls-film .volume-title:after{content:'→';font-size:16px;color:var(--quiet)}
+#ls-film .volume[data-current] .volume-title:after{content:'↓';color:var(--blue)}
+#ls-film .volume[data-current] .volume-title span{color:var(--blue)}
+#ls-film .volume-title:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+#ls-film .volume-list{display:grid;gap:2px;margin-bottom:12px}
+#ls-film .volume-list button{padding:9px;min-height:41px}
+#ls-film .volume-title:hover{background:#f1f5ff}
+#ls-film .topic .eyebrow{letter-spacing:0}
+#ls-film .course-pager{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+#ls-film .course-pager button{color:var(--blue);padding:9px 0;font-weight:600;font-size:14px;min-height:42px}
+#ls-film #ls-later-detail li{padding-left:3px;margin:5px 0}
+#ls-film #ls-method-list{padding-left:24px;margin:0}
+#ls-film #ls-method-list li::marker{color:var(--blue);font-weight:650}
+#ls-film .geo-table th{width:32%;font-weight:550}
+#ls-film .geo-table td{overflow-wrap:anywhere}
+#ls-film .geo-result{margin-top:18px}
+#ls-film .geo-result .quote+.quote{margin-top:8px}
+#ls-film .geo-result .split p{font-size:14px}
+#ls-film .geo-result .meters{font-variant-numeric:tabular-nums}
+#ls-film .geo-code{font:13px/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f7fe;padding:13px}
+#ls-film .geo-graph{display:flex;justify-content:center;align-items:center;margin:25px 0;color:#153ed9}
+#ls-film .geo-graph span{padding:12px 8px;text-align:center;background:#eff3ff;border:1px solid #c4cff3}
+#ls-film .geo-graph b{flex:1;max-width:80px;overflow:hidden;text-align:center;transform:scaleX(1.5)}
+#ls-film .geo-slider{display:grid;grid-template-columns:auto 1fr auto;align-items:center;width:100%;gap:12px;font-weight:600}
+#ls-film .geo-slider input{accent-color:var(--blue);width:100%;min-width:45px;margin:0;height:24px}
+#ls-film .geo-slider output{color:var(--blue);min-width:40px;text-align:right}
+#ls-film #geo-lab-21 label{display:flex;align-items:center;gap:4px;padding:6px 9px 6px 5px;cursor:pointer;border:1px solid #d3dbeb;font-size:15px}
+#ls-film #geo-lab-21 select{color:var(--blue);font-weight:bold}
+#ls-film #geo-lab-21 input{accent-color:var(--blue)}
+#ls-film #geo-export{background:var(--blue);color:white;display:block;padding:10px 14px;margin:16px 0;font-size:15px}
+#ls-film .geo-more,#ls-film .geo-more a{font-size:14px}
+#ls-film .geo-more a{color:#1644d7;text-decoration:underline;text-underline-offset:4px}
+#ls-film .geo-more{display:flex;gap:12px 20px;flex-wrap:wrap;margin:19px 0}
+#ls-film .io .geo-more{margin:0}
+#ls-film #ls-prev-lesson{padding-left:0;color:var(--blue)}
+#ls-film .foot.afterlesson{flex-wrap:wrap}
+#ls-film .foot.afterlesson button{white-space:normal}
+#ls-film .bracket{margin:12px 0 22px;padding:14px 16px;background:#f5f7ff;border-left:3px solid var(--blue)}
+@container(max-width:955px){
+ #ls-film #ls-outline{max-height:68dvh;overflow-y:auto}
+ #ls-film .volume-list button{min-height:44px}
+ #ls-film .volume-title strong{font-size:15px}
+}
+@container(max-width:590px){
+ #ls-film .geo-slider{font-size:14px;grid-template-columns:1fr auto}
+ #ls-film .geo-slider input{grid-column:1/-1;grid-row:2}
+ #ls-film .geo-table th{width:29%}
+ #ls-film .geo-graph span{padding:9px 5px;font-size:13px}
+ #ls-film .geo-graph b{max-width:21px}
+ #ls-film #ls-say{font-size:14px}
+ #ls-film #ls-brief .foot button{padding-block:8px}
+}

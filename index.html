@@ -3,12 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Lee Studio · 通过七段可逐幕播放的动画，跟着一条英文测试记录构建共识语义场。">
+<meta name="description" content="Lee Studio · 通过五章 25 节动画和执行细节，从共识语义场走到证据核验、结构洞与发布决策。">
 <title>构建共识语义场 · Lee Studio</title>
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="assets/field.css?v=3">
-<script defer src="assets/field-player.js?v=3"></script>
+<link rel="stylesheet" href="assets/field.css?v=4">
+<script defer src="assets/course-scenes.js?v=1"></script>
+<script defer src="assets/field-player.js?v=4"></script>
 <script defer src="assets/field-labs.js?v=1"></script>
+<script defer src="assets/course-labs.js?v=1"></script>
 </head>
 <body>
 <div id="ls-film">
@@ -16,8 +18,8 @@
   <div class="cap">
     <a class="logo" href="./" aria-label="Lee Studio 首页"><svg width="23" height="23" viewBox="0 0 32 32" fill="#2455ff" aria-hidden="true"><path d="M1 1h10v20h20v10H1zM14 12h6v6h-6zm9-7h5v5h-5z"/></svg>Lee Studio</a>
     <nav class="modes" aria-label="学习方式">
-      <button type="button" aria-pressed="true" id="ls-video">演示交互</button>
-      <button type="button" aria-pressed="false" id="ls-how">执行过程</button>
+      <button type="button" aria-pressed="true" id="ls-video">演示动画</button>
+      <button type="button" aria-pressed="false" id="ls-how">执行细节</button>
     </nav>
   </div>
   <div class="workspace">
@@ -28,8 +30,7 @@
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
       </button>
       <div id="ls-outline">
-        <div class="book"><span>第一章</span>构建共识语义场</div>
-        <nav class="chapters" id="ls-chapters" aria-label="第一章目录"></nav>
+        <nav class="chapters" id="ls-chapters" aria-label="五章课程目录"></nav>
       </div>
     </aside>
     <div class="reading">
@@ -200,17 +201,288 @@
   <p>比如，T1 有一组夜视开关对照，却没写分辨率。我们可以把“切换分辨率会改变夜视续航吗？”列为待查问题。还要查其余原文、核实需求、补充对照数据，才能把问题写成结论。</p>
   <div class="takeaway"><b>第一章完成</b>55% 是搜索样本中的话题占比，9 小时是 T1 的一次读数。前者不能说明有 55% 的用户需要夜视，后者也不能代表所有型号。</div>
 </article>
+<article id="lesson-08" data-unit="8" hidden>
+  <p class="label">第二章　/　08　筛掉偏离查询的观点</p>
+  <h2>先把用户的问题写清楚</h2>
+  <p>想象你在写 Momcozy 监视器选购指南。有人问卧室和厨房隔了两堵混凝土墙，还能不能看到画面。于是编辑把问题交给测试人员，拿回一张虚构的 T2 表。模拟测试固定设备、设置和可用判据，改变墙体条件后，可用距离从 20 米变成 12 米，固定观察点的每分钟卡顿从 1 次变成 3 次。文中 X 是虚构型号。</p>
+  <figure id="geo-lab-8">
+    <figcaption>换个查询，哪些句子还会留下？</figcaption>
+    <div class="switch" role="group" aria-label="换个查询，哪些句子还会留下？"></div>
+    <div class="geo-result" aria-live="polite"></div>
+    <small>本练习独立演算，每次切换只影响这里。后续各节沿用动画里的基准数据。</small>
+  </figure>
+  <h3>怎么看这个结果？</h3>
+  <p>四句初稿里，V1 写距离，V2 写卡顿，V3 复述墙会影响接收，V4 写颜色。先收集需求、设计测试、据结果写稿，是本站补充的写作步骤。专利的审核流程从已有候选稿开始。单句跑题也不代表整篇离题。</p>
+  <div class="takeaway"><b>交给 09</b>带着 V1、V2、V3 去查旧观点。V4 保留原编号，后面算整稿平均值时记零。</div>
+  <div class="geo-more"><a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener">YG 专利 · S2 ↗</a><a href="library.html#intent-filter">原有案例</a><a href="library.html#yg-intent-filter">YG 逐节解读</a><a href="library.html#draft-workshop">从缺口到初稿</a></div>
+</article>
+<article id="lesson-09" data-unit="9" hidden>
+  <p class="label">第二章　/　09　从旧库找最相似的原句</p>
+  <h2>找资料和读证据是两次判断</h2>
+  <p>先用向量缩小范围，再读最接近的原文。像把相似主题的书从书架上抽出来，下一步才翻到具体那一页。即使两个句子只差一个否定词，相似度也可能很高。</p>
+  <figure id="geo-lab-9">
+    <figcaption>换一条新句，看最像的旧句是谁</figcaption>
+    <div class="switch" role="group" aria-label="换一条新句，看最像的旧句是谁"></div>
+    <div class="geo-result" aria-live="polite"></div>
+    <small>本练习独立演算，每次切换只影响这里。后续各节沿用动画里的基准数据。</small>
+  </figure>
+  <h3>怎么看这个结果？</h3>
+  <p>小明买了红车，和“小明没有买红车”共享了绝大多数词。向量检索会把它们凑到一起。若再用 NLI，把旧句放前面、新句放后面，就能检查两句是否相冲。这层补查是编辑建议。</p>
+  <div class="takeaway"><b>交给 10</b>记录最高分及其原句，交给 10 分组。只保留分数会让编辑不知道该回去读哪一段。</div>
+  <div class="geo-more"><a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener">YG 专利 · S2 ↗</a><a href="library.html#candidate-alignment">原有案例</a><a href="library.html#yg-alignment">YG 逐节解读</a></div>
+</article>
+<article id="lesson-10" data-unit="10" hidden>
+  <p class="label">第二章　/　10　区分冗余、冲突与新增</p>
+  <h2>看着像，可能只是用词接近</h2>
+  <p>旧句说小明买了红车。新句如果改成没买，两句可以非常相似。只看门槛可能错把反话归入冗余。下面并排放相似度初筛和额外的语义复核，你可以逐个试。</p>
+  <figure id="geo-lab-10">
+    <figcaption>把同一对句子交给两种判断</figcaption>
+    <div class="switch" role="group" aria-label="把同一对句子交给两种判断"></div>
+    <div class="geo-result" aria-live="polite"></div>
+    <small>本练习独立演算，每次切换只影响这里。后续各节沿用动画里的基准数据。</small>
+  </figure>
+  <h3>怎么看这个结果？</h3>
+  <p>左边按示例阈值分组。右边是本站建议补做的旧句对新句 NLI。它不能替代第 12 步的独立证据。旧句没说到，不代表所有来源都没说过。</p>
+  <div class="takeaway"><b>交给 11</b>冗余句可以保留作必要背景，增益记零。冲突候选进复核，新增候选进入 11。</div>
+  <div class="geo-more"><a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener">YG 专利 · S2 ↗</a><a href="library.html#claim-screening">原有案例</a><a href="library.html#yg-claim-screening">YG 逐节解读</a></div>
+</article>
+<article id="lesson-11" data-unit="11" hidden>
+  <p class="label">第二章　/　11　计算单句残差新颖性</p>
+  <h2>先问差多少，再问差得有没有道理</h2>
+  <p>有人把同一句话翻译得很绕，也可能使相似度降低。这里用 1 − s 演示单句和旧库之间的差异，方便挑出值得查证的内容。它无法衡量读者学到了多少知识。</p>
+  <figure id="geo-lab-11">
+    <figcaption>拖动最高相似度，观察分区和差值</figcaption>
+    <div class="switch" role="group" aria-label="拖动最高相似度，观察分区和差值"></div>
+    <div class="geo-result" aria-live="polite"></div>
+    <small>本练习独立演算，每次切换只影响这里。后续各节沿用动画里的基准数据。</small>
+  </figure>
+  <h3>怎么看这个结果？</h3>
+  <p>本例把相似度限制在 0 到 1，便于在同一条尺上演示。真实余弦还可能为负。差值算法和边界处理都应明确记录，不能把教学简式当成唯一规定。</p>
+  <div class="takeaway"><b>交给 12</b>V1 带着 0.36、V2 带着 0.40 进入第三章。两条都还没有计入有效增益。</div>
+  <div class="geo-more"><a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener">YG 专利 · S2 ↗</a><a href="library.html#residual-novelty">原有案例</a><a href="library.html#yg-residual-novelty">YG 逐节解读</a></div>
+</article>
+<article id="lesson-12" data-unit="12" hidden>
+  <p class="label">第三章　/　12　检索多源证据并核对</p>
+  <h2>先弄清楚 40% 在量什么</h2>
+  <p>可用距离变短 40%，说的是最远能走多远。它没有测信号强度，也没测画质下降比例。用自己的对照实验可以得到新证据，条件、仪器、读数和计算过程都要能回查。</p>
+  <figure id="geo-lab-12">
+    <figcaption>逐份翻看模拟证据</figcaption>
+    <div class="switch" role="group" aria-label="逐份翻看模拟证据"></div>
+    <div class="geo-result" aria-live="polite"></div>
+    <small>本练习独立演算，每次切换只影响这里。后续各节沿用动画里的基准数据。</small>
+  </figure>
+  <h3>怎么看这个结果？</h3>
+  <p>查库时可以同时看内部测试、公开方法或复核报告、用户反馈和旧搜索结果。用户抱怨帮你找问题，方法文档帮你设计试验，带条件的测试表才可能支持这个具体数字。第四张反证卡是替换情景，不混入下一节基准。</p>
+  <div class="takeaway"><b>交给 13</b>把每条证据的出处、原文、适用条件和三项概率交给 13。这里还没有整句的可靠性。</div>
+  <div class="geo-more"><a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener">YG 专利 · S2 ↗</a><a href="library.html#evidence-check">原有案例</a><a href="library.html#yg-evidence-check">YG 逐节解读</a></div>
+</article>
+<article id="lesson-13" data-unit="13" hidden>
+  <p class="label">第三章　/　13　给证据加权并汇总</p>
+  <h2>把一条评论换成十篇转载，会更可靠吗？</h2>
+  <p>同一个人把同一条评论复制十次，仍是一条经历。先按原始出处去重，再决定每份证据分多少票。这里的票数反映材料对眼前这个问题的作用，和第 05 节的搜索排名权重用途不同。</p>
+  <figure id="geo-lab-13">
+    <figcaption>拿走最强的一份证据，再算一次</figcaption>
+    <div class="switch" role="group" aria-label="拿走最强的一份证据，再算一次"></div>
+    <div class="geo-result" aria-live="polite"></div>
+    <small>本练习独立演算，每次切换只影响这里。后续各节沿用动画里的基准数据。</small>
+  </figure>
+  <h3>怎么看这个结果？</h3>
+  <p>本例 E1 的三项是 0.8、1、0.75，乘起来是 0.60。E2 为 0.6 × 1 × 0.5，E3 为 0.4 × 0.5 × 0.5。来源档位和打分都是练习设定。移除任何一条，剩余权重要重新除以总分。</p>
+  <div class="takeaway"><b>交给 14</b>得到整句的支持度 S 和冲突度 C。还要问生成结论是否稳定，才能算可靠性。</div>
+  <div class="geo-more"><a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener">YG 专利 · S2 ↗</a><a href="library.html#evidence-weights">原有案例</a><a href="library.html#yg-evidence-weights">YG 逐节解读</a></div>
+</article>
+<article id="lesson-14" data-unit="14" hidden>
+  <p class="label">第三章　/　14　用语义熵看结论稳不稳</p>
+  <h2>看到高熵，先看哪一句发生了分歧</h2>
+  <p>闭源 GPT 也能做这个练习。把资料、地点和推荐条件固定，多次独立生成，再比较关键结论。假如一份说能用，另一份说不能用，先检查是不是混用了空旷环境和隔墙记录。</p>
+  <figure id="geo-lab-14">
+    <figcaption>把五份回答重新分组</figcaption>
+    <div class="switch" role="group" aria-label="把五份回答重新分组"></div>
+    <div class="geo-result" aria-live="polite"></div>
+    <small>本练习独立演算，每次切换只影响这里。后续各节沿用动画里的基准数据。</small>
+  </figure>
+  <h3>怎么看这个结果？</h3>
+  <p>这里把推荐、不推荐、资料不足固定成三类，用三类的最大熵 log₂3 做分母。动画把每份稿缩成一句核心主张，真实审核应比较整份候选稿的核心主张与逻辑。高熵时补数据、缩小条件或放弃推荐，无需自行训练 GPT。</p>
+  <div class="takeaway"><b>交给 15</b>H 是本次候选稿的整体不稳定程度。它会影响每句的可靠性，也会进入最后的评分。</div>
+  <div class="geo-more"><a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener">YG 专利 · S2 ↗</a><a href="library.html#semantic-entropy">原有案例</a><a href="library.html#yg-semantic-entropy">YG 逐节解读</a></div>
+</article>
+<article id="lesson-15" data-unit="15" hidden>
+  <p class="label">第三章　/　15　用 Sigmoid 计算可靠性</p>
+  <h2>先加减，再压到同一把尺上</h2>
+  <p>想象一个计分板，支持和覆盖会加分，反证和改口会扣分。Sigmoid 负责把计分板上的任何实数换到 0 和 1 之间。原始分为 0 时，它给 0.5。它和多分类 Softmax 的用法不同，这里只变换一个数。</p>
+  <figure id="geo-lab-15">
+    <figcaption>如果证据变弱，0.36 还值多少？</figcaption>
+    <div class="switch" role="group" aria-label="如果证据变弱，0.36 还值多少？"></div>
+    <div class="geo-result" aria-live="polite"></div>
+    <small>本练习独立演算，每次切换只影响这里。后续各节沿用动画里的基准数据。</small>
+  </figure>
+  <h3>怎么看这个结果？</h3>
+  <p>本例把至少 0.80 的支持概率当作强支持，所以覆盖率是 2/3。课堂公式 z = 3S − 2C + 覆盖率 − H，R = 1 ÷ (1 + e 的负 z 次方)。这些系数和 0.70 的门槛都可调整。0.929 不能读成现实中有 92.9% 的概率是真的。</p>
+  <div class="takeaway"><b>交给 16</b>V1 的可靠性约 0.929，V2 假设为 0.75。两句都通过示例门槛，下一步看文章整体方向。</div>
+  <div class="geo-more"><a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener">YG 专利 · S2 ↗</a><a href="library.html#reliability">原有案例</a><a href="library.html#yg-reliability">YG 逐节解读</a></div>
+</article>
+<article id="lesson-16" data-unit="16" hidden>
+  <p class="label">第三章　/　16　比较整篇文章的话题分布</p>
+  <h2>一个数字的变化，和一篇稿的变化</h2>
+  <p>第 11 步看的是一条新句离最近旧句有多远。现在看的是经过证据筛选后，整批新增内容把注意力放在哪里。V1 偏距离，V2 偏卡顿，两个方向的份量会一起改变。</p>
+  <figure id="geo-lab-16">
+    <figcaption>去掉一条达标观点，分布会怎样？</figcaption>
+    <div class="switch" role="group" aria-label="去掉一条达标观点，分布会怎样？"></div>
+    <div class="geo-result" aria-live="polite"></div>
+    <small>本练习独立演算，每次切换只影响这里。后续各节沿用动画里的基准数据。</small>
+  </figure>
+  <h3>怎么看这个结果？</h3>
+  <p>距离份额 = (0.75 × 0.929 + 0.15 × 0.75) ÷ (0.929 + 0.75)。再把新旧分布逐项取平均，得到中点 M。计算旧分布到 M 和新分布到 M 的 KL 散度，再取平均。数字越大只表示重心差异越大，少一条证据反而可能让差异升高。</p>
+  <div class="takeaway"><b>交给 17</b>保留 EC-JSD。接下来看旧库里哪些具体关系还没连上，不能仅靠话题占比找答案。</div>
+  <div class="geo-more"><a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener">YG 专利 · S2 ↗</a><a href="library.html#macro-novelty">原有案例</a><a href="library.html#yg-macro-novelty">YG 逐节解读</a></div>
+</article>
+<article id="lesson-17" data-unit="17" hidden>
+  <p class="label">第四章　/　17　从共识观点搭建知识图谱</p>
+  <h2>两条真实记录也不能随便拼在一起</h2>
+  <p>旧记录 A 在有墙的环境测试别的产品，旧记录 B 在室内测试 X。读者关心的是 X 隔这两堵墙的表现。把“室内测试”作为共同类别能帮助找线索，原始场次编号仍须分开保存。</p>
+  <figure id="geo-lab-17">
+    <figcaption>切换旧资料，看哪些线能画出来</figcaption>
+    <div class="switch" role="group" aria-label="切换旧资料，看哪些线能画出来"></div>
+    <div class="geo-result" aria-live="polite"></div>
+    <small>本练习独立演算，每次切换只影响这里。后续各节沿用动画里的基准数据。</small>
+  </figure>
+  <h3>怎么看这个结果？</h3>
+  <p>图里的点叫实体，带说明的线叫关系。把“谁、什么关系、和谁”写成一行，就是三元组。每条边还要保留测试场次和原句。C1 只说墙一般会影响距离，不能直接变成针对 X 和两堵混凝土墙的定量结论。</p>
+  <div class="takeaway"><b>交给 18</b>冻结旧库图谱 G0。第 18 步只对缺少直接关系的节点对提出问题，新稿不能提前写进参照图。</div>
+  <div class="geo-more"><a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener">YG 专利 · S3 ↗</a><a href="library.html#yg-gate">YG 门控总览</a></div>
+</article>
+<article id="lesson-18" data-unit="18" hidden>
+  <p class="label">第四章　/　18　预测值得追查的缺失关系</p>
+  <h2>这个分数在回答“值得查吗”</h2>
+  <p>图模型可以从已有边的分布学习向量。这里直接提供两组模拟数字，让你看到分数如何算出。假如预算只能安排一次实验，先看分数高、读者又确实在问的关系。</p>
+  <figure id="geo-lab-18">
+    <figcaption>换一对向量，或补上一条已有的边</figcaption>
+    <div class="switch" role="group" aria-label="换一对向量，或补上一条已有的边"></div>
+    <div class="geo-result" aria-live="polite"></div>
+    <small>本练习独立演算，每次切换只影响这里。后续各节沿用动画里的基准数据。</small>
+  </figure>
+  <h3>怎么看这个结果？</h3>
+  <p>不训练模型也能做选题。让 GPT 根据有出处的旧边提出待测问题，编辑再检查需求和可行性。这样的候选清单没有经过图模型校准，要单独标记。BGE 可以帮助对齐名称，NLI 可以核对原句，Cytoscape.js 可以把图画出来。</p>
+  <div class="takeaway"><b>交给 19</b>把未连接且预测分达标的节点对交给 19。预测关系必须等到 20 才可能被确认填补。</div>
+  <div class="geo-more"><a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener">YG 专利 · S3 ↗</a><a href="library.html#yg-gate">YG 门控总览</a></div>
+</article>
+<article id="lesson-19" data-unit="19" hidden>
+  <p class="label">第四章　/　19　计算结构洞的优先级</p>
+  <h2>图里最忙的点，未必是公司最想卖的品类</h2>
+  <p>节点重要性描述它在这张图里的位置。如果希望业务优先级也影响选题，可以另列一栏。这里用不同邻居数来算中心性，图里有 11 个点，一个点最多连接另外 10 个。第 17 节只画了其中三个。</p>
+  <figure id="geo-lab-19">
+    <figcaption>当越来越多文章把两端放在一起，优先级会变吗？</figcaption>
+    <div class="switch" role="group" aria-label="当越来越多文章把两端放在一起，优先级会变吗？"></div>
+    <div class="geo-result" aria-live="polite"></div>
+    <small>本练习独立演算，每次切换只影响这里。后续各节沿用动画里的基准数据。</small>
+  </figure>
+  <h3>怎么看这个结果？</h3>
+  <p>IDF 的思路是常见的东西区分力小。这里看的是“两端同时出现”的文档数。稀缺项使用 ln(10 ÷ (共同出现篇数 + 1))，演示时把负数截到零。可以关闭这个可选项。共同出现也可能没有说明关系。</p>
+  <div class="takeaway"><b>交给 20</b>把权重固定到审核前的清单。A 为两堵墙与距离，B 为两堵墙与卡顿，C 为金属门与距离。后两项用预设教学分。</div>
+  <div class="geo-more"><a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener">YG 专利 · S3 ↗</a><a href="library.html#yg-gate">YG 门控总览</a></div>
+</article>
+<article id="lesson-20" data-unit="20" hidden>
+  <p class="label">第四章　/　20　验证新稿是否填补结构洞</p>
+  <h2>自己设计实验可以成为证据吗？</h2>
+  <p>可以。先写清楚“可用”怎么判定，再比较同设备、同设置下有墙和无墙的结果。记录重复次数、位置、原始数据和异常。若读数为 20 米和 12 米，可以公开列出 (20 − 12) ÷ 20 = 40% 的推导。结论限定在本次测试。</p>
+  <figure id="geo-lab-20">
+    <figcaption>拿掉关系或证据，观察这条线能否转实</figcaption>
+    <div class="switch" role="group" aria-label="拿掉关系或证据，观察这条线能否转实"></div>
+    <div class="geo-result" aria-live="polite"></div>
+    <small>本练习独立演算，每次切换只影响这里。后续各节沿用动画里的基准数据。</small>
+  </figure>
+  <h3>怎么看这个结果？</h3>
+  <p>一张测试表不必逐字写出 40%。保留两次读数和同一测量口径就能复算。仍需复核材料独立性和测量方法。只有一个未经复核的数，就先写成待验证假设。</p>
+  <div class="takeaway"><b>交给 21</b>给每个缺口一个 0 或 1 的结果。相同关系在同一篇稿里写了十遍，也只填补一次。</div>
+  <div class="geo-more"><a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener">YG 专利 · S3 ↗</a><a href="library.html#yg-gate">YG 门控总览</a></div>
+</article>
+<article id="lesson-21" data-unit="21" hidden>
+  <p class="label">第四章　/　21　比较三种结构洞增益</p>
+  <h2>总量、覆盖面、最重要的问题</h2>
+  <p>基础增益适合看同一清单下的总贡献。归一化适合看这一份清单补了多大一部分。Top-K 适合要求写手集中补前几个重要问题。三种口径是对同一份结果的不同读法，放进总分时选定一种。</p>
+  <figure id="geo-lab-21">
+    <figcaption>如果只补 B 和 C，能绕开最重要的 A 吗？</figcaption>
+    <div class="switch" role="group" aria-label="如果只补 B 和 C，能绕开最重要的 A 吗？"></div>
+    <div class="geo-result" aria-live="polite"></div>
+    <small>本练习独立演算，每次切换只影响这里。后续各节沿用动画里的基准数据。</small>
+  </figure>
+  <h3>怎么看这个结果？</h3>
+  <p>先在全部候选里排好名次，再看哪些被补上。若先挑已填项再排名，漏掉第一名也会得到奖励。这里 Top-K 展示入选权重之和，与归一化覆盖率单位不同。</p>
+  <div class="takeaway"><b>交给 22</b>第 23 节固定采用归一化增益约 0.818。第 22 节先把另一笔账算清楚，文章平均每句贡献多少。</div>
+  <div class="geo-more"><a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener">YG 专利 · S3 ↗</a><a href="library.html#yg-gate">YG 门控总览</a></div>
+</article>
+<article id="lesson-22" data-unit="22" hidden>
+  <p class="label">第五章　/　22　计算整稿平均有效增益</p>
+  <h2>为什么不能只除以两句？</h2>
+  <p>只看有贡献的两句，忽略另外两句，会看不见一篇稿有多少内容在兜圈子。平均有效增益要把整份候选稿的观点句纳入分母。它与 Top-K 关注的对象不同，一个看句子，一个看重要的关系缺口。</p>
+  <figure id="geo-lab-22">
+    <figcaption>只改变零贡献句的数量</figcaption>
+    <div class="switch" role="group" aria-label="只改变零贡献句的数量"></div>
+    <div class="geo-result" aria-live="polite"></div>
+    <small>本练习独立演算，每次切换只影响这里。后续各节沿用动画里的基准数据。</small>
+  </figure>
+  <h3>怎么看这个结果？</h3>
+  <p>必要的定义、过渡或阅读背景仍可能值得保留。分数能提醒编辑检查冗长部分，不能替代可读性判断。离题、冗余和硬冲突都不从这笔单句增益中获益，硬冲突还要单独拦截。</p>
+  <div class="takeaway"><b>交给 23</b>把本次四句稿的平均有效增益 0.159 送入联合评分。不要把单句最高分当成整稿得分。</div>
+  <div class="geo-more"><a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener">YG 专利 · S4 ↗</a><a href="library.html#yg-gate">YG 门控总览</a></div>
+</article>
+<article id="lesson-23" data-unit="23" hidden>
+  <p class="label">第五章　/　23　合并四项发布指标</p>
+  <h2>四个数各自回答一件事</h2>
+  <p>结构洞问有没有补上重要关系。宏观差异问可靠的新增材料改变了多少内容重心。平均增益问每句话平均能贡献多少。语义熵问同样的输入会不会让结论反复变动。</p>
+  <figure id="geo-lab-23">
+    <figcaption>锁住其他项，单独看哪一项会改变总分</figcaption>
+    <div class="switch" role="group" aria-label="锁住其他项，单独看哪一项会改变总分"></div>
+    <div class="geo-result" aria-live="polite"></div>
+    <small>本练习独立演算，每次切换只影响这里。后续各节沿用动画里的基准数据。</small>
+  </figure>
+  <h3>怎么看这个结果？</h3>
+  <p>演示采用 0.50G + 0.20J + 0.30I − 0.10H。调某一项是为了理解它的作用，真实改稿会同时影响多个指标。系数、阈值和增益口径都要先确定，别看完结果再调整到通过。</p>
+  <div class="takeaway"><b>交给 24</b>把总分和四个分项一起送到 24。硬冲突、整体跑题等条件不能被高分抵消。</div>
+  <div class="geo-more"><a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener">YG 专利 · S4 ↗</a><a href="library.html#yg-gate">YG 门控总览</a></div>
+</article>
+<article id="lesson-24" data-unit="24" hidden>
+  <p class="label">第五章　/　24　判断通过、重写或驳回</p>
+  <h2>先查不能放行的原因，再谈怎么改</h2>
+  <p>一句颜色描述跑题，在第 08 节单独排除。若全文都在讲颜色，才涉及整稿离题。类似地，第 10 节的“冲突候选”还没有被证据证实。两组条件要分别检查。</p>
+  <figure id="geo-lab-24">
+    <figcaption>换一份审稿记录，看哪条规则先触发</figcaption>
+    <div class="switch" role="group" aria-label="换一份审稿记录，看哪条规则先触发"></div>
+    <div class="geo-result" aria-live="polite"></div>
+    <small>本练习独立演算，每次切换只影响这里。后续各节沿用动画里的基准数据。</small>
+  </figure>
+  <h3>怎么看这个结果？</h3>
+  <p>本课设最低覆盖 0.25、目标覆盖 0.70、总分最低 0.35。硬冲突同时要求相似度至少 0.85、聚合冲突至少 0.75。先驳回，再检查是否应重写，最后才通过。不同示例是独立稿件。</p>
+  <div class="takeaway"><b>交给 25</b>把标签、触发规则、问题句和修改动作一起交给 25。这里仅给出教学审核意见，不执行发布。</div>
+  <div class="geo-more"><a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener">YG 专利 · S4 ↗</a><a href="library.html#yg-gate">YG 门控总览</a></div>
+</article>
+<article id="lesson-25" data-unit="25" hidden>
+  <p class="label">第五章　/　25　导出证据包并反馈给编辑</p>
+  <h2>给编辑的结果要能指导下一次修改</h2>
+  <p>只写“总分 0.427”不能告诉写手哪句话要改。把问题定位到具体句子、原始材料和触发规则，编辑才能决定是补测、缩小范围，还是撤掉一个无法验证的结论。</p>
+  <figure id="geo-lab-25">
+    <figcaption>按句子回查，下载同一份模拟审稿记录</figcaption>
+    <div class="switch" role="group" aria-label="按句子回查，下载同一份模拟审稿记录"></div>
+    <div class="geo-result" aria-live="polite"></div>
+    <button id="geo-export" type="button">下载模拟证据包 · JSON ↓</button><small>样例只在浏览器生成，不读取业务数据，不发布文章。</small>
+  </figure>
+  <h3>怎么看这个结果？</h3>
+  <p>示例文件里 V1 可以查到三张证据卡，V2 的证据分数直接设定并单独标记。V3 和 V4 没有走完整条证据链，缺失字段保留为空。下载只在浏览器内生成文件。</p>
+  <div class="takeaway"><b>完成审稿</b>五章走完。回到读者最初的问题，挑一条仍有需求、旧资料没有回答的关系，设计下一次可验证的对照实验。</div>
+  <div class="geo-more"><a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener">YG 专利 · S4 ↗</a><a href="library.html#yg-gate">YG 门控总览</a></div>
+</article>
 </div>
     <div class="foot afterlesson">
-      <button id="ls-apply" type="button">查看这一步的执行过程</button>
+      <button type="button" id="ls-prev-lesson">← 上一节</button>
+      <button id="ls-apply" type="button">查看这一步的执行细节</button>
       <button id="ls-next" type="button" class="solid">下一段 →</button>
     </div>
   </section>
-  <section id="ls-brief" hidden aria-label="当前步骤的执行过程">
+  <section id="ls-brief" hidden aria-label="当前步骤的执行细节">
     <div id="ls-plan" hidden>
       <section class="run-row" hidden data-name="读取英文网页" data-heading="先确认抓到的是这篇文章" aria-labelledby="ls-title">
         <p class="goal">交给程序一篇英文文章，拿回一张候选观点表。随便挑一行，都能查到它来自哪一段、原文怎么说、有哪些限制。</p>
-        <p>用 <a href="https://momcozy.com/blogs/babycare/how-long-does-a-baby-monitor-battery-last" target="_blank" rel="noopener">Momcozy 的监视器续航文章 ↗</a> 做例子。本次用已有网页快照试清洗。动画里的 T1、12 小时与 9 小时仍是虚构案例。</p>
+        <p>用 <a href="https://momcozy.com/blogs/babycare/how-long-does-a-baby-monitor-battery-last" target="_blank" rel="noopener">Momcozy 的监视器续航文章 ↗</a> 做例子。第 01 步沿用已有网页快照的清洗记录。动画里的 T1、12 小时与 9 小时仍是虚构案例。</p>
         <p>程序先保存原始 HTML、网页地址、最终地址、标题、采集时间和版本号。用 Python 读取网页，用 Beautiful Soup 找正文。这个模板的正文在 <code>article.yg-blog-article-main__content</code>。如果只有加载提示，先取渲染后的网页。还找不到正文就标记复核，别把整页菜单交给 GPT。</p>
         <p>直接给一个品牌链接，来源记为 <code>brand</code>。只有从某次搜索采到的结果才记为 <code>serp</code>，并保留查询、采样批次和排名。</p>
         <div class="run-callout"><strong>交给下一步</strong>保存网页快照 source.html 和来源记录 source.json。清洗时读这份快照，随时可以和网页对照。</div>
@@ -279,16 +551,20 @@
     </div>
     <div id="ls-standard">
     <div class="io"><b>输入</b><div id="ls-input"></div></div>
-    <div class="io"><b id="ls-method"></b><div id="ls-operation"></div></div>
+    <div class="io"><b id="ls-method"></b><div><div id="ls-operation"></div><ol id="ls-method-list" hidden></ol></div></div>
     <div class="io"><b>示例输出</b><div class="result" id="ls-output"></div></div>
     <div class="io"><b>怎么验收</b><div id="ls-check"></div></div>
+      <div id="ls-later-detail" hidden>
+        <div class="io"><b id="ls-handoff-label">下一步</b><div id="ls-handoff"></div></div>
+        <div class="io"><b>延伸阅读</b><div id="ls-citations"></div></div>
+      </div>
     </div>
     <div class="foot">
       <button type="button" id="ls-earlier" hidden>← 上一步</button>
       <button type="button" id="ls-back">← 回看动画</button>
       <button type="button" class="solid" id="ls-continue">下一段 →</button>
     </div>
-    <div class="hint" id="ls-disclaimer">执行说明 · 未调用外部模型，数字仅用于教学</div>
+    <div class="hint" id="ls-disclaimer">教学演示 · 未调用模型，示例分数、系数和门槛不代表实际业务数据</div>
   </section>
     </div>
   </div>
