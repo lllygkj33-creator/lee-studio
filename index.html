@@ -6,8 +6,8 @@
 <meta name="description" content="Lee Studio · 通过七段可逐幕播放的动画，跟着一条英文测试记录构建共识语义场。">
 <title>构建共识语义场 · Lee Studio</title>
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="assets/field.css?v=1">
-<script defer src="assets/field-player.js?v=1"></script>
+<link rel="stylesheet" href="assets/field.css?v=2">
+<script defer src="assets/field-player.js?v=2"></script>
 <script defer src="assets/field-labs.js?v=1"></script>
 </head>
 <body>
@@ -20,7 +20,7 @@
       <button type="button" aria-pressed="false" id="ls-how">执行过程</button>
     </nav>
   </div>
-  <div class="topic"><span class="eyebrow">第一章　/　构建共识语义场</span><span class="datum">Momcozy 选购指南　/　模拟数据</span></div>
+  <div class="topic"><span class="eyebrow">第一章　/　构建共识语义场</span><span class="datum" id="ls-datum">Momcozy 选购指南　/　模拟数据</span></div>
   <nav class="chapters" id="ls-chapters" aria-label="七段动画"></nav>
   <select id="ls-choose" aria-label="选择动画片段"></select>
   <h1 id="ls-title" tabindex="-1"></h1>
@@ -196,15 +196,93 @@
     </div>
   </section>
   <section id="ls-brief" hidden aria-label="当前步骤的执行过程">
+    <div id="ls-plan" hidden>
+      <div class="run-intro">
+        <strong>方案 v0.1　/　单篇试验</strong>
+        <span>已试清洗、编号和文件格式　·　待跑整篇 GPT 提取</span>
+      </div>
+      <p class="goal">交给程序一篇英文文章，拿回一张候选观点表。随便挑一行，都能查到它来自哪一段、原文怎么说、有哪些限制。</p>
+      <div class="run-row">
+        <div class="run-key">01.1　读网页</div>
+        <div>
+          <h2>先确认抓到的是这篇文章</h2>
+          <p>用 <a href="https://momcozy.com/blogs/babycare/how-long-does-a-baby-monitor-battery-last" target="_blank" rel="noopener">Momcozy 的监视器续航文章 ↗</a> 做例子。本次用已有网页快照试清洗。动画里的 T1、12 小时与 9 小时仍是虚构案例。</p>
+          <p>程序先保存原始 HTML、网页地址、最终地址、标题、采集时间和版本号。用 Python 读取网页，用 Beautiful Soup 找正文。这个模板的正文在 <code>article.yg-blog-article-main__content</code>。如果只有加载提示，先取渲染后的网页。还找不到正文就标记复核，别把整页菜单交给 GPT。</p>
+          <p>直接给一个品牌链接，来源记为 <code>brand</code>。只有从某次搜索采到的结果才记为 <code>serp</code>，并保留查询、采样批次和排名。</p>
+        </div>
+      </div>
+      <div class="run-row">
+        <div class="run-key">01.2　清洗与编号</div>
+        <div>
+          <h2>网页上有 121 个段落标签，为什么只剩 39 段？</h2>
+          <p>其中 82 个在表格里。把它们当普通段落读，程序可能只看到“72 小时”，却丢了表头里的限制。我们把这些单元格重新按行组织，并移除正文里夹着的 5 张商品卡。</p>
+          <div class="block-counts" aria-label="这份网页快照共得到 81 个正文块">
+            <div><strong>39</strong>正文段落</div><div><strong>23</strong>列表项</div><div><strong>19</strong>表格数据行</div>
+          </div>
+          <div class="block-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+          <p class="run-note">共 81 个正文块。9 个 FAQ 回答已计入正文。5 张表格的表头随每一行保存，不再单独计数。</p>
+          <dl class="run-ids">
+            <dt>P029</dt><dd>第 29 个正文段落，同时讲了 BM03 和 BM04。</dd>
+            <dt>L001</dt><dd>第一条列表项。保留它上方的标题和必要的引导句。</dd>
+            <dt>T005.R03</dt><dd>第 5 张表的第 3 行数据。型号、测试条件和容易误读的地方一起保留。</dd>
+          </dl>
+          <p>按网页阅读顺序扫描，各类型分别计数。H2、H3 是章节路径，FAQ 问题跟着回答走。去掉导航、订阅、推荐商品和页脚，保留正文链接里的文字、否定词、数字、单位与限定词。发现表头缺失、跨行关系不清或图中有关键数据时，先留给人工看。</p>
+          <p><code>MC01-v1 / P029</code> 表示这篇文章这一版的第 29 段。正文更新就另存 v2，旧编号仍能查回旧内容。先抽看开头、结尾、表格和 FAQ，再送去提取。</p>
+        </div>
+      </div>
+      <div class="run-row">
+        <div class="run-key">01.3　交给 GPT</div>
+        <div>
+          <h2>一次读同一小节，逐段交作业</h2>
+          <p>以 P029 为目标，附上章节标题、相邻段落和必要的表格行。给 GPT 标清楚哪些要拆、哪些只帮助理解。相邻段以后会轮到，别重复提取。</p>
+          <div class="run-callout"><strong>用大白话说</strong>把不同型号分开写。每句话单独拿出来都能读懂。谁、在什么条件下、得到什么结果，原文限定到哪就写到哪。每条都附上原文里的连续片段，拿不准的标出来。</div>
+          <p>GPT 返回目标编号、候选英文句、证据编号和原文摘录。程序从保存的原文逐字找回摘录，再补上网址和位置。型号只从有明确依据的内容中填写。找不到、匹配多处、漏回某段或数字改了，都列入复核清单。句子写得通不通、意思有没有变，分别留给 02 和 03。</p>
+          <a class="run-file" href="practice/01/prompt.txt" target="_blank" rel="noopener">打开英文 Prompt 和返回格式 ↗</a>
+        </div>
+      </div>
+      <div class="run-row">
+        <div class="run-key">01.4　查看结果</div>
+        <div>
+          <h2>同一段里的两个型号，各存一行</h2>
+          <p>P029 里，BM03 的 72 小时说的是待机，BM04 的常规模式也没有说明屏幕是否一直亮着。两条信息各有自己的适用范围。点击型号，对照英文原文和候选句。</p>
+          <div class="run-sample">
+            <div id="ls-models" role="group" aria-label="切换候选观点样例">
+              <button type="button" aria-pressed="true">BM03</button>
+              <button type="button" aria-pressed="false">BM04</button>
+            </div>
+            <div id="ls-example" aria-live="polite">
+              <span id="ls-location"></span>
+              <b>原文摘录　passage</b><p lang="en" id="ls-passage">正在读取样例…</p>
+              <b>候选观点　claim</b><p lang="en" id="ls-claim"></p>
+              <div id="ls-caution"></div>
+            </div>
+            <details><summary>看这一行 JSONL 里实际存了什么</summary><pre id="ls-json"></pre></details>
+          </div>
+          <p class="run-note">两条候选句是人工整理的格式样例。已通过本地字段校验，尚未做依存分析、NLI 或向量化。第 01 步先留在候选文件里。</p>
+          <a class="run-file" href="practice/01/candidates.example.jsonl" download>下载 2 行 JSONL 样例 ↓</a>
+          <h3>一篇文章处理完，会得到哪些文件？</h3>
+          <dl class="run-ids artifacts">
+            <dt>source.html<br> source.json</dt><dd>原网页和采集信息。后续网页改版也能回看这一版。</dd>
+            <dt>blocks.jsonl</dt><dd>每行一个正文块，保存编号、阅读顺序、类型、章节路径和原文。表格还保存表头，FAQ 保留问题。</dd>
+            <dt>candidates.jsonl</dt><dd>每行一条英文候选观点与对应原文。使用已有字段，跨段证据按原文顺序保存，并在 location 列出相关编号。</dd>
+            <dt>review.jsonl</dt><dd>逐段记下跳过或需要复核的内容与原因，比如型号不明、表头缺失、摘录无法定位。</dd>
+          </dl>
+          <div class="run-callout"><strong>第一轮怎么验收</strong>先核对 P029、T005.R03 和一条 FAQ。再检查每个正文块都有处理结果，每条候选句都能查回原文。重点找有没有把待机写成亮屏、把最高值写成实测值、把一个型号的结论套给另一个型号。</div>
+          <p class="run-note">GitHub 记录规则、Prompt 版本、少量样例、实测统计和错误修订。完整网页和批量结果留在本地。下次试跑再记录真实的候选数、漏拆和误拆情况。</p>
+        </div>
+      </div>
+    </div>
+    <div id="ls-standard">
     <div class="io"><b>输入</b><div id="ls-input"></div></div>
     <div class="io"><b id="ls-method"></b><div id="ls-operation"></div></div>
     <div class="io"><b>示例输出</b><div class="result" id="ls-output"></div></div>
     <div class="io"><b>怎么验收</b><div id="ls-check"></div></div>
+    </div>
     <div class="foot">
       <button type="button" id="ls-back">← 回看动画</button>
       <button type="button" class="solid" id="ls-continue">下一段 →</button>
     </div>
-    <div class="hint">执行说明 · 未调用外部模型，数字仅用于教学</div>
+    <div class="hint" id="ls-disclaimer">执行说明 · 未调用外部模型，数字仅用于教学</div>
   </section>
   <footer>
     <span>Lee Studio　/　GEO 研究与实战</span>

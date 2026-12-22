@@ -400,6 +400,35 @@
     const opt=document.createElement('option');opt.value=i;opt.textContent=two(i+1)+' / 07　'+titles[i];$('choose').append(opt);
     return btn;
   });
+  // Only the execution view reads the small, public example file. No inference or uploads.
+  let examples;
+  const modelButtons=Array.from($('models').children);
+  function selectExample(i){
+    modelButtons.forEach((btn,j)=>btn.setAttribute('aria-pressed',String(i===j)));
+    if(!examples)return;
+    const row=examples[i];
+    put('location',row.location);
+    put('passage',row.passage);
+    put('claim',row.claim);
+    put('json',JSON.stringify(row));
+    put('caution',i===0?'保留“待机”这个条件。把 72 小时当成一直亮屏的时间就改了原意。':'保留“没有说明”。从资料里看不出来，不能直接得出屏幕一定会关的结论。');
+  }
+  let loadingSample=false;
+  async function loadExample(){
+    if(examples||loadingSample||typeof fetch!=='function')return;
+    loadingSample=true;
+    try{
+      const response=await fetch('practice/01/candidates.example.jsonl');
+      if(!response.ok)throw Error('Missing example file');
+      const rows=(await response.text()).trim().split(/\r?\n/).map(line=>JSON.parse(line));
+      if(rows.length!==2||!rows.every((r,i)=>r.model===modelButtons[i].textContent&&r.passage&&r.claim&&r.location))throw Error('Missing example row');
+      examples=rows;
+      selectExample(modelButtons[1].getAttribute('aria-pressed')==='true'?1:0);
+    }catch{
+      put('passage','暂时无法加载样例。可点下方下载链接查看原文件。');
+    }finally{loadingSample=false}
+  }
+  modelButtons.forEach((btn,i)=>btn.onclick=()=>selectExample(i));
   function configure(){
     const z=clips[chapter];
     tabs.forEach((b,i)=>i===chapter?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
@@ -409,7 +438,12 @@
     for (const article of $('lessons').children) article.hidden=+article.dataset.unit!==chapter+1;
     document.title=two(chapter+1)+' '+titles[chapter]+' · '+(how?'执行过程':'演示交互')+' · Lee Studio';
     put('next',chapter===6?'回到 01 ↺':'下一段　'+two(chapter+2)+'　'+titles[chapter+1]+' →');
-    put('title',how?z[4]:z[2]);
+    const plan=how&&chapter===0;
+    $('plan').hidden=!plan;
+    $('standard').hidden=$('disclaimer').hidden=plan;
+    put('datum',plan?'Momcozy　/　网页快照与人工样例':'Momcozy 选购指南　/　模拟数据');
+    put('title',plan?'一篇英文文章，怎么拆成能查回原文的观点？':how?z[4]:z[2]);
+    if(plan)loadExample();
     put('input',z[5]);put('method',z[6]);put('operation',z[7]);put('check',z[9]);
     const out=$('output');out.replaceChildren();
     for(const r of z[8]){

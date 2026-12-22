@@ -4,11 +4,22 @@
 
 ## 第一章　构建共识语义场
 
-[演示交互](https://lllygkj33-creator.github.io/lee-studio/#lesson/01) 和 [执行过程](https://lllygkj33-creator.github.io/lee-studio/#practice/01) 共用 01 至 07 的步骤编号。每段有四幕，播完自动停住。示例中的产品场景、测试记录、模型输出和搜索排名均为教学模拟。
+[演示交互](https://lllygkj33-creator.github.io/lee-studio/#lesson/01) 和 [执行过程](https://lllygkj33-creator.github.io/lee-studio/#practice/01) 共用 01 至 07 的步骤编号。每段有四幕，播完自动停住。动画中的产品场景、测试记录、模型输出和搜索排名均为教学模拟。第 01 步的执行记录另外标注了真实快照与人工样例。
 
 - [index.html](index.html) 存放步骤下方的正文与图表结构。
 - [field-player.js](assets/field-player.js) 管理网址、动画、字幕和执行说明。[field-labs.js](assets/field-labs.js) 处理各段练习和图表计算。[field.css](assets/field.css) 管理样式。
 - 旧文章和搜索保存在[原站资料库](https://lllygkj33-creator.github.io/lee-studio/library.html#home)。原来的文章链接仍可打开。
+
+## 执行记录 01 · 提取独立英文观点
+
+[打开第 01 步](https://lllygkj33-creator.github.io/lee-studio/#practice/01) · [英文 Prompt](practice/01/prompt.txt) · [两行 JSONL 样例](practice/01/candidates.example.jsonl)
+
+**v0.1　清洗与格式试验**　使用 [Momcozy 监视器续航文章](https://momcozy.com/blogs/babycare/how-long-does-a-baby-monitor-battery-last) 的一份本地 HTML 快照，样本编号为 MC01-v1。网页可能更新。此处记录的是单份快照的结果。
+
+- 用 Beautiful Soup 选中正文，移除商品轮播及其中 5 张商品卡。121 个段落标签里有 82 个在表格内。保留 39 个普通段落（含 9 个 FAQ 回答）、23 条列表项和 5 张表的 19 条数据行。表头跟随每行。各类按阅读顺序分别从 1 编号，H2 和 H3 保留为上下文。
+- 从 P029 取两段短引文，手工编写两条英文候选句。分别验证原文片段唯一匹配、型号与来源字段、已有 JSONL 解析器兼容性。未跑整篇 GPT、NLI 或向量化，未导入正式库。
+- 程序将目标块与必要上下文交给 GPT，要求一个目标对应一条处理结果，观点数可为零。模型只返回候选句和证据等中间信息。程序对照本地快照校验，补齐来源，输出每行一条观点的 JSONL。多段证据用 location 列出编号，passage 按原顺序拼接摘录。处理状态和异常原因单独记录，避免给导入器传入不支持的字段。
+- 下一轮固定版本和模型，抽查 P029、T005.R03、FAQ。核对所有目标块是否都有处理结果，再记录漏拆、误拆、待复核数量及修改理由。保留原文快照、来源信息、正文块、逐次返回和审阅记录在本机，公开仓库只放说明与少量样例。
 
 ## 在 GitHub 向资料库发布交互文章
 

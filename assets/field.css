@@ -189,3 +189,56 @@ body{margin:0;background:#fff}
  #ls-film .pace label{min-height:34px}
  #ls-film #ls-continue{white-space:normal;max-width:100%}
 }
+
+/* Chapter 01 execution notes */
+#ls-plan{line-height:1.85;overflow-wrap:anywhere}
+#ls-plan .run-intro{display:flex;align-items:baseline;justify-content:space-between;gap:6px 15px;flex-wrap:wrap;margin:20px 0 8px;color:var(--quiet);font-size:14px}
+#ls-plan .run-intro strong{color:var(--blue)}
+#ls-plan .goal{font-weight:550;font-size:18px;margin:4px 0 19px}
+#ls-plan .run-row{display:grid;grid-template-columns:18% minmax(0,1fr);border-top:1px solid var(--line);padding:24px 0;gap:16px}
+#ls-plan .run-key{font-size:15px;color:var(--blue);font-weight:650;padding-top:2px}
+#ls-plan .run-row>div+div{max-width:825px}
+#ls-plan h2{font-size:22px;line-height:1.45;margin:0 0 14px}
+#ls-plan h3{font-size:18px;margin-top:22px}
+#ls-plan p{margin:10px 0}
+#ls-plan .run-note{font-size:14px;color:var(--quiet)}
+#ls-plan a,#ls-plan summary{color:#1744db;cursor:pointer;font-weight:570;text-decoration:underline;text-underline-offset:4px}
+#ls-plan .run-file{display:inline-block;font-size:15px;padding:6px 0}
+#ls-plan code,#ls-plan dt,#ls-plan pre,#ls-location{font:14px/1.7 ui-monospace,monospace}
+#ls-plan code{background:#eff3ff;padding:2px 5px}
+#ls-plan .block-counts{display:grid;grid-template-columns:repeat(3,1fr);margin:20px 0 12px;line-height:1.5;font-size:14px}
+#ls-plan .block-counts strong{font-size:30px;display:block;color:var(--blue)}
+#ls-plan .block-counts div:nth-child(2) strong{color:#117465}
+#ls-plan .block-counts div:last-child strong{color:#536286}
+#ls-plan .block-bar{display:grid;grid-template-columns:39fr 23fr 19fr;height:13px;gap:2px}
+#ls-plan .block-bar span{background:var(--blue)}
+#ls-plan .block-bar span+span{background:#118575}
+#ls-plan .block-bar span:last-child{background:#596786}
+#ls-plan .run-ids{display:grid;grid-template-columns:auto 1fr;gap:0 16px;margin:16px 0;font-size:15px}
+#ls-plan .run-ids>*{border-top:1px solid var(--line);margin:0;padding:9px 0}
+#ls-plan dt{color:#1644da;font-weight:600}
+#ls-plan .run-callout{background:#f2f6ff;padding:14px 20px;border-left:3px solid var(--blue);margin:16px 0}
+#ls-plan .run-callout strong{display:block;color:var(--blue);font-size:15px}
+#ls-plan .run-sample{border:1px solid #dae1f1;padding:20px 24px;margin:16px 0}
+#ls-models{display:flex;gap:7px}
+#ls-models button{border:1px solid #d3dbeb;padding:6px 22px}
+#ls-models button[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}
+#ls-location{display:block;color:var(--quiet);margin:15px 0 6px}
+#ls-example b{color:#143fc7;font-size:14px}
+#ls-plan #ls-example p{font-size:17px;line-height:1.65;margin:3px 0 12px}
+#ls-caution:not(:empty){background:#eaf8f2;color:#085438;border-left:3px solid #0b8258;padding:10px 15px;margin:12px 0;font-size:15px}
+#ls-plan pre{white-space:pre-wrap;word-break:break-word;background:#f5f7fc;padding:14px}
+#ls-plan details{font-size:14px}
+#ls-plan details summary{padding:5px 0}
+@container(max-width:760px){
+ #ls-plan .run-row{grid-template-columns:minmax(0,1fr);gap:5px;padding:16px 0}
+ #ls-plan .goal{font-size:16px}
+ #ls-plan h2{font-size:20px}
+ #ls-plan .run-sample,#ls-plan .run-callout{padding:12px}
+ #ls-plan .run-ids{gap:0 8px}
+ #ls-plan .artifacts{grid-template-columns:1fr}
+ #ls-plan .artifacts dd{border-top:none;padding:0 0 12px}
+ #ls-plan .artifacts dt{padding-bottom:3px}
+ #ls-plan .artifacts br{display:none}
+ #ls-plan .artifacts dt:first-child{white-space:pre-line}
+}
