@@ -1,0 +1,37 @@
+---
+title: "第十三节：证据权重与支持度、冲突度，哪份资料更能证明这 40%？"
+section: alignment
+order: 13
+layout: none
+---
+{% raw %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第十三节：证据权重与支持度、冲突度，哪份资料更能证明这 40%？ · Lee Studio</title>
+<script>if(self!==top)document.documentElement.classList.add('embedded')</script>
+<link rel="stylesheet" href="../assets/reading.css">
+<link rel="stylesheet" href="../assets/verification.css?v=1">
+<script defer src="../assets/verification.js?v=1"></script>
+</head>
+<body><header><a href="../#alignment" target="_top">← Lee Studio · 语义对齐与筛选</a><h1>第十三节：证据权重与支持度、冲突度，哪份资料更能证明这 40%？</h1></header>
+<main>
+<p class="lead">写手给你看了用户评论、技术资料、售后工单和实验表。前三份都提到隔墙问题，实验表写着“从 20 米变成 12 米”。如果只能留一份材料解释那 40%，你会留哪份？</p>
+<p class="note">Lee Studio · S2 教学模拟。品牌场景、资料、模型输出与参数均为示例，未运行真实模型，不代表实测或产品推荐。</p>
+<p>拿到 W1 的原始记录，就可以算出（20 − 12）÷ 20 = 40%。Reddit 评论能解释用户在担心什么，技术资料能解释墙体有什么影响，售后工单能帮你追查问题。只有原表给出了这次测量的两个读数。</p>
+<div class="call"><b>第十二节问</b>　这段原文能支持我写的这句话吗？<br><b>这一节问</b>　把它和别的材料放在一起，它该占多少？</div><h2>同一份材料，为什么分量会变？</h2>
+<p>先问三个问题。谁测的，能追到原始读数吗？记录还适用于当前版本吗？测的是同一型号和同一个场景吗？这三个问题分别对应权威性、时效性和相关性。</p>
+<div class="lab"><b>只换实验材料，另外三份先不动</b><div class="pick" id="changeSource"></div><p id="factor"></p><div id="share"></div><div class="box" id="sourceNote" aria-live="polite"></div><small>这里把三项相乘，演示分量怎么变。具体参数由课程设定。下面回到 W1 原表单独试算。</small></div>
+<h2>把实验表拿走，算出的支持度还剩多少？</h2>
+<p>先用第十二节的四份材料。你也可以拿掉实验表，再换成有一张相反复核单的情况。</p>
+<div class="lab"><b>待核对的观点 · W1 中，隔两堵墙后的最远连接距离缩短了 40%</b><div class="pick" id="weights"></div><div id="proofRows"></div><div id="proofSum"></div><div class="box" id="proofText" aria-live="polite"></div>
+<details><summary>把每个乘法展开看</summary><p id="weightMath"></p><p>原表的分量是 6，其余三份合计 4。它占 6 ÷ 10 = 60%。支持概率为 97%，所以对整体支持度贡献了 0.60 × 0.97 = 0.582。显示值有四舍五入。</p></details></div>
+<h2>59.1% 是什么意思？</h2>
+<p>它是四份材料按分量合起来的支持度。40% 是距离变化，97% 是原表这一对句子的模拟支持概率。用错一列，结论就变了。</p><p>同样的方法再算一遍冲突度。<b>一份材料说不清，不等于它在反驳你。</b>所以把支持和冲突分别记下来，中立部分保留。下一步还要看，给 AI 同一批资料，结论会不会反复变。</p><p>想起第五节了吗？那时按搜索排名给文章分量，这次按证据条件给原文分量。两次都用加权求和，但排名高的文章未必能证明 W1 的具体数字。</p>
+<p><a href="../#yg-evidence-weights" target="_top">同步阅读 YG · 证据权重与支持度、冲突度</a></p><p><a href="../#evidence-check" target="_top">← 多源证据检索与验证</a></p><p><a href="../#semantic-entropy" target="_top">语义熵 →</a></p>
+</main>
+<footer><a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener noreferrer">专利 CN121764975B · 实施例 1，S2</a><a href="../#process/13" target="_top">GEO 内容生产过程 · 13</a></footer>
+</body></html>
+{% endraw %}

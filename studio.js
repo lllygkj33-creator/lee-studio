@@ -27,9 +27,12 @@ function row(d){
   return '<a class="row" href="#'+d.id+'">'+icon('file')+'<span>'+escapeText(d.title)+'</span><small>'+labels[d.section]+'　'+new Date(d.date).toLocaleDateString('zh-CN')+'</small></a>';
 }
 const emptyArt='<svg aria-hidden="true" viewBox="0 0 48 38" shape-rendering="crispEdges"><path fill="#2455ff" d="M6 10h12v2h3v2h19v18H6zM3 20h2v2H3zm34-17h2v3h3v2h-3v3h-2V8h-3V6h3zM12 3h2v2h-2zm31 13h2v2h-2z"/><path fill="#81baff" d="M9 32h31v2H9zM12 8h16v2h2v2h2v12H12zM4 6h2v2H4zm18-4h2v2h-2z"/><path fill="white" d="M14 10h13v4h4v8H14z"/><path fill="#81baff" d="M16 14h9v1H16zm0 3h12v1H16zM8 19h12v-2h20v14H8z"/><path fill="#2455ff" d="M6 20h15v-2h21v6h-1v5h-1v3H6z"/><path fill="white" d="M11 24h7v1h-7z"/></svg>';
+function sectionDocs(id){
+  return docs.filter(d=>d.section===id).sort((a,b)=>a.order-b.order);
+}
 function library(){
   const home=route==='home', fav=route==='favorites';
-  const list=docs.filter(d=>home||(fav?d.star:d.section===route));
+  const list=home?docs:fav?docs.filter(d=>d.star):sectionDocs(route);
   const heading=home?'最新发布':fav?'我的收藏':labels[route];
   main.innerHTML=(home?'<div class="hero"><canvas aria-hidden="true"></canvas><h1>Lee <span>Studio</span></h1><p>GEO 研究与实战</p></div>':'<h1>'+heading+'</h1>')+
     '<div class="line section"><h2>'+(home?heading:'文档 · '+list.length)+'</h2><div class="tools">'+tool('list','列表视图','list',!grid)+tool('grid','网格视图','grid',grid)+'</div></div><div id="entries"></div>';
@@ -150,7 +153,7 @@ function renderDirectory(){
   if(!visible)return;
 
   tree.setAttribute('aria-label',labels[section]+'文章目录');
-  const articles=docs.filter(item=>item.section===section);
+  const articles=sectionDocs(section);
   tree.innerHTML='<div class="line">文章目录</div>';
   if(!articles.length){
     tree.insertAdjacentHTML('beforeend','<small>'+(failed?'目录加载失败':'暂无文章')+'</small>');

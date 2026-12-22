@@ -1,0 +1,43 @@
+---
+title: "第十五节：观点可靠性计算，这条推荐能写进 Buying Guide 吗？"
+section: alignment
+order: 15
+layout: none
+---
+{% raw %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第十五节：观点可靠性计算，这条推荐能写进 Buying Guide 吗？ · Lee Studio</title>
+<script>if(self!==top)document.documentElement.classList.add('embedded')</script>
+<link rel="stylesheet" href="../assets/reading.css">
+<link rel="stylesheet" href="../assets/verification.css?v=1">
+<script defer src="../assets/verification.js?v=1"></script>
+</head>
+<body><header><a href="../#alignment" target="_top">← Lee Studio · 语义对齐与筛选</a><h1>第十五节：观点可靠性计算，这条推荐能写进 Buying Guide 吗？</h1></header>
+<main>
+<p class="lead">同一款监视器，普通两居室有多次实测，三层别墅只找得到零散评论。两篇选购指南，都能把它放进首选名单吗？</p>
+<p class="note">Lee Studio · S2 教学模拟。品牌场景、资料、模型输出与参数均为示例，未运行真实模型，不代表实测或产品推荐。</p>
+<p>先看你手上的证据支持多少、反驳多少。关键依据有多少得到了强证据支撑？换几次写法，结论会变吗？把这四个信号放在一起，才轮到算可靠性 R。</p>
+<h2>先选一套房子，再看哪条推荐站得住</h2>
+<p>从“三层别墅”切换到“普通两居室”。最后点“原始分 4 的例子”，看看 4 怎么变成 0.982。拖动滑块可调整输入。支持与冲突合计最多为 1，超出时另一项会跟着调整。</p>
+<div class="lab"><b>同一款监视器 · 三组输入</b><div class="pick" id="reliability"></div><label class="slider">支持度<input id="support" type="range" min="0" max="100" value="45"><b id="supportV"></b></label><label class="slider">冲突度<input id="conflict" type="range" min="0" max="100" value="35"><b id="conflictV"></b></label><label class="slider">证据覆盖率<input id="coverage" type="range" min="0" max="100" value="30"><b id="coverageV"></b></label><label class="slider">语义熵<input id="uncertainty" type="range" min="0" max="100" value="80"><b id="uncertaintyV"></b></label>
+<div class="box"><b>① 加权打分</b><p>支持 × 4 − 冲突 × 3 + 覆盖 × 2 − 熵 × 2</p><strong id="sumLine"></strong><p id="scale"></p></div>
+<b>② 用 Sigmoid 把分数换到 0 和 1 之间</b><div id="scoreBox" aria-live="polite"></div>
+<small>两种住宅使用相同的示范系数。第三组专门讲函数本身，跳过前两组的平移和缩放。系数、输入、覆盖率都为教学假设，未经真实样本校准。</small>
+<details><summary>③ 加上第十一节的新颖性，预览单句有效增益</summary><label class="slider">新颖性<input id="novel" type="range" min="0" max="100" value="90"><b id="novelV"></b></label><p id="gainNote"></p><small>只改新颖性时，可靠性保持不变。通过其他审核是计分前提，涉嫌硬冲突要单独处理。</small></details></div>
+<h2>Sigmoid 和 Softmax 有什么关系？</h2>
+<p>我们可以同时相信几条观点，各自分数都很高。NLI 里，同一句话的支持、中立、冲突却要分完同一份概率。试着拖动下面的原始分。</p>
+<div class="lab"><b>把另一个选项固定为 0</b><label class="slider">原始分 z<input id="dial" type="range" min="-5" max="5" value="4"><b id="dialV"></b></label><b>Sigmoid · 单独看一条</b><div id="sig"></div><b>Softmax · 两项合计 100%</b><div id="soft"></div><div class="box" id="sigEq"></div>
+<details><summary>为什么两边第一项始终相等？</summary><p>Sigmoid(z) = 1 ÷ (1 + e<sup>−z</sup>)。分子分母都乘 e<sup>z</sup>，就变成 e<sup>z</sup> ÷ (e<sup>z</sup> + e<sup>0</sup>)。这正好是 Softmax([z, 0]) 的第一项。</p></details></div>
+<details class="extra"><summary>回到第十二节，三个选项又怎么算？</summary><p>NLI 里支持、中立、冲突的原始分为 4、1、0，Softmax 之后分别约为 93.6%、4.7%、1.7%。换成三条独立观点，原始分分别为 4、3、2，逐条做 Sigmoid 约为 0.982、0.953、0.881。三个可靠性分数可以同时很高。</p></details>
+<h2>哪个场景更值得推荐？</h2>
+<p>用默认示例按两位小数试算，三层别墅的选题更新颖，0.90 × 0.32 ≈ 0.288。两居室的新颖性只有 0.60，但 0.60 × 0.95 ≈ 0.570。预览会用未舍入的 R，所以末位略有差异。</p>
+<p>编辑可以优先核实两居室这条推荐。三层别墅先补跨楼层测试。算出 0.95，只代表在这套设定下分数较高，不能承诺 95% 的消费者都会满意。</p><p>回到第十二节，你会看到另一组系数。那时为了单看证据变化，覆盖与稳定性的影响保持固定。这里把四项都展开。正式使用前要用人工核验的样本检查系数和门槛。</p>
+<p><a href="../#yg-reliability" target="_top">同步阅读 YG · 观点可靠性计算</a></p><p><a href="../#semantic-entropy" target="_top">← 语义熵</a></p><p><a href="../#macro-novelty" target="_top">宏观语义新颖性 →</a></p>
+</main>
+<footer><a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener noreferrer">专利 CN121764975B · 实施例 1，S2</a><a href="../#process/15" target="_top">GEO 内容生产过程 · 15</a></footer>
+</body></html>
+{% endraw %}

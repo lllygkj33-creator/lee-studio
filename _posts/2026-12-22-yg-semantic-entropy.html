@@ -1,0 +1,40 @@
+---
+title: "第十四步：语义熵，五次都说不知道，为什么熵还是零？"
+section: yg
+order: 14
+layout: none
+---
+{% raw %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第十四步：语义熵，五次都说不知道，为什么熵还是零？ · Lee Studio</title>
+<script>if(self!==top)document.documentElement.classList.add('embedded')</script>
+<link rel="stylesheet" href="../assets/reading.css">
+<link rel="stylesheet" href="../assets/verification.css?v=1">
+<script defer src="../assets/verification.js?v=1"></script>
+</head>
+<body><header><a href="../#yg" target="_top">← Lee Studio · YG 门控方法解读</a><h1>第十四步：语义熵，五次都说不知道，为什么熵还是零？</h1></header>
+<main>
+<p class="lead">同一批材料交给 GPT 五次。五篇的标题、句式、段落全变了，最后却都说“缺少跨楼层实测”。在我们这个小实验里，语义熵是零。为什么？</p>
+<p class="note">Lee Studio · S2 教学模拟。品牌场景、资料、模型输出与参数均为示例，未运行真实模型，不代表实测或产品推荐。</p>
+<p>专利在相同任务与上下文下，通过不同生成设置或提示变体得到多份候选文档，再比较核心主张与逻辑。用 NLI 或语义相似度把意思相同的放在一起，最后查看各组占比。这里缩小到一个重要推荐问题，让你手动分组。</p>
+<div class="call"><b>每次问同一个问题</b><br>已知空旷距离 300 米、混凝土可能削弱信号。根据这些资料，能否推荐这款监视器用于三层别墅？请说明依据和缺少的信息。</div>
+<h2>换五个答案，看看结论稳不稳</h2>
+<p>先点“都推荐”，再点“都不推荐”和“都说资料不足”。也可以直接点任一回答，单独改变那一次的结论。</p>
+<div class="lab"><b>五次独立回答 · 同样的资料与问题</b><div class="pick" id="runs"></div><div class="answers" id="answers"></div><div id="clusters"></div>
+<div class="box" aria-live="polite"><strong id="entropy"></strong><p id="recommend"></p></div>
+<details><summary>为什么低熵也可能完全答错？展开看分组计算</summary><p>这里固定三个可能结论，每组人数除以 5。若五次都落在同一组，那个比例是 1，熵为 0。分布越均匀，熵越高。</p><p id="entropyMath"></p><small>分母固定为 log₂(3)，方便比较这三类结果。五次和三类都是本站的演示设定。完整文档可形成更多语义组。</small></details></div>
+<h2>看结论有没有变，别数句子出现了几次</h2>
+<p>“隔墙后缩短四成”和“同一次测试从 20 米到 12 米”表达的核心结果一致。五种写法可以放进同一组。若一版根本没提这项测试，先记作遗漏，不能据此断定它反对 40%。</p>
+<p>“三层别墅一律适合”和“只有木结构且已实测的住宅才考虑”，即使都出现“适合”，范围也不同。正式审核需要保留这些条件。</p>
+<details class="extra"><summary>再看一个例子 · 同样五次回答，数字能不能对上？</summary><p>一组回答用了“40%”“四成”“20 米变成 12 米”等说法。核对型号和测试条件都相同后，可以归到一起。另一组回答分别是“40%”“20%”“60%”“几乎没有影响”“无法确定”。这里要追查数字来自哪份记录。五次答案出现五种结论，不能沿用上面三类推荐的分母。</p></details>
+<h2>用闭源 GPT，分歧大时我们能改什么？</h2>
+<ol><li>把五份答案里引用的资料标出来。有人用空旷距离替代室内结果，就补查楼板材质、接收器位置和跨层实测。</li><li>让模型标明出处、适用条件和未知项。固定任务和资料再独立回答，别把上次答案塞进下一次提问。</li><li>仍说不清就暂缓推荐。结果稳定地不适合，也应接受这个结论。别只保留对品牌有利的回答。</li></ol><p>专利把文档级语义熵作为全局不确定性惩罚。拿推荐句重复提问是 Lee Studio 为节省成本设计的局部检查，它不能代替文档级指标。稳定性仍需和第十三步的外部证据一起看。</p>
+<p><a href="../#semantic-entropy" target="_top">回到课程 · 语义熵</a></p><p><a href="../#yg-evidence-weights" target="_top">← 证据权重与支持度、冲突度</a></p><p><a href="../#yg-reliability" target="_top">观点可靠性计算 →</a></p>
+</main>
+<footer><a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener noreferrer">专利 CN121764975B · 实施例 1，S2</a><a href="../#process/14" target="_top">GEO 内容生产过程 · 14</a></footer>
+</body></html>
+{% endraw %}

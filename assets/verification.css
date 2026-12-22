@@ -1,0 +1,40 @@
+.lab{font-variant-numeric:tabular-nums;line-height:1.65}
+.lab button{appearance:none;cursor:pointer;border-radius:0;border:1px solid #1113;background:white;color:#111;padding:9px 12px;font:inherit;font-size:14px;line-height:1.45}
+.lab button:hover{border-color:var(--blue)}
+.lab button[aria-pressed=true]{color:white;background:var(--blue);border-color:var(--blue)}
+.pick{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 16px}
+.lab .box{background:white;padding:12px;margin:12px 0;border-left:3px solid var(--blue)}
+.lab strong,.lab summary,.guide strong{color:var(--blue)}
+.lab summary{cursor:pointer;font-size:14px}
+.lab details{margin-top:15px}
+.lab table{margin:12px 0;font-size:14px}
+.lab th,.lab td{vertical-align:middle;padding:9px 5px}
+.lab td:first-child{width:auto}
+.lab input[type=range]{width:100%;height:24px;min-width:40px}
+.lab .slider{display:grid;grid-template-columns:minmax(78px,auto) 1fr 55px;gap:10px;font-size:14px}
+.slider b{text-align:right}
+.stripe{display:grid;grid-template-columns:95px 1fr 62px;gap:8px;align-items:center;margin:10px 0;font-size:14px}
+.stripe i,.track{display:block;background:#2455ff15;height:11px}
+.stripe em,.track i{display:block;height:100%;background:var(--blue)}
+.stripe b{text-align:right}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.tiles>div{background:white;padding:12px;border-top:2px solid var(--blue)}
+.tiles strong{font-size:23px;line-height:1.5;display:block}
+.lab .answers{display:grid;gap:5px;margin:10px 0}
+.lab .answers button{display:grid;grid-template-columns:24px 1fr auto;gap:6px;align-items:center;text-align:left}
+.answers b{color:var(--blue)}
+.track{margin:4px 0;min-width:30px;height:6px}
+.track.old i{background:#111}
+.lab .track+span{font-size:13px}
+.lab .tight{font-size:14px}
+details.extra>summary{color:var(--blue);cursor:pointer}
+@media(max-width:500px){
+.lab td,.lab th{font-size:13px;padding:7px 3px}
+.lab button{padding:8px}
+.tiles{gap:6px}
+.tiles>div{padding:8px}
+.tiles strong{font-size:19px}
+.stripe{grid-template-columns:80px 1fr 56px}
+.lab .answers button{grid-template-columns:18px 1fr}
+.answers b{grid-column:2}
+}

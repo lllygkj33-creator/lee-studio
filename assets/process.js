@@ -26,9 +26,9 @@ const showProduction=(()=>{
     ['在 Excel 选中 C 列再冻结窗格，就能保留前两列。',[0,0,10]]
   ];
   const axes=['横向空间','观看角度','表格操作'];
-  const stages=[1,2,3,4,5,6,7,'draft',8,9,10,11,12,'review'];
-  const titles=['目标查询 Query','SERP Top N 文档采集','正文清洗与段落提取','原子化观点句分解','语义向量化','排名衰减权重','共识语义场','找缺口、写初稿、拆新句','意图一致性过滤','候选文章语义对齐','识别冗余、冲突与新增观点','残差新颖性计算','多源证据检索与验证','查证、改稿与发布判断'];
-  const defaults=()=>({n:2,clean:0,axis:0,decay:0.7,mode:'macro',candidate:0,frozen:0,write:0,checkQuery:0,audit:0,evidence:0,
+  const stages=[1,2,3,4,5,6,7,'draft',8,9,10,11,12,13,14,15,16,'review'];
+  const titles=['目标查询 Query','SERP Top N 文档采集','正文清洗与段落提取','原子化观点句分解','语义向量化','排名衰减权重','共识语义场','找缺口、写初稿、拆新句','意图一致性过滤','候选文章语义对齐','识别冗余、冲突与新增观点','残差新颖性计算','多源证据检索与验证','证据权重与支持度、冲突度','语义熵','观点可靠性计算','宏观语义新颖性','查证、改稿与发布判断'];
+  const defaults=()=>({n:2,clean:0,axis:0,decay:0.7,mode:'macro',candidate:0,frozen:0,write:0,checkQuery:0,audit:0,evidence:0,sourceSet:0,variants:0,confidence:0,excel:0,
     macro:0,micro:0,topic:0,temp:0.3,epsilon:0.01,paragraph:[0,0,0]});
   let state=defaults();
   const percent=x=>(100*x).toFixed(1)+'%';
@@ -335,6 +335,35 @@ const showProduction=(()=>{
         note('核对操作见 '+source(2)+'。反馈和笔记均为虚构。')+
         note('<a href="#evidence-check">第十二节 · 用 Momcozy 查四个资料库</a>　<a href="#yg-evidence-check">YG 第十二步</a>'),
         '保留每段证据的来源、原文，以及支持、中立、冲突三项概率。接下来再考虑每段证据的权重。'];
+    }
+    case 13:{
+      const full=state.sourceSet===0;
+      return ['用户反馈能证明 Excel 的操作吗？','模拟核查“选 C 列冻结后可保留前两列”。反馈只描述痛点，软件说明写了操作结果。',
+        choices('sourceSet',[[0,'说明和反馈'],[1,'仅用户反馈']])+
+        field('支持度',full?'说明占 80%，支持概率 95%。反馈占 20%，支持概率 5%。合计 0.8 × 95% + 0.2 × 5% = 77%。':'只剩反馈，权重变成 100%，支持度也只有 5%。')+
+        field('冲突度','假设两段的冲突概率都是 1%，两种组合的加权冲突度都为 1%。')+note('<a href="#evidence-weights">第十三节 · 证据权重与支持度、冲突度</a>　<a href="#yg-evidence-weights">YG 第十三步</a>'),
+        '保留支持度和冲突度。用户遇到问题，不代表某个操作一定解决它。'];
+    }
+    case 14:{
+      return ['横向滚动多，一定得换显示器吗？','同样的使用场景，问五次。看看核心结论是否稳定。',
+        choices('variants',[[0,'看法分散'],[1,'都说资料不足']])+
+        field('模拟回答',state.variants?'五次都说还缺当前缩放和列宽，熵为零，但仍不能推荐换屏。':'两次说换，一次说不换，两次说先试冻结。分歧明显，需要补充任务条件。')+note('<a href="#semantic-entropy">第十四节 · 语义熵</a>　<a href="#yg-semantic-entropy">YG 第十四步</a>'),
+        '把分歧及缺失的条件记下来。回答一致也需要查证。'];
+    }
+    case 15:{
+      const z=state.confidence?2:-1;
+      return ['有多少把握推荐这台屏幕？','假设证据和稳定性已经加权，下面只演示最后一步换算。',
+        choices('confidence',[[0,'没有任务实测'],[1,'补入同表对照测试']])+
+        field('模拟可靠性','z = '+z+'，Sigmoid(z) ≈ '+(1/(1+Math.exp(-z))).toFixed(3))+note('<a href="#reliability">第十五节 · 观点可靠性计算</a>　<a href="#yg-reliability">YG 第十五步</a>'),
+        '原始分是教学设定。用校验过的门槛筛选可靠的新观点。'];
+    }
+    case 16:{
+      const scene=state.excel;
+      return ['新稿给 Excel 用户补了什么？','另取一个固定样本，只看规格和实际办公两类，旧库为 80% 和 20%。',
+        choices('excel',[[0,'继续讲规格'],[1,'补实测场景']])+
+        bars(['产品规格','办公实测'],scene?[.2,.8]:[.8,.2])+
+        field('有效新增分布与旧库的差异',scene?'JSD ≈ 0.278。新增观点集中在相同缩放下的可视列数和横向滚动次数。':'JSD = 0。两边的比例一样，单条数据仍可能有新意。')+note('<a href="#macro-novelty">第十六节 · 宏观语义新颖性</a>　<a href="#yg-macro-novelty">YG 第十六步</a>'),
+        '只比较核实过的新观点与旧库。进一步要问，这些观点是否补上了原来没讲清的关系。'];
     }
     case 'review':{
       const check=[

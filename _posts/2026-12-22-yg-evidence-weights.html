@@ -1,0 +1,37 @@
+---
+title: "第十三步：证据权重与支持度、冲突度，同样是支持，为什么分量不同？"
+section: yg
+order: 13
+layout: none
+---
+{% raw %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第十三步：证据权重与支持度、冲突度，同样是支持，为什么分量不同？ · Lee Studio</title>
+<script>if(self!==top)document.documentElement.classList.add('embedded')</script>
+<link rel="stylesheet" href="../assets/reading.css">
+<link rel="stylesheet" href="../assets/verification.css?v=1">
+<script defer src="../assets/verification.js?v=1"></script>
+</head>
+<body><header><a href="../#yg" target="_top">← Lee Studio · YG 门控方法解读</a><h1>第十三步：证据权重与支持度、冲突度，同样是支持，为什么分量不同？</h1></header>
+<main>
+<p class="lead">第十二步把四段原文交给了你。模型说其中一段很支持新稿，另外三段都没法证明具体数字。现在要解决的问题是，每段话该占多大分量？</p>
+<p class="note">Lee Studio · S2 教学模拟。品牌场景、资料、模型输出与参数均为示例，未运行真实模型，不代表实测或产品推荐。</p>
+<p>在专利的 S2 里，每段证据带着两类数字往下走。一类是 NLI 给的支持、中立和冲突概率。另一类是我们分给这段材料的权重。概率回答“它说了什么”，权重回答“这次核对有多看重它”。</p>
+<p>比如某篇论文解释了无线信号为什么衰减。作者很权威，可论文没测过 W1。它在这个问题上的相关性和支持概率都可能有限。</p><h2>同一份材料，为什么分量会变？</h2>
+<p>先问三个问题。谁测的，能追到原始读数吗？记录还适用于当前版本吗？测的是同一型号和同一个场景吗？这三个问题分别对应权威性、时效性和相关性。</p>
+<div class="lab"><b>只换实验材料，另外三份先不动</b><div class="pick" id="changeSource"></div><p id="factor"></p><div id="share"></div><div class="box" id="sourceNote" aria-live="polite"></div><small>这里把三项相乘，演示分量怎么变。具体参数由课程设定。下面回到 W1 原表单独试算。</small></div>
+<h2>把实验表拿走，算出的支持度还剩多少？</h2>
+<p>先用第十二节的四份材料。你也可以拿掉实验表，再换成有一张相反复核单的情况。</p>
+<div class="lab"><b>待核对的观点 · W1 中，隔两堵墙后的最远连接距离缩短了 40%</b><div class="pick" id="weights"></div><div id="proofRows"></div><div id="proofSum"></div><div class="box" id="proofText" aria-live="polite"></div>
+<details><summary>把每个乘法展开看</summary><p id="weightMath"></p><p>原表的分量是 6，其余三份合计 4。它占 6 ÷ 10 = 60%。支持概率为 97%，所以对整体支持度贡献了 0.60 × 0.97 = 0.582。显示值有四舍五入。</p></details></div>
+<h2>59.1% 是什么意思？</h2>
+<p>它是四份材料按分量合起来的支持度。40% 是距离变化，97% 是原表这一对句子的模拟支持概率。用错一列，结论就变了。</p><p>同样的方法再算一遍冲突度。<b>一份材料说不清，不等于它在反驳你。</b>所以把支持和冲突分别记下来，中立部分保留。下一步还要看，给 AI 同一批资料，结论会不会反复变。</p><div class="call"><b>对应专利 S2</b><br>把每条证据的原始分量除以所有有效证据的总分量，得到归一化权重。用它分别加权支持概率和冲突概率，就得到 Sup 和 Con。若没有任何有效证据，标记待补证，不给空集合硬算比例。</div>
+<p><a href="../#evidence-weights" target="_top">回到课程 · 证据权重与支持度、冲突度</a></p><p><a href="../#yg-evidence-check" target="_top">← 多源证据检索与验证</a></p><p><a href="../#yg-semantic-entropy" target="_top">语义熵 →</a></p>
+</main>
+<footer><a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener noreferrer">专利 CN121764975B · 实施例 1，S2</a><a href="../#process/13" target="_top">GEO 内容生产过程 · 13</a></footer>
+</body></html>
+{% endraw %}

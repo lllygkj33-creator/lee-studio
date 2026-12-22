@@ -1,0 +1,52 @@
+---
+title: "第十六步：宏观语义新颖性，EC-JSD 怎么比较两份语义分布？"
+section: yg
+order: 16
+layout: none
+---
+{% raw %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第十六步：宏观语义新颖性，EC-JSD 怎么比较两份语义分布？ · Lee Studio</title>
+<script>if(self!==top)document.documentElement.classList.add('embedded')</script>
+<link rel="stylesheet" href="../assets/reading.css">
+<link rel="stylesheet" href="../assets/verification.css?v=1">
+<script defer src="../assets/verification.js?v=1"></script>
+</head>
+<body><header><a href="../#yg" target="_top">← Lee Studio · YG 门控方法解读</a><h1>第十六步：宏观语义新颖性，EC-JSD 怎么比较两份语义分布？</h1></header>
+<main>
+<p class="lead">第十一步把一句话和旧库里最像的一句放在一起。现在把镜头拉远，把通过审核的新观点合起来，再和整批搜索结果比较。两次比较，用的是不同的尺。</p>
+<p class="note">Lee Studio · S2 教学模拟。品牌场景、资料、模型输出与参数均为示例，未运行真实模型，不代表实测或产品推荐。</p>
+<p>EC 是证据条件化。先按证据等条件筛选。JSD 是詹森–香农散度，负责比较两组比例。模型在前面已经帮忙读过句子，这一步拿分布直接计算，无需再训练一个“文章新颖性模型”。</p>
+<h2>换个产品，看编辑能补什么</h2>
+<p>先比较 Best Baby Monitors for Home Use 的两版全文。再切到 Best Travel Tripod for Beginners 和 Best Monitor for Excel，看看经过核验的新增内容可以是什么样。</p>
+<div class="lab"><b>黑色是 SERP 共识，蓝色是选中的稿件</b><div class="pick" id="macro"></div><div id="compare"></div><div id="brandNote" class="box" aria-live="polite"></div><small id="brandJSD"></small></div>
+<p>别人写得少，可能因为用户不关心。先看 Reddit、客服和售后有没有反复出现的具体问题，再决定要不要花钱做测试。把搜索缺口提前用于选题，是本站的编辑建议。</p>
+<h2>100 条观点，为什么只拿 20 条来比？</h2>
+<p>假设新稿里有 100 条。先排除 10 条离题的、50 条重复的、10 条触发硬冲突的，再排除 10 条可靠性不达标的。这里各组没有重复计算，最后留下 20 条。</p>
+<div class="call"><b>拿哪两边比？</b><br>旧的一边是第六节算出的 SERP 宏观分布。新的一边只用这 20 条合格观点。原稿保留的背景说明、重复参数和未经证实的猜测不进入这次计算。</div>
+<h2>回到第六节，一句话可以同时讲几个方向</h2>
+<p>“两堵混凝土墙让最远距离缩短 40%。”BGE 先把句子变成向量。再跟各类的代表向量比相似度，用 Softmax 等方法把分数变成占比。一条观点可以分给信号传输 50%、建筑结构 25%、产品性能 15%、住宅场景 10%。</p>
+<p>现在另开一个容易手算的小例子。只设“产品参数”和“住宅场景”两类。新稿只取三句，用可靠性做权重。原来四类的比例不用搬过来，SERP 和新稿都按同一套两类重新算。</p>
+<div class="lab"><b>旧库固定为 80% 参数、20% 场景</b><div class="pick" id="screen"></div><div id="rows"></div><p id="calc"></p><div id="dist"></div><div class="box" aria-live="polite" id="score"></div>
+<small>排除某句时，表里保留它原先的 R 供对照，计算中移除这条记录。这里省略可选的位置权重和分布平滑，用以 2 为底的对数。</small></div>
+<p>三句都通过时，A 给场景贡献 0.90 × 0.90 = 0.81，B 贡献 0.48，C 贡献 0.63。三项相加是 1.92，再除以总权重 2.40，场景占 80%。参数占剩下的 20%。</p>
+<h2>差了多少？拖动比例试一试</h2>
+<div class="lab"><b>保持旧库不动，改变新观点的分布</b><label class="slider">参数占比<input id="mix" type="range" min="0" max="100" value="20"><b id="mixV"></b></label><div class="box" id="mixNote" aria-live="polite"></div>
+<p>先拖到 80%，两边重合，JSD 为 0。再拖到 50%、20%、0%，分数依次约为 0.073、0.278、0.610。</p>
+<details><summary>为什么 80∶20 和 20∶80 会得出 0.278？</summary><p>先算两边的中间分布 M，得到 50∶50。分别量旧分布 P 和新分布 Q 离 M 多远，再取平均。JSD = [KL(P‖M) + KL(Q‖M)] ÷ 2。</p><p>这一组左右对称，两边各为 0.8 × log₂(0.8 ÷ 0.5) + 0.2 × log₂(0.2 ÷ 0.5) ≈ 0.278。两边平均还是 0.278。</p></details></div>
+<h2>只有 2 条能核实，另一篇有 28 条，分数能一样吗？</h2>
+<p>能。两篇各写 30 条场景观点。如果通过核验的 2 条和 28 条恰好形成相同的比例，两篇对同一旧库的 EC-JSD 就一样。编辑还得看证据、内容覆盖和实际解决了多少问题。别把 0.278 读成新增了 27.8% 的知识。</p>
+<table><thead><tr><th>视角</th><th>手里有什么</th><th>问什么</th></tr></thead><tbody>
+<tr><td>微观</td><td>第七节的旧观点句库</td><td>第十一节查一条新句和最像的旧句有多接近。</td></tr>
+<tr><td>宏观</td><td>第六节的整体比例</td><td>第十六节比较合格新观点和 SERP 的内容重心。</td></tr>
+<tr><td>结构洞</td><td>下一阶段的知识图谱</td><td>大家都谈了墙体和安装位置，谁解释了两者怎么关联？</td></tr>
+</tbody></table><p>至此 S2 完成。专利先按可靠性和可选位置权重重建条件分布，平滑后与共识分布计算 JSD。进入 S3 才抽取实体关系、寻找缺失的连接。分布差异大，不能直接断言已经填补了结构洞。</p>
+<p><a href="../#macro-novelty" target="_top">回到课程 · 宏观语义新颖性</a></p><p><a href="../#yg-reliability" target="_top">← 观点可靠性计算</a></p><p><a href="../#yg-consensus-field" target="_top">复习第六节 · 软分配</a></p><p><a href="../#yg-macro-micro" target="_top">复习第七节 · 宏观与微观</a></p><p><a href="../#yg-residual-novelty" target="_top">复习第十一节 · 单句差异</a></p>
+</main>
+<footer><a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener noreferrer">专利 CN121764975B · 实施例 1，S2</a><a href="../#process/16" target="_top">GEO 内容生产过程 · 16</a></footer>
+</body></html>
+{% endraw %}
