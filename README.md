@@ -2,12 +2,20 @@
 
 [打开网站](https://lllygkj33-creator.github.io/lee-studio/) · GEO 研究与实战
 
-## 在 GitHub 发布交互文章
+## 第一章　构建共识语义场
+
+[演示交互](https://lllygkj33-creator.github.io/lee-studio/#lesson/01) 和 [执行过程](https://lllygkj33-creator.github.io/lee-studio/#practice/01) 共用 01 至 07 的步骤编号。每段有四幕，播完自动停住。示例中的产品场景、测试记录、模型输出和搜索排名均为教学模拟。
+
+- [index.html](index.html) 存放步骤下方的正文与图表结构。
+- [field-player.js](assets/field-player.js) 管理网址、动画、字幕和执行说明。[field-labs.js](assets/field-labs.js) 处理各段练习和图表计算。[field.css](assets/field.css) 管理样式。
+- 旧文章和搜索保存在[原站资料库](https://lllygkj33-creator.github.io/lee-studio/library.html#home)。原来的文章链接仍可打开。
+
+## 在 GitHub 向资料库发布交互文章
 
 1. 复制 [交互文章模板](_templates/interactive.html) 的源码。模板本身不会出现在网站中。
 2. 在仓库首页选择 **Add file → Create new file**，文件名填 `_posts/YYYY-MM-DD-英文短名.html`，例如 `_posts/2026-12-21-source-coverage.html`。每篇使用不同的英文短名，避开 home、favorites 和下方栏目代号。
 3. 粘贴源码，修改顶部的 `title`、`section` 和 HTML 中的 `<title>`。将完整 HTML 放在 `{% raw %}` 与 `{% endraw %}` 之间，可以直接写 CSS、JavaScript、表单控件和图表。
-4. 将文件提交到 `main`。GitHub Pages 构建完成后，文章会自动出现在首页和所属栏目。
+4. 将文件提交到 `main`。GitHub Pages 构建完成后，文章会自动出现在资料库首页和所属栏目。
 
 | 栏目 | section |
 | --- | --- |
@@ -24,7 +32,7 @@
 
 面向熟悉 SEO、刚开始学语言模型的读者。用中文解释思路，查询、原始材料、候选句和模型输入采用英文，句法检查与原意核对只判断英文。把搜索词理解、句法分析和事实验证分开讲。第二组示范为 [依存句法分析](_posts/2026-12-21-dependency-check.html) 和 [YG 第二步](_posts/2026-12-21-yg-dependency.html)。
 
-沿 YG 专利执行顺序，共识语义场和语义对齐与筛选系列每写一节，就在「YG 门控方法解读」同步写一节独立 HTML，两篇互相链接，并从 [YG 总览](_posts/2026-12-21-yg-gate.html) 加入新节入口。实战篇示范怎么做，专利篇解释对应的权利要求和实施例，分清原文、示例参数和本站补充。第一组为 [观点提取与原子化](_posts/2026-12-21-atomic-claims.html) 和 [第一步：通过 Prompt 提取观点](_posts/2026-12-21-yg-prompt.html)。
+对照 YG 专利讲解时，分清专利原文、教学参数和本站补充。动画与执行说明共享同一份案例数据。
 
 - 开头先问一个读者会碰到的问题。像和同事聊天一样，用一两句话说明这一步要解决什么。先举例，再给术语。
 - 用同一个具体案例走完一节。把原文、AI 的回答和编辑的判断分清楚，标明改编、模拟数据和实际来源。

@@ -3,81 +3,218 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Lee Studio · GEO 研究与实战记录">
-<meta name="referrer" content="no-referrer">
-<title>Lee Studio · GEO 研究与实战</title>
-<link rel="stylesheet" href="studio.css?v=8">
+<meta name="description" content="Lee Studio · 通过七段可逐幕播放的动画，跟着一条英文测试记录构建共识语义场。">
+<title>构建共识语义场 · Lee Studio</title>
 <link rel="icon" href="mark.svg">
-<script defer src="landscape.js"></script>
-<link rel="stylesheet" href="assets/process.css?v=3">
-<script defer src="assets/process.js?v=9"></script>
-<script defer src="studio.js?v=11"></script>
+<link rel="stylesheet" href="assets/field.css?v=1">
+<script defer src="assets/field-player.js?v=1"></script>
+<script defer src="assets/field-labs.js?v=1"></script>
 </head>
 <body>
-<header>
-  <div class="bar wrap">
-    <button class="mobile" id="menu" hidden aria-controls="tree" aria-label="切换文章目录" aria-expanded="false" data-icon="menu"></button>
-    <a class="brand" href="#home"><img src="mark.svg" alt="" width="34" height="34">Lee Studio</a>
-    <button id="find" data-icon="search" aria-label="搜索文档"><span>搜索文档…</span><kbd>⌘ K</kbd></button>
-    <div class="utilities">
-      <a href="#favorites" data-icon="star" title="我的收藏" aria-label="我的收藏"></a>
-      <a href="https://github.com/lllygkj33-creator/lee-studio" target="_blank" rel="noopener noreferrer" aria-label="查看 GitHub 仓库" title="GitHub 仓库"><svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.69-1.29-1.69-1.06-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.39.97.1-.75.41-1.27.74-1.56-2.58-.3-5.29-1.29-5.29-5.74 0-1.27.45-2.31 1.2-3.13-.12-.29-.52-1.47.11-3.08 0 0 .98-.31 3.2 1.2a11 11 0 0 1 5.82 0c2.21-1.51 3.19-1.2 3.19-1.2.64 1.61.24 2.79.12 3.08.75.82 1.19 1.86 1.19 3.13 0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.16v3.16c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7"/></svg></a>
-    </div>
+<div id="ls-film">
+<main class="sf">
+  <div class="cap">
+    <a class="logo" href="./" aria-label="Lee Studio 首页"><svg width="23" height="23" viewBox="0 0 32 32" fill="#2455ff" aria-hidden="true"><path d="M1 1h10v20h20v10H1zM14 12h6v6h-6zm9-7h5v5h-5z"/></svg>Lee Studio</a>
+    <nav class="modes" aria-label="学习方式">
+      <button type="button" aria-pressed="true" id="ls-video">演示交互</button>
+      <button type="button" aria-pressed="false" id="ls-how">执行过程</button>
+    </nav>
   </div>
-  <nav class="wrap" aria-label="栏目">
-    <a href="#consensus">共识语义场</a><a href="#alignment">语义对齐与筛选</a><a href="#holes">结构洞</a><a href="#cases">案例</a><a href="#papers">论文解读</a><a href="#yg">YG 门控方法解读</a><a href="#process">GEO 内容生产过程</a>
-  </nav>
-</header>
-<div class="wrap layout">
-  <aside id="tree" hidden aria-label="文章目录"></aside>
-  <main></main>
+  <div class="topic"><span class="eyebrow">第一章　/　构建共识语义场</span><span class="datum">Momcozy 选购指南　/　模拟数据</span></div>
+  <nav class="chapters" id="ls-chapters" aria-label="七段动画"></nav>
+  <select id="ls-choose" aria-label="选择动画片段"></select>
+  <h1 id="ls-title" tabindex="-1"></h1>
+  <section id="ls-player" aria-label="分段动画">
+    <div id="ls-screen"><svg id="ls-drawing" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg></div>
+    <div class="subtitles" aria-live="polite" aria-atomic="true"><span id="ls-count"></span><span id="ls-say"></span></div>
+    <div class="controls">
+      <button class="play" id="ls-play" type="button">播放</button>
+      <button id="ls-replay" type="button"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 3V8H8M3 8a7 7 0 1 1 1 7"/></svg>重播</button>
+      <div class="seekrow">
+        <button type="button" id="ls-prev" aria-label="上一幕">‹</button>
+        <input type="range" min="0" max="4000" step="1" value="0" id="ls-seek" aria-label="当前片段进度">
+        <button type="button" id="ls-forward" aria-label="下一幕">›</button>
+      </div>
+      <button type="button" class="solid" id="ls-implement">看懂了，怎么做 →</button>
+    </div>
+    <div class="hint">
+      <span id="ls-time"></span>
+      <div class="pace"><span id="ls-state">每段结束后停住</span><label><input id="ls-stepwise" type="checkbox">每幕暂停</label></div>
+    </div>
+<div id="ls-lessons">
+<article id="lesson-01" data-unit="1">
+  <p class="label">01　观点提取与原子化</p>
+  <h2>为什么一段原文要拆成两条？</h2>
+  <p>想象你正在写 Momcozy 的夜间选购指南。读者只问“开着夜视，电池能撑多久？”你希望程序把 <b>9 小时和开启夜视</b>一起拿出来。只提取“12 小时、9 小时”，写稿时就很容易把两个数用反。</p>
+  <figure>
+    <figcaption>同一段原文，两个可以分别核实的结果</figcaption>
+    <div class="quote" lang="en"><b>A / P03</b> In T1, the battery powered the camera for <mark>12 hours with night vision off</mark> and <mark>9 hours with it on</mark>.</div>
+    <div class="split"><div><b>A1　关闭夜视</b><strong>12 小时</strong><p lang="en">In T1, the battery powered the camera for 12 hours with night vision off.</p></div>
+    <div><b>A2　开启夜视</b><strong>9 小时</strong><p lang="en">In T1, the battery powered the camera for 9 hours with night vision on.</p></div></div>
+    <small>A 是文章编号，P03 是第三段，T1 是测试编号。A1、A2 都保留了回到原文的路径。</small>
+  </figure>
+  <h3>哪一条能单独放进观点库？</h3>
+  <p>先把原文盖住。只读下面的一句话，你还知道测了什么、开关处于什么状态吗？</p>
+  <div class="switch list" id="extract" role="group" aria-label="比较三种提取结果">
+    <button lang="en">It lasted 9 hours.</button>
+    <button lang="en">In T1, the battery powered the camera for 9 hours with night vision on.</button>
+    <button lang="en">All cameras run for 9 hours with night vision on.</button>
+  </div>
+  <div class="feedback" id="extract-answer" aria-live="polite"></div>
+  <p>实际处理时，程序先给正文分段编号，去掉菜单、广告和重复页脚，再把段落交给 GPT。原文的 <span lang="en">it</span> 指夜视，拆句时要把指代补全。型号、数量和适用条件也要保住，原文没提到的别加进去。</p>
+  <div class="takeaway"><b>交给 02</b>两条候选句和它们的出处。先检查每句话的结构，再判断意思有没有变。</div>
+</article>
+<article id="lesson-02" data-unit="2" hidden>
+  <p class="label">02　英文依存句法分析</p>
+  <h2>把 A2 单独读出来，话说全了吗？</h2>
+  <p>有人只发来一句“给相机供了 9 小时的电”。你可能接着问，“什么给相机供电？”程序也会先找句子的中心动作，再看这个动作还连着哪些词。</p>
+  <figure>
+    <figcaption>沿着 powered 查找这句话的主干</figcaption>
+    <div class="switch" id="parse" role="group" aria-label="选择句子结构"><button>完整句</button><button>删掉主语</button><button>删掉宾语</button><button>只改数字</button></div>
+    <div class="quote" lang="en" id="parse-sentence"></div>
+    <table><thead><tr><th>程序找什么</th><th>找到的词</th><th>在句子里的作用</th></tr></thead><tbody id="parse-grid"></tbody></table>
+    <div id="parse-answer" class="feedback" aria-live="polite"></div>
+    <small>演示固定这句话的主干关系。删词后只检查缺了哪部分，真实解析器可能对残句重新标注。</small>
+  </figure>
+  <h3>为什么要先过这一关？</h3>
+  <p>“9 小时”是时长，“开启夜视”是测试条件。它们都很关键，但讲清了时长不等于讲清了谁做了什么。缺主语或缺少动作要求的成分，先退回去找原文。</p>
+  <p>这里要留个例外。<span lang="en">The test ended.</span> 本身就完整，<span lang="en">ended</span> 不需要宾语。遇到这种情况要看动词的用法。程序标记疑点，不能机械删除所有不带宾语的句子。</p>
+  <div class="takeaway"><b>交给 03</b>结构完整的英文候选句。把 9 改成 12 仍然通顺，下一步才有办法发现这个错误。</div>
+</article>
+<article id="lesson-03" data-unit="3" hidden>
+  <p class="label">03　用 NLI 核对原意</p>
+  <h2>数字都能在原文里找到，怎么还会写错？</h2>
+  <p>编辑给你两行字，第一行是原文，第二行是写手交来的句子。只凭第一行，能确定第二行说得对吗？NLI 就是这样把原文和候选句配成一对，判断它们的关系。</p>
+  <figure>
+    <figcaption>固定 P03，只换候选句</figcaption>
+    <div class="quote" lang="en"><b>Premise · P03</b>In T1, the battery powered the camera for 12 hours with night vision off and 9 hours with it on.</div>
+    <div class="switch" id="nli" role="group" aria-label="更换待核对的观点"><button>开夜视 12 小时</button><button>开夜视 9 小时</button><button>补上 4K 画质</button></div>
+    <div class="quote" lang="en" id="nli-sentence"></div>
+    <div id="nli-bars" class="meters"></div>
+    <div id="nli-answer" class="feedback" aria-live="polite"></div>
+    <small>这里的三个概率是教学模拟。绿色表示支持，红色表示冲突，灰色表示原文信息不足。</small>
+  </figure>
+  <details>
+    <summary>97% 怎么来的？点开看一次 Softmax 换算</summary>
+    <p>以正确的 9 小时为例。假设模型给“支持、中立、冲突”的原始分分别约为 4.575、0.693、0。分数可以超过 1，先别把它们当成概率。</p>
+    <p>把每个分数放到 e 的指数位置，计算器上按 eˣ，得到的三个数约为 97、2、1。加起来是 100，支持就占 97 ÷ 100 = 97%。模型负责给分，Softmax 负责把这三个分数换成加起来为 100% 的比例。</p>
+    <p>0.85 是人为设定的示例门槛。先得到 0.97，再跟 0.85 比较。一个是模型输出，一个是我们设的通过条件。</p>
+  </details>
+  <h3>原文没说 4K，为什么不能判错？</h3>
+  <p>有可能用的就是 4K，也有可能是 1080p。原文没告诉我们。此时可以删去未经证实的细节，或者回查同一次测试的设置记录。开夜视 12 小时则不同，它与 T1 明确记录的 9 小时对不上。</p>
+  <p>假设这条生产线把支持概率门槛设为 0.85，模拟支持概率 0.97 的 A2 就能进入下一步。换模型或换领域要用人工核对过的样本检查门槛。对时长、单位和开关状态，最好再做一次逐项核对。</p>
+  <div class="takeaway"><b>交给 04</b>与原文一致的 A1、A2，连同支持它们的原文。此时只确认转述忠实，尚未验证真实产品的表现。</div>
+</article>
+<article id="lesson-04" data-unit="4" hidden>
+  <p class="label">04　BGE 语义向量化</p>
+  <h2>用户问 run，原文写 powered，怎么搜到它？</h2>
+  <p>人一眼就能看出两句话都关心续航。观点库里有几万句时，可以先让 BGE 把每句变成一串数字，再用同一个模型把英文问题也变成一串数字。接着看问题和哪一条观点的向量方向更接近。</p>
+  <figure>
+    <figcaption>换个问题，看检索顺序怎么变</figcaption>
+    <div class="switch" id="vectors" role="group" aria-label="选择检索问题"><button>问开启夜视</button><button>问关闭夜视</button></div>
+    <div class="quote" lang="en" id="vec-question"></div>
+    <div id="vec-bars" class="meters"></div>
+    <div id="vec-answer" class="feedback" aria-live="polite"></div>
+    <details open><summary>拿这三串数字算一次余弦相似度</summary>
+      <div id="vec-values"></div>
+      <p id="vec-calc"></p>
+    </details>
+    <small>四维向量由课程设定，页面实时计算相似度。向量的每一位都不能单独读成“夜视”或“续航”的百分比。</small>
+  </figure>
+  <h3>检索已经命中，还需要 NLI 吗？</h3>
+  <p>“开夜视”和“关夜视”共用了几乎所有词，两个分数都可能很高。相似度负责把候选材料找出来，编辑再检查开关和读数有没有配对。若需要验证新句，仍然要把找到的原文与新句一起核对。</p>
+  <div class="takeaway"><b>留下什么</b>每条记录同时保留向量、英文原句和来源 ID。接下来回到整篇文章，算它在搜索样本里有多大分量。</div>
+</article>
+<article id="lesson-05" data-unit="5" hidden>
+  <p class="label">05　搜索排名衰减权重</p>
+  <h2>同样三篇文章，为什么第一篇占得更多？</h2>
+  <p>你想了解搜索结果最靠前的内容主要在讲什么。可以让排名靠前的文章在统计时多占一点分量。这里给第一篇 4 票，第二篇 2 票，第三篇 1 票。先看这个选择会怎样改变结果。</p>
+  <figure>
+    <figcaption>同一组文章，切换采样方式</figcaption>
+    <div class="switch" id="rank" role="group" aria-label="选择排名方案"><button>首轮 A、B、C</button><button>次轮 B、A、C</button><button>两轮取平均</button><button>三篇等权</button></div>
+    <div class="meters" id="rank-bars"></div>
+    <div class="feedback" id="rank-math" aria-live="polite"></div>
+    <table><thead><tr><th>文章</th><th>续航占比</th><th>对整个样本的续航贡献</th></tr></thead><tbody id="rank-grid"></tbody></table>
+    <p id="rank-total"></p>
+    <small>单次结果是快照。演示用两轮相同范围的查询，每轮先把文章权重归一化，再按文章身份取平均。多次采样是本站的实务建议。</small>
+  </figure>
+  <h3>拿到 57.1% 后，要优先引用 A 吗？</h3>
+  <p>首轮 A 分到 4/7。假设它自己的内容有七成在谈续航，乘起来，它就给整个样本的“续航”贡献了 40 个百分点。这个数用于还原内容重心。引用一项测试时，还得回到原文检查测试条件和证据。</p>
+  <p>搜索排名可能随地区、设备和时间变化。正式采样时，把这些条件随每轮排名一起保存。看到同一网址换名次，按网址对齐记录，别把两次第一名当成同一篇。</p>
+  <div class="takeaway"><b>交给 06</b>每篇文章的排名权重。动画固定使用首轮的 4、2、1 票，下面的练习可以另换一套权重。</div>
+</article>
+<article id="lesson-06" data-unit="6" hidden>
+  <p class="label">06　从单句软分配到整体分布</p>
+  <h2>55% 的续航占比，是从哪一句算起的？</h2>
+  <p>先看 A2。“打开夜视后供电 9 小时”同时在说两件事。比较句子和各话题的代表向量，再把相似度通过 Softmax 换成比例，就可以给它分配多个话题。这里假设 A2 有六成谈续航、四成谈夜视。</p>
+  <figure>
+    <figcaption>① 合成一篇文章　/　改变 A2 在文中的分量</figcaption>
+    <div class="legend"><span>续航</span><span>夜视</span></div>
+    <div id="shares"></div>
+    <div class="switch" id="within" role="group" aria-label="切换篇内观点分量"><button>两句等重</button><button>A2 直接回答问题，给两票</button></div>
+    <div id="a-share"></div><p id="within-calc"></p>
+    <figcaption>② 再合并三篇　/　改变文章在样本中的分量</figcaption>
+    <div class="switch" id="across" role="group" aria-label="切换文章分量"><button>按排名 4、2、1</button><button>三篇等权</button></div>
+    <div id="combined"></div><p id="across-calc"></p>
+    <div class="feedback" id="distribution" aria-live="polite"></div>
+    <small>为了看清单个因素，B 的续航占比固定为 40%，C 固定为 25%。动画和第 07 段沿用两句等重、文章按排名加权的基准结果。</small>
+  </figure>
+  <details>
+    <summary>再往前一步，A2 的 60% 是怎么分出来的？</summary>
+    <p>先为“续航”和“夜视”各选几条有代表性的句子，用同一个模型转成向量。每组向量取平均，得到两个话题的代表向量。让 A2 分别与它们比较方向。</p>
+    <p>假设两次余弦相似度是 0.805 和 0.400。用第 03 段提到的 Softmax 换成占比，先算 e<sup>0.805</sup> 和 e<sup>0.400</sup>，约为 2.24 和 1.49。续航分到 2.24 ÷ (2.24 + 1.49) ≈ 60%，剩下约 40% 给夜视。</p>
+    <p>这组数用来演示软分配。第 04 段拿 A2 和读者的问题比，这里拿 A2 和两个话题比，比较对象变了。</p>
+  </details>
+  <h3>哪句话值得多给一票？</h3>
+  <p>假设读者问“打开夜视能用多久”，正文只提到关夜视，FAQ 却写出了开启条件和测试时长。即使它在页尾，也可能是更直接的回答。标题标签只帮我们定位，是否加权要看内容。两票是演示参数。</p>
+  <p><b>三个分量要分开看。</b>一句话里各个话题占多少，一句话在文章里有多重要，一篇文章在整个样本里占多少。三者的分母分别是话题、观点和文章。</p>
+  <div class="takeaway"><b>交给 07</b>共识语义分布和仍能追溯到原文的每一条观点。改变权重会改变比例，原文里的 9 小时始终不变。</div>
+</article>
+<article id="lesson-07" data-unit="7" hidden>
+  <p class="label">07　宏观语义分布与微观观点库</p>
+  <h2>同一批资料，编辑为什么要存两份结果？</h2>
+  <p>列大纲时想看三篇文章合起来在谈什么。写到某一行时又想确认，9 小时究竟是在什么条件下测出来的。两个问题，分别查不同的记录。</p>
+  <figure>
+    <figcaption>选一个编辑问题，看该查哪份资料</figcaption>
+    <div class="switch" id="lookup" role="group" aria-label="选择资料查询目的"><button>大家主要谈什么？</button><button>开启夜视能用多久？</button><button>所有相机都能用 9 小时？</button></div>
+    <div id="lookup-result" aria-live="polite"></div>
+    <div class="feedback" id="lookup-note"></div>
+  </figure>
+  <h3>下次写新文章，哪些数据能直接用？</h3>
+  <table><thead><tr><th>编辑任务</th><th>该查哪里</th><th>能回答的问题</th></tr></thead><tbody>
+    <tr><td>列大纲</td><td>宏观分布</td><td>本次样本讨论得最多的方向是什么？</td></tr>
+    <tr><td>核对观点</td><td>微观句库</td><td>哪篇文章、哪一段已经写过，条件是什么？</td></tr>
+    <tr><td>找新选题</td><td>两份结果与用户反馈</td><td>写得少的方向，是否有人反复在问？</td></tr>
+  </tbody></table>
+  <p>比如，T1 有一组夜视开关对照，却没写分辨率。我们可以把“切换分辨率会改变夜视续航吗？”列为待查问题。还要查其余原文、核实需求、补充对照数据，才能把问题写成结论。</p>
+  <div class="takeaway"><b>第一章完成</b>55% 是搜索样本中的话题占比，9 小时是 T1 的一次读数。前者不能说明有 55% 的用户需要夜视，后者也不能代表所有型号。</div>
+</article>
 </div>
-<dialog id="search"><div class="query" data-icon="search"><input type="search" placeholder="搜索标题或正文" aria-label="搜索标题或正文"><button data-close data-icon="close" aria-label="关闭"></button></div><div id="results"></div></dialog>
-<template id="process-template">
-  <div class="flow">
-    <div class="flow-heading">
-      <h1><span>GEO</span> 内容生产过程</h1>
-      <a class="flow-source" href="https://us.ktcplay.com/blogs/buying-guides/curved-monitor-spreadsheet-work" target="_blank" rel="noopener noreferrer">KTC 案例原文 ↗</a>
+    <div class="foot afterlesson">
+      <button id="ls-apply" type="button">查看这一步的执行过程</button>
+      <button id="ls-next" type="button" class="solid">下一段 →</button>
     </div>
-    <div class="flow-guide"><b>先查旧资料 → 找缺口写初稿 → 逐句审核 → 修改后再决定发布</b><br>下方用 KTC 走完整个流程。想看新稿从哪来，可以直接到 <a href="#process/draft">写稿实战</a>，或看 <a href="#draft-workshop">Momcozy 的英文初稿</a>。</div>
-    <div class="flow-columns">
-      <aside class="flow-map" aria-label="内容生产流程">
-        <div class="flow-index"><b>流程图</b><span>点击步骤查看示例</span></div>
-        <ol>
-          <li><button data-step="1">目标查询 Query</button></li>
-          <li><button data-step="2">SERP Top N 文档采集</button></li>
-          <li><button data-step="3">正文清洗与段落提取</button></li>
-          <li><button data-step="4">原子化观点句分解</button></li>
-          <li><button data-step="5">语义向量化</button></li>
-          <li><button data-step="6">排名衰减权重</button></li>
-          <li><button data-step="7">共识语义场</button>
-            <div class="flow-branches"><button data-mode="macro">宏观语义分布</button><button data-mode="micro">微观观点句库</button></div>
-          </li>
-          <li><button data-step="draft">找缺口、写初稿、拆新句</button></li>
-          <li><button data-step="8">意图一致性过滤</button></li>
-          <li><button data-step="9">候选文章语义对齐</button></li>
-          <li><button data-step="10">识别冗余、冲突与新增观点</button></li>
-          <li><button data-step="11">残差新颖性计算</button></li>
-          <li><button data-step="12">多源证据检索与验证</button></li>
-          <li><button data-step="13">证据权重与支持度、冲突度</button></li>
-          <li><button data-step="14">语义熵</button></li>
-          <li><button data-step="15">观点可靠性计算</button></li>
-          <li><button data-step="16">宏观语义新颖性</button></li>
-          <li><button data-step="review">查证、改稿与发布判断</button></li>
-        </ol>
-        <label class="step-picker">流程步骤<select aria-label="跳转到流程步骤"></select></label>
-      </aside>
-      <section class="flow-example" aria-labelledby="flow-title">
-        <div class="flow-status"><span id="flow-no"></span><div class="flow-track" aria-hidden="true"></div><button data-reset>↺ 重置示例</button></div>
-        <h2 id="flow-title" aria-live="polite"></h2>
-        <p id="flow-desc"></p>
-        <div class="flow-demo"></div>
-        <div class="flow-result"><b>本步产出</b><span></span></div>
-        <div class="flow-actions"><button data-prev>← 上一步</button><button data-next></button></div>
-      </section>
+  </section>
+  <section id="ls-brief" hidden aria-label="当前步骤的执行过程">
+    <div class="io"><b>输入</b><div id="ls-input"></div></div>
+    <div class="io"><b id="ls-method"></b><div id="ls-operation"></div></div>
+    <div class="io"><b>示例输出</b><div class="result" id="ls-output"></div></div>
+    <div class="io"><b>怎么验收</b><div id="ls-check"></div></div>
+    <div class="foot">
+      <button type="button" id="ls-back">← 回看动画</button>
+      <button type="button" class="solid" id="ls-continue">下一段 →</button>
     </div>
-    <footer class="flow-note">教学演示 · 参考 <a href="#yg">YG 专利解读</a> 的 S1 至 S4。写稿部分是本站示例。KTC 是分析对象，查询词按原文主题拟定。来源顺序、向量与权重均为演示设定，未调用实时搜索或模型。</footer>
-  </div>
-</template>
+    <div class="hint">执行说明 · 未调用外部模型，数字仅用于教学</div>
+  </section>
+  <footer>
+    <span>Lee Studio　/　GEO 研究与实战</span>
+    <nav aria-label="更多资料">
+      <a href="library.html#home">原站资料库</a>
+      <a href="https://patents.google.com/patent/CN121764975B/zh">YG 专利原文 ↗</a>
+      <a href="https://github.com/lllygkj33-creator/lee-studio">GitHub ↗</a>
+    </nav>
+  </footer>
+</main>
+</div>
 </body>
 </html>
