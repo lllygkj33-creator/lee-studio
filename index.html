@@ -3,12 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Lee Studio · 通过五章 25 节动画和执行细节，从共识语义场走到证据核验、结构洞与发布决策。">
+<meta name="description" content="Lee Studio · 通过六章 28 节动画和执行细节，从共识语义场走到证据核验、结构洞、发布决策与主动创造信息增益。">
 <title>构建共识语义场 · Lee Studio</title>
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="assets/field.css?v=4">
-<script defer src="assets/course-scenes.js?v=1"></script>
-<script defer src="assets/field-player.js?v=4"></script>
+<link rel="stylesheet" href="assets/gain.css?v=1">
+<script defer src="assets/gain.js?v=1"></script>
+<script defer src="assets/course-scenes.js?v=2"></script>
+<script defer src="assets/field-player.js?v=5"></script>
 <script defer src="assets/field-labs.js?v=1"></script>
 <script defer src="assets/course-labs.js?v=1"></script>
 </head>
@@ -30,7 +32,7 @@
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
       </button>
       <div id="ls-outline">
-        <nav class="chapters" id="ls-chapters" aria-label="五章课程目录"></nav>
+        <nav class="chapters" id="ls-chapters" aria-label="六章课程目录"></nav>
       </div>
     </aside>
     <div class="reading">
@@ -468,8 +470,65 @@
   </figure>
   <h3>怎么看这个结果？</h3>
   <p>示例文件里 V1 可以查到三张证据卡，V2 的证据分数直接设定并单独标记。V3 和 V4 没有走完整条证据链，缺失字段保留为空。下载只在浏览器内生成文件。</p>
-  <div class="takeaway"><b>完成审稿</b>五章走完。回到读者最初的问题，挑一条仍有需求、旧资料没有回答的关系，设计下一次可验证的对照实验。</div>
+  <div class="takeaway"><b>完成审稿</b>前五章走完。回到读者最初的问题，挑一条仍有需求、旧资料没有回答的关系，设计下一次可验证的对照实验。</div>
   <div class="geo-more"><a href="https://patents.google.com/patent/CN121764975B/zh#description" target="_blank" rel="noopener">YG 专利 · S4 ↗</a><a href="library.html#yg-gate">YG 门控总览</a></div>
+</article>
+<article id="lesson-26" data-unit="26" class="gain" hidden>
+  <p class="label">第六章　/　26　如何设计原创实验</p>
+  <h2>旧文章只说“切换方便”。我们能自己测吗？</h2>
+  <p>可以。想想你上午用工作电脑，下午切到私人电脑。显示器已经亮了，鼠标还在控制旧电脑。这时候，算切完了吗？</p>
+  <p>把这个细节写进实验，读者就能知道你说的“快”到底指什么。KVM 指用一套键盘、显示器和鼠标控制多台电脑的切换装置。我们先把<strong>第一次安装</strong>和<strong>以后每天使用</strong>分开。</p>
+  <figure>
+    <figcaption>先选一个问题，再试着改变实验条件</figcaption>
+    <div id="gain-test"></div>
+    <small>这里的读数全部模拟。切换错误做法时，会保留原始记录供你对照，不能沿用原结论。</small>
+  </figure>
+  <h3>没有现成的论文，怎么把一个猜想做成证据？</h3>
+  <p>从第 17–19 节找一个空白。大家都写了 KVM 和双电脑办公，却没说一天切几次才值得设置。先回查原文、表格和说明书，排除程序漏提。再去看售后提问、评论或访谈里，有没有人真的为此发愁。Semrush 可以帮你排优先级，手上已有的问题也能直接开题。</p>
+  <ol>
+    <li><b>先写下什么结果会让你改口。</b>如果一键切换并没有更快，或者经常丢键鼠，就如实记录。即使没测出优势，读者也能少走弯路。</li>
+    <li><b>只换要研究的条件。</b>固定型号、系统、固件、线材规格、分辨率和开机状态。两种操作都先练熟，交替先测 A 和先测 B。分清切换方向，慢的那次也要留。</li>
+    <li><b>定好起点、终点和失败。</b>按下第一个键开始，目标画面可见、能移动指针并打出指定字符才停表。预先约定超时界限。超时单列，报告成功次数和总次数，别只挑顺利的一次。</li>
+    <li><b>保留可复核的底稿。</b>每次一行，记时间、设备、条件、顺序、结果、失败原因和录像编号。请另一位同事按相同方法复测。五次重复仍属于同一组实验。</li>
+  </ol>
+  <h3>换成 Divoom，要测的是人能不能看清</h3>
+  <p>如果要给像素屏买家推荐分辨率，可以请人坐在一米外，每张时间图只看两秒，然后写下读到的时间。用同一块屏幕等大显示不同网格，固定亮度、颜色、字体和距离。准备难度接近的不同数字，打乱顺序，避免第二遍靠记忆答对。</p>
+  <p>保留每个人每轮的答案，按条件统计答对数和总数。用几张图试跑可以发现流程问题。要推到更广的人群，还要换人、换素材、换距离复测。网页里的缩略图只能演示采样效果，不能替真实用户回答。</p>
+  <details><summary>给 GPT 的实验设计指令</summary><p>根据下方用户问题和已有证据，找出一个答案会改变购买或设置决定的缺口。先列已知、未知和可推翻猜想的结果，再写对照组、唯一改变的条件、要固定的条件、记录单位、失败标准和原始记录空表。没有读数写“待测”。最后指出哪些结论即使测完也不能说。</p></details>
+  <div class="takeaway"><b>交给 27</b>把实验编号、适用范围和实际读数交给编辑。品牌自测标明来源，交回第 12 节核验。GPT 可以设计实验，不能替你按秒表。</div>
+  <div class="geo-more"><a href="https://developers.google.com/search/docs/specialty/ecommerce/write-high-quality-reviews?hl=zh-cn">Google 评价指南 ↗</a><a href="https://us.ktcplay.com/blogs/support-tips/how-to-connect-two-computers-to-one-monitor">KTC 双电脑指南 ↗</a><a href="https://divoom.com/products/pixoo-64">Divoom 像素屏 ↗</a></div>
+</article>
+<article id="lesson-27" data-unit="27" class="gain" hidden>
+  <p class="label">第六章　/　27　如何发现内容可视化的机会</p>
+  <h2>看完这段，读者还得在脑子里做什么？</h2>
+  <p>地图上两点相隔 1 厘米。看到比例尺，你才知道实际隔了多少公里。再换成开车要多久，你就能决定当天来不来得及往返。文章也可以补上这一步。</p>
+  <figure>
+    <figcaption>同一个功能，换个读者，结论会变吗？</figcaption>
+    <div id="gain-clock"></div>
+  </figure>
+  <h3>拿一段 H2 试试，识别读者卡在哪儿</h3>
+  <p>先读问题，再决定要不要画。换一个段落，看看你会做出什么选择。</p>
+  <figure><figcaption>编辑练习　/　这段话缺什么？</figcaption><div id="gain-quiz"></div></figure>
+  <h3>回到我们自己的文章生产流程</h3>
+  <p><b>选题时</b>，把第 17–19 节提前用。找出读者要完成的事、已有的事实和两者之间缺的一步。能直接换算就保留公式，缺测量就回 26，缺真实需求就继续查用户问题。</p>
+  <p><b>写每个 H2 时</b>，问自己能否说完这句话。“读者已经知道 ___，还需要自己 ___，才能决定 ___。”填进去的是算一遍、想象大小、排除不兼容选项，还是按顺序操作？这个动词决定了下一节用什么组件。</p>
+  <p><b>发布前</b>，让两组读者分别看文字版和交互版，给他们同一个任务，例如判断每天切两次时哪个方案更省时间。比较答对比例、用时和误解原因。只看点击次数，很难知道读者懂了没有。</p>
+  <details><summary>给 GPT 的段落检查指令</summary><p>逐个检查 H2。输出读者要做的决定、手上有哪些证据、仍要做的脑力工作、什么条件会改变结论、建议展示方式和一句可独立阅读的答案。证据不足时列出需要补测的字段。一句话能讲清就写“保留文字”。引用同一证据的计算、图形和表格共用证据编号。</p></details>
+  <div class="takeaway"><b>交给 28</b>同一份记录做成图、表和文字，证据仍只有一份。新实验可以补充事实，计算可以给出有条件的推论，图表帮读者理解。分别记录，别把一个事实算三次增益。</div>
+  <div class="geo-more"><a href="#lesson/18">复习 18 · 找缺失关系</a><a href="#lesson/12">复习 12 · 验证证据</a></div>
+</article>
+<article id="lesson-28" data-unit="28" class="gain" hidden>
+  <p class="label">第六章　/　28　组件的触发条件和使用场景</p>
+  <h2>读者想选、想看懂，还是想动手？</h2>
+  <p>一篇购买指南里，预算限制适合先筛选，功能取舍适合对比，桌面摆不摆得下适合画比例图。选下面的组件试一试，每一项都能操作。</p>
+  <div id="gain-gallery"></div>
+  <h3>“简单、中等、困难”能写成数字吗？</h3>
+  <p>可以。先说清每一档看得见的动作，再用 1–4 排序。4 级需要拔线，2 级需要进菜单。拔线有时反而比翻四层菜单快，所以不能说 4 级比 2 级多花一倍时间。要算时间，回第 26 节拿秒表测。</p>
+  <h3>为什么图下还要放一张表？</h3>
+  <p>图让人看出取舍，展开表格可以核对每个数。像 KTC 这样的分档对比，展开后看到的可能是编辑打的分。分数还要说明怎么评，实测还要给出条件和逐次记录。没有数值时，就展开判断规则、接线条件或步骤清单。</p>
+  <p>写文章时，先用一句话回答问题，把关键限制放在旁边，再加组件。图、表和结论共用一份数据。用户即使不点开，也能理解主要结论。上线前试一次极端值、无匹配结果和手机操作。</p>
+  <div class="takeaway"><b>本章完成</b>回到第 08 节，把新增结论拆成带条件的观点，走一遍核验。第六章是 Lee Studio 的编辑实践，示例均为教学设计，未对品牌产品作实测。</div>
+  <div class="geo-more"><a href="https://us.ktcplay.com/blogs/technology-hub/what-does-game-mode-do-on-monitor-osd-explained#osd-preset-trade-offs-by-gaming-genre">KTC 游戏模式 ↗</a><a href="https://us.ktcplay.com/blogs/buying-guides/best-affordable-color-accurate-monitor#resolution-and-refresh-trade-offs-for-2026-creator-workflows">KTC 创作场景 ↗</a><a href="https://www150.statcan.gc.ca/n1/edu/power-pouvoir/ch8/5214817-eng.htm">有序分类 ↗</a><a href="#lesson/08">回到第 08 节</a></div>
 </article>
 </div>
     <div class="foot afterlesson">
@@ -559,6 +618,7 @@
         <div class="io"><b>延伸阅读</b><div id="ls-citations"></div></div>
       </div>
     </div>
+    <div id="ls-work"></div>
     <div class="foot">
       <button type="button" id="ls-earlier" hidden>← 上一步</button>
       <button type="button" id="ls-back">← 回看动画</button>

@@ -209,4 +209,52 @@ window.drawGeoLesson=function(n,{W,H,small,pad,area,c,t,a,b,d,e,g,group,rect,txt
     });
     end(report?'附上四项得分、规则与编辑建议':'PASS　通过本次教学审核');
   }
+  if(n===26){
+    top('KTC 场景　/　切到 B，什么时候停表？');
+    const k=g(1,1.66), y=small?123:112;
+    const monitor=(pos,name,on)=>{
+      const w=Math.min(155,area*.32);
+      rect(x(pos)-w/2,y-40,w,64,'white',ink,2);
+      rect(x(pos)-w/2+5,y-35,w-10,54,light);
+      group(on,()=>rect(x(pos)-w/2+5,y-35,w-10,54,blue));
+      label(pos,y-8,name,18,on>.5?'white':ink,.25);
+      line(x(pos),y+25,x(pos),y+34,ink,3);
+      line(x(pos)-17,y+35,x(pos)+17,y+35,ink,3);
+    };
+    monitor(.2,'A',1-a);monitor(.8,'B',a);
+    arrow(x(.4),y-8,x(.6),y-8,a);
+    box(.2+.6*k,y+67,.36,'键盘 + 鼠标',k===1?mint:light,k===1?green:blue,32,14);
+    group(a*(1-b),()=>label(.5,H-84,'画面已到 B，键鼠还在 A',f,red));
+    group(b,()=>label(.5,H-84,d>.5?'分开操作 11 秒　/　一键 3 秒':'画面、键鼠都到 B，停表',f,green));
+    end('单次相差 8 秒　·　另记首次设置时间');
+  }
+  if(n===27){
+    top('20 个使用日　/　哪种办法更省时间？');
+    const daily=Math.round(2+8*d);
+    const one=600+60*daily, separate=220*daily;
+    label(.5,81,'每天切换 '+daily+' 次',f,blue);
+    const duration=v=>Math.floor(v/60)+'′'+String(v%60).padStart(2,'0')+'″';
+    bar(125,'分开切换',separate/2200,duration(separate),a);
+    bar(178,'一键切换',one/2200,duration(one),b,teal);
+    rect(x(.29),171,area*.49*600/2200*b,14,amber);
+    enter(b,()=>label(.5,H-86,'棕色部分　·　首次多花 10 分钟',f,amber));
+    end('每天 10 次，一键方案共省 16 分 40 秒');
+  }
+  if(n===28){
+    top('Divoom 场景　/　同一个图标，网格多细？');
+    const side=Math.min(area*.4,134),cy=small?153:138;
+    const pixel=(pos,num,opacity)=>group(opacity,()=>{
+      const unit=side/num;
+      rect(x(pos)-side/2,cy-side/2,side,side,light);
+      for(let i=0;i<num;i++)for(let j=0;j<num;j++){
+        const u=(i+.5)/num-.5,v=(j+.5)/num-.5;
+        const r=Math.hypot(u,v);
+        if((r<.42&&r>.36)||(Math.abs(Math.abs(u)-.14)<.04&&Math.abs(v+.1)<.05)||(v>.055&&r>.19&&r<.24))
+          rect(x(pos)-side/2+i*unit,cy-side/2+j*unit,unit+.1,unit+.1,blue);
+      }
+      label(pos,cy+side/2+22,num+' × '+num,f,blue,.44);
+    });
+    pixel(.25,16,.65+.35*a);pixel(.75,32,b*(1-d));pixel(.75,64,d);
+    end('想知道一米外能否认出？还要做识读实验');
+  }
 };

@@ -1,0 +1,43 @@
+#ls-lessons .gain{container-type:inline-size;overflow-wrap:anywhere}
+#ls-lessons .gain ol{padding-left:1.5em}
+#ls-lessons .gain li{margin:10px 0}
+#ls-lessons .gain figure{border-top:3px solid var(--blue);margin:20px 0}
+#ls-lessons .gain .gain-menu>div{display:grid;grid-template-columns:48px 1fr;gap:8px;align-items:baseline;border-bottom:1px solid var(--line);padding:7px 0}
+#ls-lessons .gain .gain-menu strong{font-size:14px;color:var(--blue)}
+#ls-lessons .gain-menu .switch{margin:0;gap:5px}
+#ls-lessons .gain-menu button{font-size:14px;padding:7px 10px}
+#ls-lessons .gain-trigger{background:#f0f5ff;margin:0 0 18px;border-left:3px solid var(--blue);padding:10px 14px;color:#1c409d}
+#ls-lessons .gain-result{margin-top:16px}
+#ls-lessons .gain-prompt{color:var(--quiet);font-size:14px;margin:16px 0 0}
+#ls-lessons .gain .gain-prompt+.switch{margin-top:6px}
+#ls-lessons .gain .geo-slider{margin:15px 0}
+#ls-lessons .gain .geo-slider input{height:28px;cursor:pointer}
+#ls-lessons .gain .geo-slider output{min-width:76px}
+#ls-lessons .gain-row{margin:14px 0}
+#ls-lessons .gain-row>div:first-child,#ls-lessons .gain-list>div{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap}
+#ls-lessons .gain-track{height:13px;margin-top:6px;background:#eef2fa}
+#ls-lessons .gain-track i{display:block;height:100%}
+#ls-lessons .gain-svg{display:block;max-width:405px;width:100%;margin:16px auto}
+#ls-lessons .gain-key,#ls-lessons .gain-path{display:flex;justify-content:center;align-items:center;gap:10px 22px;flex-wrap:wrap;color:var(--blue);font-size:14px}
+#ls-lessons .gain-key b+b{color:var(--green)}
+#ls-lessons .gain-path span{padding:7px 11px;background:#eef3ff}
+#ls-lessons .gain-list>div{padding:9px 12px;color:var(--quiet);border-bottom:1px solid var(--line)}
+#ls-lessons .gain-list .yes{color:#1342c8;background:#edf2ff;border-left:3px solid var(--blue)}
+#ls-lessons .gain-pixels{display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:center;font-size:14px;max-width:540px;margin:24px auto}
+#ls-lessons .gain canvas{display:block;width:100%;margin-bottom:8px}
+#ls-lessons .gain canvas[aria-label="像素化图案"]{image-rendering:pixelated}
+#ls-lessons .gain-upload{display:block;font-size:14px}
+#ls-lessons .gain-upload input{display:block;margin-top:6px;max-width:100%}
+#ls-lessons .gain-upload input::file-selector-button{border:1px solid #c3d0ec;padding:10px;background:#f2f6ff;color:#1743cc;cursor:pointer}
+#ls-lessons .gain summary{min-height:36px}
+#ls-lessons .gain mark{box-decoration-break:clone}
+#ls-lessons .gain [role=status]{color:#1743cc;font-size:14px}
+@container(max-width:550px){
+ #ls-lessons .gain .gain-menu>div{grid-template-columns:35px 1fr;gap:6px}
+ #ls-lessons .gain-menu button{padding:6px 8px;min-height:44px}
+ #ls-lessons .gain .geo-slider{display:grid;font-size:14px;grid-template-columns:1fr auto;gap:4px}
+ #ls-lessons .gain .geo-slider input{grid-row:2;grid-column:1/-1}
+ #ls-lessons .gain td,#ls-lessons .gain th{padding:8px 4px;font-size:13px}
+ #ls-lessons .gain figure{padding:14px 10px}
+ #ls-lessons .gain-path{gap:5px}
+}
