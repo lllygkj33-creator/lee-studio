@@ -13,7 +13,7 @@
 | 第五章　信息增益与发布决策 | [22–25](https://lllygkj33-creator.github.io/lee-studio/#lesson/22) | [查看步骤](https://lllygkj33-creator.github.io/lee-studio/#practice/22) |
 | 第六章　主动创造信息增益 | [26–28](https://lllygkj33-creator.github.io/lee-studio/#lesson/26) | [查看步骤](https://lllygkj33-creator.github.io/lee-studio/#practice/26) |
 
-第六章是 Lee Studio 的编辑实践。以 KTC 双电脑办公和 Divoom 像素屏为例，学习[设计原创实验](https://lllygkj33-creator.github.io/lee-studio/#lesson/26)、[发现可视化机会](https://lllygkj33-creator.github.io/lee-studio/#lesson/27)和[选择交互组件](https://lllygkj33-creator.github.io/lee-studio/#lesson/28)。[gain.js](assets/gain.js) 保存练习和教学数据，所有模拟在浏览器内完成，不代表产品实测。
+第六章是 Lee Studio 的编辑实践。以 KTC 双电脑办公和 Divoom 像素屏为例，学习[设计原创实验](https://lllygkj33-creator.github.io/lee-studio/#lesson/26)、[发现可视化机会](https://lllygkj33-creator.github.io/lee-studio/#lesson/27)和[按七类文章意图选择交互组件](https://lllygkj33-creator.github.io/lee-studio/#lesson/28)。[gain.js](assets/gain.js) 保存 15 个交互演示和七类文章的 21 个读者情境，分别展示继续阅读、进入商品页或沿用现有方案的条件。所有模拟在浏览器内完成，不代表产品实测。
 
 第 08–25 节以虚构的隔墙测距记录展示 [CN121764975B](https://patents.google.com/patent/CN121764975B/zh) 中的 S2 至 S4。分章和编号按教学需要划分。示例阈值、简化计算、写稿步骤及补充复核方法用于教学，未训练或调用模型，未执行实际审稿或发布。第 25 节的证据包在浏览器中生成。
 

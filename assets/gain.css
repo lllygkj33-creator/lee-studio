@@ -2,8 +2,6 @@
 #ls-lessons .gain ol{padding-left:1.5em}
 #ls-lessons .gain li{margin:10px 0}
 #ls-lessons .gain figure{border-top:3px solid var(--blue);margin:20px 0}
-#ls-lessons .gain .gain-menu>div{display:grid;grid-template-columns:48px 1fr;gap:8px;align-items:baseline;border-bottom:1px solid var(--line);padding:7px 0}
-#ls-lessons .gain .gain-menu strong{font-size:14px;color:var(--blue)}
 #ls-lessons .gain-menu .switch{margin:0;gap:5px}
 #ls-lessons .gain-menu button{font-size:14px;padding:7px 10px}
 #ls-lessons .gain-trigger{background:#f0f5ff;margin:0 0 18px;border-left:3px solid var(--blue);padding:10px 14px;color:#1c409d}
@@ -33,7 +31,6 @@
 #ls-lessons .gain mark{box-decoration-break:clone}
 #ls-lessons .gain [role=status]{color:#1743cc;font-size:14px}
 @container(max-width:550px){
- #ls-lessons .gain .gain-menu>div{grid-template-columns:35px 1fr;gap:6px}
  #ls-lessons .gain-menu button{padding:6px 8px;min-height:44px}
  #ls-lessons .gain .geo-slider{display:grid;font-size:14px;grid-template-columns:1fr auto;gap:4px}
  #ls-lessons .gain .geo-slider input{grid-row:2;grid-column:1/-1}
@@ -41,3 +38,13 @@
  #ls-lessons .gain figure{padding:14px 10px}
  #ls-lessons .gain-path{gap:5px}
 }
+#gain-gallery{scroll-margin-top:20px;margin:25px 0}
+#ls-lessons .gain-intents,#ls-lessons .gain-context,#ls-lessons .gain-selector{font-size:16px}
+#ls-lessons .gain-task{padding:14px 0 18px;border-top:1px solid var(--line)}
+#ls-lessons .gain-task h3,#ls-lessons .gain-task p{margin:0 0 5px}
+#ls-lessons .gain-route{padding:14px 18px;background:#f2f6ff;border-left:3px solid var(--blue);font-size:16px;line-height:1.65}
+#ls-lessons .gain-route b{color:var(--blue);font-size:14px}
+#ls-lessons .gain-route p{margin:4px 0}
+#ls-lessons .gain-route button{display:block;color:#1644d7;font-size:15px;padding:8px 0 3px;min-height:40px}
+#ls-lessons .gain-selector{margin:20px 0 10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px}
+#ls-lessons .gain-selector button{color:#1644d7;text-decoration:underline;text-underline-offset:4px;font-size:14px;min-height:40px}
